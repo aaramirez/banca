@@ -1,0 +1,364 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>El core bancario · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="core-bancario">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 06 DE 24</span><h1>El core bancario a fondo: el libro mayor que no puede fallar</h1><p class="lede">Es la noche del sueldo. Patricia mira su saldo mientras el banco cierra el día. Este capítulo abre el sistema que guarda ese saldo: cómo lo calcula, cómo cierra cada noche, cómo se protege y cómo se cambia sin que el banco deje de atender.</p><p class="descargas"><a href="06-core-bancario.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Miércoles 31 de marzo de 2027, último día hábil del mes, 23:50. Farmacias Ejemplo pagó la nómina y los 1 450 dólares de Patricia ya están en su cuenta. Ella abre la app antes de dormir y ve su saldo. En ese mismo momento, en el centro de datos de Banco Ejemplo, el sistema que lo guarda está en plena <b>corrida de cierre</b>: calcula intereses de cientos de miles de cuentas, cobra cuotas, cambia la fecha contable y prepara los reportes. Y aun así le muestra un saldo.</p><p>Fidel Ledezma, el arquitecto de sistemas del banco, lo explica así: «Si te preguntan cuánto tienes, hay un solo sistema que puede contestar. Todo lo demás le pregunta a él».</p></div><div class="analogia"><b>Imagínalo así</b><p>El <i>core</i> es como el registro civil de la plata. La app, el cajero y la oficina son ventanillas: pueden mostrar un dato o pedir un cambio, pero el libro oficial está en un solo lugar. Si las ventanillas anotaran cada una en su propio cuaderno, a la noche habría cuatro saldos distintos y nadie sabría cuál vale.</p></div></section>
+<section><h2>Qué hace el core</h2><div class="prose"><p>El <b>core bancario</b> (<i>core banking system</i>) es el sistema central del banco. Guarda y gobierna cinco cosas:</p><ul><li><b>Clientes:</b> quién es cada persona o empresa (el maestro de clientes del <a href="03-clientes-y-cuentas.html">capítulo 3</a>).</li><li><b>Cuentas:</b> cada contrato con un saldo, como la de ahorro de Patricia, <code>21-0045871-3</code>, o su crédito de consumo.</li><li><b>Productos:</b> las reglas de cada tipo de cuenta o crédito (tasa, comisiones, límites).</li><li><b>Saldos y movimientos:</b> cada entrada y salida, con su fecha, hora y referencia.</li><li><b>El libro mayor</b> (<i>ledger</i>): el registro donde los movimientos se anotan en partida doble y del que sale el saldo. En muchos diseños no se borra ni se corrige: un error se compensa con otro movimiento, para que quede la historia.</li></ul></div><figure class="fig fig-arquitectura" id="06-diagrama-1"><div class="lienzo"><svg viewBox="0 0 620 380" role="img" aria-label="El core en el centro: arriba lo consultan la app, los cajeros, la oficina, las tarjetas y los pagos; dentro tiene clientes, cuentas, productos y saldos sobre el libro mayor; abajo entrega información a la contabilidad, los datos y los reportes.">
+<defs><marker id="bk06-1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk06-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<rect x="10" y="10" width="108" height="42" rx="9" class="c-apl"/>
+<text x="64.0" y="35" text-anchor="middle" class="t t-b" style="font-size:13px">App</text>
+<path d="M64 52 L64 96" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk06-1-red)"/>
+<rect x="134" y="10" width="108" height="42" rx="9" class="c-apl"/>
+<text x="188.0" y="35" text-anchor="middle" class="t t-b" style="font-size:13px">Cajeros</text>
+<path d="M188 52 L188 96" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk06-1-red)"/>
+<rect x="258" y="10" width="108" height="42" rx="9" class="c-apl"/>
+<text x="312.0" y="35" text-anchor="middle" class="t t-b" style="font-size:13px">Oficina</text>
+<path d="M312 52 L312 96" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk06-1-red)"/>
+<rect x="382" y="10" width="108" height="42" rx="9" class="c-apl"/>
+<text x="436.0" y="35" text-anchor="middle" class="t t-b" style="font-size:13px">Tarjetas</text>
+<path d="M436 52 L436 96" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk06-1-red)"/>
+<rect x="506" y="10" width="108" height="42" rx="9" class="c-apl"/>
+<text x="560.0" y="35" text-anchor="middle" class="t t-b" style="font-size:13px">Pagos</text>
+<path d="M560 52 L560 96" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk06-1-red)"/>
+<rect x="10" y="100" width="600" height="160" rx="12" class="d-sis" style="opacity:.6"/>
+<text x="310" y="122" text-anchor="middle" class="t t-b" style="font-size:16px">Core bancario</text>
+<rect x="25" y="134" width="135" height="44" rx="9" class="caja"/>
+<text x="92.5" y="160" text-anchor="middle" class="t t-b" style="font-size:13px">Clientes</text>
+<rect x="170" y="134" width="135" height="44" rx="9" class="caja"/>
+<text x="237.5" y="160" text-anchor="middle" class="t t-b" style="font-size:13px">Cuentas</text>
+<rect x="315" y="134" width="135" height="44" rx="9" class="caja"/>
+<text x="382.5" y="160" text-anchor="middle" class="t t-b" style="font-size:13px">Productos</text>
+<rect x="460" y="134" width="135" height="44" rx="9" class="caja"/>
+<text x="527.5" y="160" text-anchor="middle" class="t t-b" style="font-size:13px">Saldos</text>
+<rect x="25" y="194" width="570" height="48" rx="9" class="c-red"/>
+<text x="310.0" y="222" text-anchor="middle" class="t t-b" style="font-size:13px">Libro mayor (ledger): cada movimiento en partida doble</text>
+<path d="M110 260 L110 310" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk06-1-muted)"/>
+<rect x="40" y="314" width="140" height="46" rx="9" class="c-enl"/>
+<text x="110.0" y="341" text-anchor="middle" class="t t-b" style="font-size:13px">Contabilidad</text>
+<path d="M310 260 L310 310" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk06-1-muted)"/>
+<rect x="240" y="314" width="140" height="46" rx="9" class="c-enl"/>
+<text x="310.0" y="341" text-anchor="middle" class="t t-b" style="font-size:13px">Datos</text>
+<path d="M510 260 L510 310" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk06-1-muted)"/>
+<rect x="440" y="314" width="140" height="46" rx="9" class="c-enl"/>
+<text x="510.0" y="341" text-anchor="middle" class="t t-b" style="font-size:13px">Reportes</text>
+</svg></div><figcaption><b>El <i>core</i> en el centro.</b> Arriba, quienes lo consultan y le piden cambios: app, cajeros, oficina, tarjetas y pagos. En medio, sus módulos: clientes, cuentas, productos y saldos, apoyados en el libro mayor. Abajo, a quién le entrega información: contabilidad general, datos y reportes. Los canales nunca guardan el saldo oficial; se lo preguntan.</figcaption></figure></section>
+<section><h2>Saldo contable, saldo disponible y retenciones</h2><div class="prose"><p>El <b>saldo contable</b> (<i>ledger balance</i>) es lo que ya está anotado en el libro. El <b>saldo disponible</b> (<i>available balance</i>) es lo que de verdad puedes gastar ahora. La diferencia son las <b>retenciones</b> (<i>holds</i>): montos apartados porque ya se comprometieron pero todavía no se cobraron.</p><p>Cuando Patricia pagó el supermercado el sábado 6 de marzo, el banco respondió «aprobado» y apartó los 86,40: el disponible bajó al instante. El cargo definitivo llega después, cuando el comercio presenta la operación para cobrarla (<b>compensación</b>, <i>clearing</i>), y ahí baja el saldo contable. Un hotel o una gasolinera suelen retener más de lo que terminan cobrando, y por unos días la clienta ve que «le falta plata» sin que nadie se la haya quitado. Una transferencia recibida, en cambio, sube los dos saldos casi a la vez.</p></div><figure class="fig fig-mapa" id="06-diagrama-2"><div class="lienzo"><svg viewBox="0 0 620 300" role="img" aria-label="Saldo contable y disponible en el tiempo: parten en 1 200; la retención del hotel de 150 baja solo el disponible a 1 050; el hotel cobra 120 y ambos quedan en 1 080; una transferencia de 200 sube los dos a 1 280.">
+<defs></defs>
+<path d="M50 109.99999999999999 L300 109.99999999999999 L300 176.0 L430 176.0 L430 66.0 L600 66.0" style="fill:none;stroke:var(--c-red);stroke-width:3"/>
+<path d="M50 114.99999999999999 L170 114.99999999999999 L170 192.5 L300 192.5 L300 181.0 L430 181.0 L430 71.0 L600 71.0" style="fill:none;stroke:var(--c-enl);stroke-width:3;stroke-dasharray:5 4"/>
+<text x="55" y="99.99999999999999" text-anchor="start" class="t t-b" style="font-size:13px">contable y disponible 1 200</text>
+<text x="175" y="214.5" text-anchor="start" class="t" style="font-size:13px">disponible 1 050</text>
+<text x="305" y="166.0" text-anchor="start" class="t t-b" style="font-size:13px">1 080</text>
+<text x="440" y="56.0" text-anchor="start" class="t t-b" style="font-size:13px">1 280</text>
+<path d="M170 40 L170 250" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<text x="170" y="268" text-anchor="middle" class="t t-m" style="font-size:12px">hotel retiene 150</text>
+<path d="M300 40 L300 250" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<text x="300" y="268" text-anchor="middle" class="t t-m" style="font-size:12px">cobra 120</text>
+<path d="M430 40 L430 250" style="fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:5 4"/>
+<text x="430" y="268" text-anchor="middle" class="t t-m" style="font-size:12px">transferencia +200</text>
+<text x="50" y="292" text-anchor="start" class="t t-m" style="font-size:12px">línea continua: contable · línea punteada: disponible</text>
+</svg></div><figcaption><b>Dos saldos que se separan y se vuelven a juntar.</b> La línea de arriba es el saldo contable y la de abajo el disponible. La retención del hotel baja solo el disponible; cuando el hotel cobra, baja el contable y se libera lo que sobró. La transferencia sube los dos.</figcaption></figure><div class="lab" id="06-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Saldo disponible: paga, reserva un hotel y recibe plata</h3></div><p class="hint">Ejecuta las operaciones en el orden que quieras y mira cómo se mueven el saldo contable y el disponible. Intenta gastar más de lo disponible.</p><style>
+[id="06-lab-3"] .bk06c-s{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:10px}
+[id="06-lab-3"] .bk06c-c{border:1px solid var(--line);border-radius:8px;padding:8px 12px;background:var(--card)}
+[id="06-lab-3"] .bk06c-c span{display:block;font:500 .82rem var(--f-display);color:var(--muted)}
+[id="06-lab-3"] .bk06c-c b{font:700 1.4rem var(--f-mono)}
+[id="06-lab-3"] .bk06c-tabla{overflow-x:auto}
+[id="06-lab-3"] table{border-collapse:collapse;font:500 .82rem var(--f-mono);width:100%}
+[id="06-lab-3"] td,[id="06-lab-3"] th{border:1px solid var(--line);padding:3px 6px;text-align:right}
+[id="06-lab-3"] td:first-child,[id="06-lab-3"] th:first-child{text-align:left}
+</style>
+<div class="btns" id="bk06c-ops"></div>
+<div class="bk06c-s"><div class="bk06c-c"><span>Saldo contable</span><b id="bk06c-con"></b></div><div class="bk06c-c"><span>Retenciones</span><b id="bk06c-ret"></b></div><div class="bk06c-c"><span>Saldo disponible</span><b id="bk06c-dis"></b></div></div>
+<div class="readout texto" id="bk06c-out" aria-live="polite"></div>
+<div class="bk06c-tabla" id="bk06c-t"></div></div></section>
+<section><h2>Parametrización: productos nuevos sin programar</h2><div class="prose"><p>Lanzar una cuenta «para jóvenes» no debería requerir escribir código. Los <i>core</i> modernos (y muchos antiguos) tienen un <b>motor de productos</b> (<i>product factory</i>): un producto es una ficha de parámetros, como la tasa, la comisión mensual, el saldo mínimo, cuántos retiros son gratis, el límite diario y la fecha de inicio. El sistema lee la ficha y se comporta según ella. Eso se llama <b>parametrización</b> (<i>configuration</i>).</p><p>El cuidado que exige es el de cualquier cambio en producción: cada cambio de parámetro afecta a miles de cuentas de un golpe. Por eso se prueba en un ambiente de pruebas, lo aprueban dos personas y se guarda con fecha de vigencia, para saber qué regla regía en cada día.</p></div><figure class="fig fig-esquema" id="06-diagrama-3"><div class="lienzo"><svg viewBox="0 0 560 300" role="img" aria-label="Una ficha de producto con tasa, comisión, saldo mínimo y límites alimenta muchas cuentas; cambiar un parámetro cambia todas desde la fecha de vigencia.">
+<defs><marker id="bk06-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="10" y="30" width="220" height="230" rx="9" class="c-tra"/>
+<text x="120.0" y="105" text-anchor="middle" class="t t-b" style="font-size:14px">Ficha del producto</text>
+<text x="120.0" y="123" text-anchor="middle" class="t" style="font-size:14px">tasa: 2 % anual</text>
+<text x="120.0" y="141" text-anchor="middle" class="t" style="font-size:14px">comisión: 2 al mes</text>
+<text x="120.0" y="159" text-anchor="middle" class="t" style="font-size:14px">saldo mínimo: 100</text>
+<text x="120.0" y="177" text-anchor="middle" class="t" style="font-size:14px">retiro diario: 500</text>
+<text x="120.0" y="195" text-anchor="middle" class="t" style="font-size:14px">vigente desde 1-4-2027</text>
+<rect x="360" y="20" width="190" height="48" rx="9" class="caja"/>
+<text x="455.0" y="48" text-anchor="middle" class="t t-b" style="font-size:13px">Cuenta de Patricia</text>
+<path d="M230 145 L290 145 L290 44 L356 44" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#bk06-3-tra)"/>
+<rect x="360" y="86" width="190" height="48" rx="9" class="caja"/>
+<text x="455.0" y="114" text-anchor="middle" class="t t-b" style="font-size:13px">Cuenta 2</text>
+<path d="M230 145 L290 145 L290 110 L356 110" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#bk06-3-tra)"/>
+<rect x="360" y="152" width="190" height="48" rx="9" class="caja"/>
+<text x="455.0" y="180" text-anchor="middle" class="t t-b" style="font-size:13px">Cuenta 3</text>
+<path d="M230 145 L290 145 L290 176 L356 176" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#bk06-3-tra)"/>
+<rect x="360" y="218" width="190" height="48" rx="9" class="caja"/>
+<text x="455.0" y="246" text-anchor="middle" class="t t-b" style="font-size:13px">… miles más</text>
+<path d="M230 145 L290 145 L290 242 L356 242" style="fill:none;stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#bk06-3-tra)"/>
+</svg></div><figcaption><b>Una ficha, muchas cuentas.</b> Los parámetros de la izquierda definen el producto. Cada cuenta abierta con ese producto los hereda. Cambiar la comisión en la ficha cambia el cobro de todas, desde la fecha de vigencia.</figcaption></figure><div class="lab" id="06-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Producto parametrizable: tu propia cuenta de ahorro</h3></div><p class="hint">Cambia tasa, comisiones, saldo mínimo y límites, y mira cómo se comporta un mes de movimientos: cuánto gana el cliente, cuánto se le cobra y qué retiros quedan rechazados.</p><style>
+[id="06-lab-2"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="06-lab-2"] .bk06b-tx{fill:var(--muted);font-size:14px}
+</style>
+<div class="ctls">
+  <label class="ctl" for="bk06b-t">Tasa anual<output id="bk06b-t-o"></output><input type="range" id="bk06b-t" min="0" max="6" step="0.5" value="2"></label>
+  <label class="ctl" for="bk06b-c">Comisión mensual<output id="bk06b-c-o"></output><input type="range" id="bk06b-c" min="0" max="10" step="1" value="2"></label>
+  <label class="ctl" for="bk06b-m">Saldo mínimo<output id="bk06b-m-o"></output><input type="range" id="bk06b-m" min="0" max="500" step="50" value="100"></label>
+  <label class="ctl" for="bk06b-p">Cargo si bajas del mínimo<output id="bk06b-p-o"></output><input type="range" id="bk06b-p" min="0" max="15" step="1" value="5"></label>
+  <label class="ctl" for="bk06b-l">Límite de retiro por día<output id="bk06b-l-o"></output><input type="range" id="bk06b-l" min="50" max="1000" step="50" value="500"></label>
+  <label class="ctl" for="bk06b-g">Retiros gratis al mes<output id="bk06b-g-o"></output><input type="range" id="bk06b-g" min="0" max="6" step="1" value="2"></label>
+</div>
+<svg id="bk06b-g1" viewBox="0 0 520 240" role="img" aria-label="Saldo de la cuenta día por día durante un mes"></svg>
+<div class="readout texto" id="bk06b-out" aria-live="polite"></div>
+<p class="hint">Un mes de ejemplo: empieza con 1 500; el día 1 paga 650 de arriendo, el 6 gasta 86,40, el 10, 15 y 22 retira 100 en cajero, el 18 retira 400 y el 30 recibe 1 450 de sueldo. Cada retiro pasado de los gratis cuesta 1.</p></div></section>
+<section><h2>El cierre del día y los procesos por lotes</h2><div class="prose"><p>El banco atiende a toda hora, pero su contabilidad necesita cortar: hay un día que termina y otro que empieza. El <b>cierre del día</b> (<i>end of day</i>, EOD) es el conjunto de procesos <b>por lotes</b> (<i>batch</i>), que trabajan miles de registros de una vez, en orden: aplicar lo pendiente, calcular el interés de cada cuenta y crédito, cobrar cuotas y comisiones, actualizar la mora, mandar los asientos al libro mayor general, extraer datos y abrir el día siguiente.</p><p>La <b>fecha contable</b> (<i>posting date</i> o <i>accounting date</i>) es distinta de la del reloj. Un movimiento a las 23:45 puede caer en la fecha contable del día que sigue, porque el corte ya pasó. En Banco Ejemplo el cierre va <b>de 23:30 a 03:30</b>. Durante esa <b>ventana</b> (<i>batch window</i>) el banco sigue atendiendo: responde consultas con la información que tiene y registra las operaciones nuevas en una cola que se aplica al terminar, o usa una copia de saldos que se actualiza. Las tarjetas suelen tener además un modo de respaldo (<b>autorización por delegación</b>, <i>stand-in</i>) para decidir cuando el <i>core</i> no puede.</p></div><figure class="fig fig-flujo" id="06-diagrama-4"><div class="lienzo"><svg viewBox="0 0 620 330" role="img" aria-label="La noche del core entre las 23:30 y las 03:30: corte de fecha, aplicar pendientes, después devengo, cuotas y comisiones en paralelo, actualizar saldos, asientos al libro mayor, reportes y apertura del nuevo día.">
+<defs><marker id="bk06-4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="30" width="110" height="52" rx="9" class="c-red"/>
+<text x="65.0" y="52" text-anchor="middle" class="t t-b" style="font-size:13px">Corte de</text>
+<text x="65.0" y="69" text-anchor="middle" class="t" style="font-size:13px">fecha</text>
+<rect x="150" y="30" width="120" height="52" rx="9" class="c-red"/>
+<text x="210.0" y="52" text-anchor="middle" class="t t-b" style="font-size:13px">Aplicar</text>
+<text x="210.0" y="69" text-anchor="middle" class="t" style="font-size:13px">pendientes</text>
+<path d="M120 56 L146 56" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk06-4-muted)"/>
+<rect x="310" y="10" width="150" height="40" rx="9" class="c-enl"/>
+<text x="385.0" y="34" text-anchor="middle" class="t t-b" style="font-size:13px">Devengo de interés</text>
+<path d="M270 56 L290 56 L290 30 L306 30" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk06-4-muted)"/>
+<path d="M460 30 L480 30 L480 200 L466 200" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<rect x="310" y="62" width="150" height="40" rx="9" class="c-enl"/>
+<text x="385.0" y="86" text-anchor="middle" class="t t-b" style="font-size:13px">Cobro de cuotas</text>
+<path d="M270 56 L290 56 L290 82 L306 82" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk06-4-muted)"/>
+<path d="M460 82 L480 82 L480 200 L466 200" style="fill:none;stroke:var(--muted);stroke-width:1.8"/>
+<rect x="310" y="114" width="150" height="40" rx="9" class="c-enl"/>
+<text x="385.0" y="138" text-anchor="middle" class="t t-b" style="font-size:13px">Comisiones</text>
+<path d="M270 56 L290 56 L290 134 L306 134" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk06-4-muted)"/>
+<path d="M460 134 L480 134 L480 200 L466 200" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk06-4-muted)"/>
+<rect x="310" y="176" width="150" height="48" rx="9" class="c-fis"/>
+<text x="385.0" y="204" text-anchor="middle" class="t t-b" style="font-size:13px">Saldos y mora</text>
+<path d="M306 200 L274 200" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk06-4-muted)"/>
+<rect x="150" y="176" width="120" height="48" rx="9" class="c-fis"/>
+<text x="210.0" y="196" text-anchor="middle" class="t t-b" style="font-size:13px">Asientos al</text>
+<text x="210.0" y="213" text-anchor="middle" class="t" style="font-size:13px">libro mayor</text>
+<path d="M146 200 L124 200" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk06-4-muted)"/>
+<rect x="10" y="176" width="110" height="48" rx="9" class="c-tra"/>
+<text x="65.0" y="204" text-anchor="middle" class="t t-b" style="font-size:13px">Reportes</text>
+<path d="M65 224 L65 250" style="fill:none;stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk06-4-muted)"/>
+<rect x="10" y="254" width="160" height="48" rx="9" class="d-sis"/>
+<text x="90.0" y="282" text-anchor="middle" class="t t-b" style="font-size:13px">Abrir nuevo día</text>
+<text x="200" y="270" text-anchor="start" class="t t-b" style="font-size:15px">ventana 23:30 → 03:30</text>
+<text x="200" y="292" text-anchor="start" class="t t-m" style="font-size:13px">las flechas son dependencias</text>
+</svg></div><figcaption><b>La noche del <i>core</i>.</b> Los pasos corren de izquierda a derecha en la ventana de 23:30 a 03:30. Las flechas son dependencias: no se puede cobrar cuotas sin haber aplicado antes los movimientos, ni mandar asientos sin haber calculado los intereses. Si un paso se detiene, todo lo que depende de él espera.</figcaption></figure><div class="lab" id="06-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cierre del día: avanza la noche y resuelve la falla</h3></div><p class="hint">Avanza paso a paso el cierre de 23:30. Para simplificar, este simulador corre los pasos uno detrás de otro y suma sus tiempos, aunque el devengo, las cuotas y las comisiones podrían ir en paralelo y acortar la noche. Si activas la falla, tendrás que decidir cómo seguir antes de que se acabe la ventana: un <b>punto de control</b> (<i>checkpoint</i>) es una marca de hasta dónde llegó un paso.</p><style>
+[id="06-lab-1"] .bk06a-l{display:grid;gap:4px}
+[id="06-lab-1"] .bk06a-p{display:grid;grid-template-columns:1fr auto;gap:8px;border:1px solid var(--line);border-radius:8px;padding:5px 10px;font:500 .86rem var(--f-display);background:var(--card)}
+[id="06-lab-1"] .bk06a-p.hecho{background:var(--good-soft)}
+[id="06-lab-1"] .bk06a-p.falla{background:var(--warm-soft);border-color:var(--warm)}
+[id="06-lab-1"] .bk06a-p small{grid-column:1/-1;color:var(--muted)}
+[id="06-lab-1"] .bk06a-check{font:500 .9rem var(--f-display);display:flex;gap:8px;align-items:center}
+</style>
+<label class="bk06a-check"><input type="checkbox" id="bk06a-f"> Hacer fallar el cobro de cuotas a mitad del paso (cae al 60 %)</label>
+<div class="btns"><button type="button" class="primary" id="bk06a-sig">Avanzar un paso</button><button type="button" id="bk06a-rei">Volver a las 23:30</button></div>
+<div class="btns" id="bk06a-dec" hidden><button type="button" data-d="reanudar">Reanudar desde el punto de control</button><button type="button" data-d="revertir">Revertir el paso y correrlo de nuevo</button><button type="button" data-d="sin">Correr el paso entero otra vez</button></div>
+<div class="readout texto" id="bk06a-out" aria-live="polite"></div>
+<div class="bk06a-l" id="bk06a-l"></div></div><div class="prose"><p>El cierre se vigila como una línea de producción. Cada paso guarda puntos de control: si falla a la mitad, se reanuda desde el último, sin repetir lo que ya se hizo. Sin eso, volver a correr un cobro podría cobrar dos veces.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Un cierre de día en miniatura con Python</h3></div><p>Vas a simular dos cuentas, sus retenciones y el devengo de interés de la noche. Solo necesitas Python 3. Guarda este programa como <code>cierre.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">from decimal import Decimal as D, ROUND_HALF_UP</span>
+<span class="ln"></span>
+<span class="ln">cuentas = {"patricia": {"contable": D("1540.00"), "retenido": D("150.00")},</span>
+<span class="ln">           "tienda": {"contable": D("9800.00"), "retenido": D("0.00")}}</span>
+<span class="ln">tasa_anual = D("0.02")</span>
+<span class="ln"></span>
+<span class="ln">for nombre, c in cuentas.items():</span>
+<span class="ln">    disponible = c["contable"] - c["retenido"]</span>
+<span class="ln">    interes = (c["contable"] * tasa_anual / D("360")).quantize(D("0.01"), ROUND_HALF_UP)</span>
+<span class="ln">    c["contable"] += interes</span>
+<span class="ln">    print(f"{nombre:9} disponible antes {disponible:&gt;8}  interés {interes:&gt;5}  contable {c['contable']:&gt;8}")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>python cierre.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 cierre.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Comprueba el interés de una cuenta a mano: saldo × 2 % ÷ 360.</span></li><li><span>Cambia <code>ROUND_HALF_UP</code> por <code>ROUND_DOWN</code> (impórtalo también) y compara.</span></li><li><span>Ejecuta el cierre dos veces dentro del programa (repite el bucle).</span></li></ol><p><b>Qué observar:</b> el interés se calcula sobre el saldo contable, no sobre el disponible (en tu banco puede ser distinto: es una regla del producto). Redondear para abajo cambia centavos que, por millones de cuentas, suman. Y repetir el bucle paga interés dos veces: por eso el cierre real marca cada cuenta como ya procesada en esa fecha contable.</p></div></section>
+<section><h2>Mainframe y COBOL: por qué siguen ahí</h2><div class="prose"><p>Muchos <i>core</i> corren en <b>mainframes</b> (computadoras grandes, hechas para procesar enormes cantidades de transacciones sin detenerse) y están escritos en <b>COBOL</b> (<i>COmmon Business-Oriented Language</i>), un lenguaje de 1959 pensado para el negocio, con aritmética decimal exacta. No están ahí por nostalgia: funcionan, procesan el cierre a tiempo y contienen décadas de reglas que el banco aprendió a golpes. El problema es que quedan menos personas que lo conozcan, el cambio es lento y conectarlo con la nube o con la app pide capas intermedias (el <a href="07-integracion.html">capítulo de integración</a>).</p><p>Banco Ejemplo no es el caso más antiguo: compró su <i>core</i> a un proveedor en <b>2006</b> y lo corre en servidores propios con un sitio alterno. Tiene más de veinte años y ya se habla de cambiarlo.</p></div></section>
+<section><h2>Alta disponibilidad: réplicas, sitio alterno, RTO y RPO</h2><div class="prose"><p>La <b>alta disponibilidad</b> (<i>high availability</i>) es el conjunto de medidas para que el sistema siga funcionando aunque algo falle. La pieza central es la <b>réplica</b> (<i>replication</i>): una copia de los datos en otra máquina, y para los desastres, en otra ciudad (<b>sitio alterno</b> o de recuperación, <i>disaster recovery site</i>).</p><p>Dos números miden qué tan bueno es el plan:</p><ul><li><b>RTO</b> (<i>Recovery Time Objective</i>, tiempo de recuperación objetivo): cuánto puede estar caído el servicio.</li><li><b>RPO</b> (<i>Recovery Point Objective</i>, punto de recuperación objetivo): cuánta información se tolera perder, medida en tiempo.</li></ul><p>Banco Ejemplo se fija <b>RTO 2 horas</b> y <b>RPO 0</b>: no se pierde ningún movimiento. Para lograr RPO 0 usa <b>réplica síncrona</b> (<i>synchronous replication</i>): el <i>core</i> no contesta «hecho» hasta que la copia también lo guardó. Es seguro pero cuesta: cada operación espera el viaje de ida y vuelta, así que los dos sitios no pueden estar demasiado lejos. La réplica <b>asíncrona</b> no espera, es más rápida y admite distancias largas, pero en una caída se pueden perder los últimos segundos.</p></div><figure class="fig fig-arquitectura" id="06-diagrama-5"><div class="lienzo"><svg viewBox="0 0 620 280" role="img" aria-label="Réplica síncrona: el core principal escribe, envía la copia al sitio alterno, espera su confirmación y recién entonces responde hecho; si el principal cae, el alterno toma su lugar.">
+<defs><marker id="bk06-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk06-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk06-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk06-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="10" y="20" width="110" height="48" rx="9" class="d-casa"/>
+<text x="65.0" y="40" text-anchor="middle" class="t t-b" style="font-size:13px">Canal</text>
+<text x="65.0" y="57" text-anchor="middle" class="t" style="font-size:13px">(app)</text>
+<rect x="200" y="20" width="180" height="48" rx="9" class="c-red"/>
+<text x="290.0" y="49" text-anchor="middle" class="t t-b" style="font-size:14px">Core principal</text>
+<rect x="470" y="20" width="140" height="48" rx="9" class="c-tra"/>
+<text x="540.0" y="49" text-anchor="middle" class="t t-b" style="font-size:14px">Sitio alterno</text>
+<line x1="65" y1="68" x2="65" y2="240" class="vida"/>
+<line x1="290" y1="68" x2="290" y2="240" class="vida"/>
+<line x1="540" y1="68" x2="540" y2="240" class="vida"/>
+<path d="M65 105 L286 105" style="fill:none;stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#bk06-5-apl)"/>
+<text x="177.5" y="98" text-anchor="middle" class="t" style="font-size:13px">① pide</text>
+<path d="M290 135 L536 135" style="fill:none;stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk06-5-red)"/>
+<text x="415.0" y="128" text-anchor="middle" class="t" style="font-size:13px">② copia</text>
+<path d="M540 175 L294 175" style="fill:none;stroke:var(--c-tra);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#bk06-5-tra)"/>
+<text x="415.0" y="168" text-anchor="middle" class="t" style="font-size:13px">③ guardado</text>
+<path d="M290 215 L69 215" style="fill:none;stroke:var(--c-enl);stroke-width:1.8;stroke-dasharray:5 4" marker-end="url(#bk06-5-enl)"/>
+<text x="177.5" y="208" text-anchor="middle" class="t" style="font-size:13px">④ hecho</text>
+<text x="10" y="265" text-anchor="start" class="t t-b" style="font-size:13px">sin ③ no hay ④: así el RPO es 0</text>
+</svg></div><figcaption><b>Principal y alterno.</b> Con réplica síncrona, el principal escribe, envía la copia y solo confirma cuando el alterno responde. Si el principal cae, el alterno toma su lugar: RPO 0 (nada se perdió) y el RTO es lo que tarde el cambio.</figcaption></figure><div class="prose"><p>Un plan que no se prueba no existe: los bancos hacen ejercicios de conmutación (<i>failover</i>) al sitio alterno y el supervisor pide las evidencias (<a href="05-contabilidad-y-regulacion.html">capítulo 5</a>).</p></div></section>
+<section><h2>Modernizar sin apagar el banco</h2><div class="prose"><p>Cambiar el <i>core</i> es como cambiar los motores de un avión en vuelo. Hay tres caminos:</p><ul><li><b>Reemplazo total</b> (<i>big bang</i>): se apaga el viejo un fin de semana y se enciende el nuevo. Rápido en teoría, muy riesgoso.</li><li><b>Por módulos:</b> primero los créditos, después las cuentas, con un periodo en que conviven dos sistemas.</li><li><b>La higuera estranguladora</b> (<i>strangler fig</i>): se construye lo nuevo alrededor del viejo y, función por función, las peticiones se desvían hacia lo nuevo, hasta que al viejo no le queda nada que hacer. El nombre viene de una planta que crece sobre un árbol y termina reemplazándolo; lo popularizó Martin Fowler para el software.</li></ul></div><figure class="fig fig-arquitectura" id="06-diagrama-6"><div class="lienzo"><svg viewBox="0 0 620 260" role="img" aria-label="Higuera estranguladora en tres fotos: primero la capa de enrutamiento manda todo al core viejo, luego desvía algunas funciones al nuevo y al final el viejo se apaga.">
+<defs><marker id="bk06-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk06-6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="105" y="18" text-anchor="middle" class="t t-b" style="font-size:13px">1. Todo al viejo</text>
+<rect x="10" y="30" width="190" height="36" rx="9" class="c-tra"/>
+<text x="105.0" y="52" text-anchor="middle" class="t t-b" style="font-size:12px">Capa de enrutamiento</text>
+<rect x="10" y="110" width="88" height="104" rx="9" class="caja"/>
+<text x="54.0" y="158" text-anchor="middle" class="t t-b" style="font-size:13px">Core</text>
+<text x="54.0" y="175" text-anchor="middle" class="t" style="font-size:13px">viejo</text>
+<rect x="112" y="110" width="88" height="104" rx="9" class="caja apagado"/>
+<text x="156.0" y="158" text-anchor="middle" class="t t-b" style="font-size:13px">Core</text>
+<text x="156.0" y="175" text-anchor="middle" class="t" style="font-size:13px">nuevo</text>
+<path d="M54 66 L54 106" style="fill:none;stroke:var(--muted);stroke-width:4" marker-end="url(#bk06-6-muted)"/>
+<text x="311" y="18" text-anchor="middle" class="t t-b" style="font-size:13px">2. Mitad y mitad</text>
+<rect x="216" y="30" width="190" height="36" rx="9" class="c-tra"/>
+<text x="311.0" y="52" text-anchor="middle" class="t t-b" style="font-size:12px">Capa de enrutamiento</text>
+<rect x="216" y="110" width="88" height="104" rx="9" class="caja"/>
+<text x="260.0" y="158" text-anchor="middle" class="t t-b" style="font-size:13px">Core</text>
+<text x="260.0" y="175" text-anchor="middle" class="t" style="font-size:13px">viejo</text>
+<rect x="318" y="110" width="88" height="104" rx="9" class="c-enl"/>
+<text x="362.0" y="158" text-anchor="middle" class="t t-b" style="font-size:13px">Core</text>
+<text x="362.0" y="175" text-anchor="middle" class="t" style="font-size:13px">nuevo</text>
+<path d="M260 66 L260 106" style="fill:none;stroke:var(--muted);stroke-width:3" marker-end="url(#bk06-6-muted)"/>
+<path d="M362 66 L362 106" style="fill:none;stroke:var(--c-enl);stroke-width:2" marker-end="url(#bk06-6-enl)"/>
+<text x="517" y="18" text-anchor="middle" class="t t-b" style="font-size:13px">3. Viejo apagado</text>
+<rect x="422" y="30" width="190" height="36" rx="9" class="c-tra"/>
+<text x="517.0" y="52" text-anchor="middle" class="t t-b" style="font-size:12px">Capa de enrutamiento</text>
+<rect x="422" y="110" width="88" height="104" rx="9" class="caja apagado"/>
+<text x="466.0" y="158" text-anchor="middle" class="t t-b" style="font-size:13px">Core</text>
+<text x="466.0" y="175" text-anchor="middle" class="t" style="font-size:13px">viejo</text>
+<rect x="524" y="110" width="88" height="104" rx="9" class="c-enl"/>
+<text x="568.0" y="158" text-anchor="middle" class="t t-b" style="font-size:13px">Core</text>
+<text x="568.0" y="175" text-anchor="middle" class="t" style="font-size:13px">nuevo</text>
+<path d="M568 66 L568 106" style="fill:none;stroke:var(--c-enl);stroke-width:4" marker-end="url(#bk06-6-enl)"/>
+<text x="10" y="246" text-anchor="start" class="t t-m" style="font-size:13px">las funciones se mueven una a una; la ruta puede volver atrás</text>
+</svg></div><figcaption><b>Higuera estranguladora en tres fotos.</b> Una capa de enrutamiento recibe todas las peticiones. Al principio las manda al <i>core</i> viejo; luego desvía algunas funciones al nuevo (en color); al final el viejo se apaga. Si algo va mal, la ruta vuelve atrás sin apagar el banco.</figcaption></figure><div class="prose"><p>Las migraciones pueden salir mal aunque los datos pasen bien. En abril de 2018, el banco británico TSB movió a sus clientes a una plataforma nueva: según los dos reguladores, la <b>FCA</b> (<i>Financial Conduct Authority</i>, autoridad de conducta financiera) y la <b>PRA</b> (<i>Prudential Regulation Authority</i>, autoridad de regulación prudencial), los datos se migraron con éxito, pero la plataforma falló enseguida y afectó la banca en oficinas, por teléfono, en línea y en la app; volver a la normalidad tardó hasta diciembre de ese año. En diciembre de 2022 los reguladores lo multaron con 48,65 millones de libras por fallas de gestión del riesgo operacional y de gobierno, incluida la gestión de su proveedor de tecnología. La lección no es «no cambiar», sino probar con carga real, decidir de antemano cuándo volver atrás y no mezclar el riesgo de todo en una sola noche.</p></div></section>
+<section><h2>Core en la nube y banca como servicio</h2><div class="prose"><p>Un <i>core</i> puede correr en la nube pública en vez de en los servidores del banco. Hay productos del mercado que se venden así, como <b>Mambu</b> o <b>Thought Machine</b>, junto a los clásicos como Temenos, Oracle FLEXCUBE o Infosys Finacle, y uno de código abierto, <b>Apache Fineract</b>. La nube da capacidad que crece según la demanda, pero trae preguntas de datos, proveedor y salida (el capítulo 5).</p><p>La <b>banca como servicio</b> (<i>Banking as a Service</i>, BaaS) es alquilar las funciones de un banco: una empresa que no es banco ofrece cuentas o tarjetas a sus clientes a través de las <b>APIs</b> (<i>Application Programming Interfaces</i>, puertas para que un programa pida cosas a otro) de un banco que sí lo es, con su <i>core</i> detrás. El banco sigue siendo responsable ante el regulador, y por eso debe conocer al cliente y vigilar lo que la otra empresa hace en su nombre.</p><p>El <i>core</i> a fondo (su modelo de datos, el libro mayor, el motor de productos, el cierre y las migraciones con todo detalle) está en el curso <a href="https://aaramirez.github.io/core-bancario/temario.html" target="_blank" rel="noopener">Core bancario</a>.</p></div><div class="caso"><b>Un caso real</b><p>Un banco de la región tardaba más de la cuenta en cerrar la noche del sueldo y algunas mañanas los saldos aparecían desactualizados en la app. No era la máquina: un paso de comisiones recorría todas las cuentas una por una, incluidas las cerradas. Reordenar dependencias, correr en paralelo lo que no dependía de nada y guardar puntos de control redujo la ventana y dejó margen para una falla sin amanecer en problemas.</p></div><div class="ml"><b>En la práctica</b><p>Cuando un cliente diga «la app me muestra un saldo distinto», pregunta cuál de los dos mira (disponible o contable), si hay retenciones pendientes y a qué hora hizo la operación (puede ser la fecha contable siguiente). Si diseñas algo que mueve dinero, define quién es la fuente de verdad del saldo y no guardes una copia tuya.</p></div><div class="prose"><p><b>Lo que te llevas:</b> el <i>core</i> es la fuente de verdad del saldo: todo lo demás lo consulta y nada lo contradice.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el saldo disponible de Patricia puede ser menor que el contable?</summary><p>Porque hay retenciones: montos ya comprometidos (una autorización con tarjeta, un hotel) que aún no se han cobrado.</p></details><details><summary>¿Qué es la fecha contable y por qué un movimiento de las 23:45 puede tener la del día siguiente?</summary><p>Es la fecha con la que el banco lo registra en su contabilidad; si el corte ya pasó, entra en el día siguiente.</p></details><details><summary>¿Para qué sirven los puntos de control del cierre?</summary><p>Para reanudar un proceso que falló desde donde iba, sin repetir lo ya hecho ni cobrar dos veces.</p></details><details><summary>¿Qué significan RTO 2 horas y RPO 0?</summary><p>El servicio puede estar caído hasta 2 horas y no se puede perder ningún movimiento.</p></details><details><summary>¿En qué consiste la higuera estranguladora?</summary><p>En reemplazar el sistema viejo función por función, desviando las peticiones al nuevo hasta que el viejo queda sin trabajo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es una transacción ACID y por qué un <i>core</i> la necesita?<small>Pista: busca «propiedades ACID base de datos».</small></li><li>¿Cuánto tarda la luz en recorrer 100 kilómetros de fibra y por qué eso limita la réplica síncrona?<small>Pista: busca «latencia por kilómetro en fibra óptica».</small></li><li>¿Qué es el COBOL de «punto fijo» y en qué se diferencia de la coma flotante?<small>Pista: busca «decimal fixed point vs floating point money».</small></li><li>¿Qué es un <i>ledger</i> inmutable y en qué se parece a un registro de eventos?<small>Pista: busca «event sourcing ledger».</small></li><li>¿Cómo se llaman los ambientes de desarrollo, pruebas y producción, y por qué se separan?<small>Pista: busca «ambientes de despliegue de software».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://martinfowler.com/bliki/StranglerFigApplication.html" target="_blank" rel="noopener">Martin Fowler: la higuera estranguladora (inglés) <small>lectura</small></a><a class="vid" href="https://www.fca.org.uk/news/press-releases/tsb-fined-48m-operational-resilience-failings" target="_blank" rel="noopener">FCA: la multa a TSB por la migración (inglés) <small>caso</small></a><a class="vid" href="https://www.ibm.com/think/topics/cobol" target="_blank" rel="noopener">IBM: qué es COBOL (inglés) <small>lectura</small></a><a class="vid" href="https://fineract.apache.org/" target="_blank" rel="noopener">Apache Fineract: un core de código abierto (inglés) <small>herramienta</small></a><a class="vid" href="https://bian.org/" target="_blank" rel="noopener">BIAN: la red de arquitectura para la industria bancaria (inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const f=n=>n.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+  let con,H,log,msg;
+  function reset(){con=1200;H=[];log=[];msg='Patricia tiene 1 200 dólares y nada retenido.';draw();}
+  const disp=()=>con-H.reduce((a,x)=>a+x.m,0);
+  const nota=(que,dc,dr)=>log.unshift({que,dc,dr});
+  function auth(id,nombre,m){
+    if(m>disp()){msg='Rechazada: '+nombre+' pide '+f(m)+' y el disponible es '+f(disp())+'.';return;}
+    H.push({id,nombre,m});nota(nombre+' (retención)',0,m);msg=nombre+': aprobada. Baja el disponible; el contable todavía no.';
+  }
+  const OPS=[
+    ['Pagar 86,40 con débito',()=>auth('sup','Supermercados La Plaza',86.4)],
+    ['El hotel retiene 150',()=>auth('hot','Hotel',150)],
+    ['El hotel cobra 120',()=>{const i=H.findIndex(x=>x.id==='hot');if(i<0){msg='No hay retención de hotel que cobrar.';return;}const h=H.splice(i,1)[0];con-=120;nota('Cargo final del hotel',-120,-h.m);msg='Se cobran 120 y se libera la retención de 150.';}],
+    ['Llega transferencia de 200',()=>{con+=200;nota('Transferencia recibida',200,0);msg='Entra por los dos saldos a la vez.';}],
+    ['Retirar 100 (cajero ajeno)',()=>{if(102.5>disp()){msg='Rechazado: hacen falta 102,50 y el disponible es '+f(disp())+'.';return;}con-=102.5;nota('Retiro 100 + comisión 2,50',-102.5,0);msg='En este ejemplo el retiro se contabiliza en el acto.';}],
+    ['Compra de 1 000',()=>auth('gran'+log.length,'Compra grande',1000)],
+    ['Cierre de la noche (compensa)',()=>{const s=H.filter(x=>x.id!=='hot');if(!s.length){msg='No hay compras pendientes de compensar; la retención del hotel sigue.';return;}let t=0;s.forEach(x=>{t+=x.m;});con-=t;H=H.filter(x=>x.id==='hot');nota('Compensación de compras',-t,-t);msg='Las compras pendientes se contabilizan: baja el contable y se liberan sus retenciones. La del hotel sigue esperando.';}]
+  ];
+  const bar=$('#bk06c-ops');
+  OPS.forEach(([n,fn])=>{const b=document.createElement('button');b.type='button';b.textContent=n;b.addEventListener('click',()=>{fn();draw();});bar.appendChild(b);});
+  const r=document.createElement('button');r.type='button';r.textContent='Volver a empezar';r.addEventListener('click',reset);bar.appendChild(r);
+  function draw(){
+    $('#bk06c-con').textContent=f(con);$('#bk06c-ret').textContent=f(H.reduce((a,x)=>a+x.m,0));$('#bk06c-dis').textContent=f(disp());
+    $('#bk06c-out').innerHTML='<span>'+msg+'</span>';
+    $('#bk06c-t').innerHTML=log.length?'<table><tr><th>movimiento</th><th>contable</th><th>retención</th></tr>'+log.map(x=>'<tr><td>'+x.que+'</td><td>'+(x.dc?f(x.dc):'-')+'</td><td>'+(x.dr?f(x.dr):'-')+'</td></tr>').join('')+'</table>':'';
+  }
+  reset();
+})();
+</script>
+<script>
+(function(){
+  const {$,bindOut}=window.Lab;
+  const MOV={1:[['arriendo',-650]],6:[['supermercado',-86.4]],10:[['retiro',-100]],15:[['retiro',-100]],18:[['retiro',-400]],22:[['retiro',-100]],30:[['sueldo',1450]]};
+  const f=n=>n.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2});
+  function sim(){
+    const t=+$('#bk06b-t').value/100,com=+$('#bk06b-c').value,min=+$('#bk06b-m').value,pen=+$('#bk06b-p').value,lim=+$('#bk06b-l').value,gr=+$('#bk06b-g').value;
+    let s=1500,int=0,cargos=0,n=0,bajo=false;const rech=[],S=[];
+    for(let d=1;d<=30;d++){
+      (MOV[d]||[]).forEach(([q,m])=>{
+        if(q==='retiro'&&-m>lim){rech.push('día '+d+': retiro de '+(-m)+' rechazado por el límite');return;}
+        if(m<0&&s+m<0){rech.push('día '+d+': '+q+' rechazado, saldo insuficiente');return;}
+        s+=m;if(q==='retiro'){n++;if(n>gr){s-=1;cargos+=1;}}
+      });
+      if(s<min)bajo=true;
+      int+=Math.max(s,0)*t/360;S.push(s);
+    }
+    const otros=com+(bajo?pen:0);s+=int-otros;cargos+=otros;S.push(s);
+    return {S,int,cargos,rech,bajo,final:s,min};
+  }
+  function draw(){
+    const r=sim();const max=Math.max(1500,...r.S),lo=Math.min(0,...r.S);
+    const Y=v=>200-(v-lo)/(max-lo)*180,X=k=>40+k*15.5;
+    let h='<line x1="40" y1="'+Y(0)+'" x2="505" y2="'+Y(0)+'" style="stroke:var(--muted)"/>';
+    h+='<line x1="40" y1="'+Y(r.min)+'" x2="505" y2="'+Y(r.min)+'" style="stroke:var(--warm);stroke-dasharray:4 4"/><text x="45" y="'+(Y(r.min)-4)+'" text-anchor="start" style="fill:var(--warm);font-size:14px">saldo mínimo</text>';
+    h+='<polyline points="'+r.S.map((v,k)=>X(k)+','+Y(v)).join(' ')+'" style="fill:none;stroke:var(--accent);stroke-width:2.6"/>';
+    h+='<text x="6" y="'+(Y(max)+12)+'" class="bk06b-tx">'+Math.round(max)+'</text><text x="6" y="'+(Y(0))+'" class="bk06b-tx">0</text><text x="40" y="226" class="bk06b-tx">día 1</text><text x="505" y="226" text-anchor="end" class="bk06b-tx">cierre del mes</text>';
+    $('#bk06b-g1').innerHTML=h;
+    $('#bk06b-out').innerHTML='<span><b>Interés ganado:</b> '+f(r.int)+' · <b>comisiones y cargos:</b> '+f(r.cargos)+'</span>'+
+      '<span class="big">Neto para el cliente: '+f(r.int-r.cargos)+' · saldo final '+f(r.final)+'</span>'+
+      (r.bajo?'<span class="warn">Bajó del saldo mínimo al menos un día.</span>':'<span class="ok">Nunca bajó del saldo mínimo.</span>')+
+      r.rech.map(x=>'<span class="warn">'+x+'</span>').join('');
+  }
+  const F={t:v=>v+' %',c:v=>v+' USD',m:v=>v+' USD',p:v=>v+' USD',l:v=>v+' USD',g:v=>String(v)};
+  Object.keys(F).forEach(k=>{bindOut('#bk06b-'+k,F[k]);$('#bk06b-'+k).addEventListener('input',draw);});
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const P=[['Corte de la fecha contable',5,'ninguno'],['Aplicar pendientes y retenciones',20,'paso 1'],['Devengar intereses',35,'paso 2'],['Cobrar cuotas',30,'paso 2'],['Cobrar comisiones',15,'paso 2'],['Actualizar saldos y mora',25,'pasos 3, 4 y 5'],['Asientos al libro mayor',20,'paso 6'],['Extracciones y reportes',40,'paso 7'],['Abrir el nuevo día',5,'paso 8']];
+  let i,min,nota,fallo,decidiendo;
+  const hora=m=>{const t=(23*60+30+m)%1440;return String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');};
+  function reset(){i=0;min=0;nota='Son las 23:30. La ventana cierra a las 03:30.';fallo=false;decidiendo=false;draw();}
+  function draw(){
+    $('#bk06a-l').innerHTML=P.map((p,k)=>'<div class="bk06a-p'+(k<i?' hecho':'')+(decidiendo&&k===3?' falla':'')+'"><span>'+(k+1)+'. '+p[0]+'</span><span>'+p[1]+' min</span><small>depende de: '+p[2]+'</small></div>').join('');
+    const fin=i===P.length;
+    let extra='';
+    if(fin)extra=min<=240?'<span class="ok">Cierre terminado a las '+hora(min)+', dentro de la ventana.</span>':'<span class="warn">Terminó a las '+hora(min)+', '+(min-240)+' minutos después de las 03:30: las sucursales y la app empiezan el día con datos atrasados.</span>';
+    $('#bk06a-out').innerHTML='<span class="big">'+hora(min)+' · '+i+' de '+P.length+' pasos</span><span>'+nota+'</span>'+extra;
+    $('#bk06a-sig').disabled=fin||decidiendo;$('#bk06a-dec').hidden=!decidiendo;
+  }
+  $('#bk06a-sig').addEventListener('click',()=>{
+    if(i>=P.length||decidiendo)return;
+    if(i===3&&$('#bk06a-f').checked&&!fallo){fallo=true;decidiendo=true;min+=Math.round(P[3][1]*0.6);nota='El cobro de cuotas se detuvo al 60 %. Hay cuentas ya cobradas y otras no. Decide qué hacer (diagnosticar cuesta 20 minutos).';draw();return;}
+    min+=P[i][1];nota='Listo: '+P[i][0].toLowerCase()+'.';i++;draw();
+  });
+  $('#bk06a-dec').querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{
+    const d=b.dataset.d,n=P[3][1];min+=20;
+    if(d==='reanudar'){min+=Math.round(n*0.4);nota='Reanudado desde el último punto de control: solo el 40 % que faltaba. Nadie paga dos veces.';}
+    else if(d==='revertir'){min+=18+n;nota='Se revirtieron las cuotas ya cobradas (18 min) y el paso corrió completo. Es correcto, pero gasta mucho tiempo de la ventana.';}
+    else{min+=n;nota='Sin punto de control: el paso volvió a cobrar a las cuentas del primer 60 %. Se cobraron cuotas dos veces y habrá reclamos y reversos mañana.';}
+    decidiendo=false;i=4;draw();
+  }));
+  $('#bk06a-rei').addEventListener('click',reset);
+  $('#bk06a-f').addEventListener('change',reset);
+  reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Detección de fraude · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="deteccion-de-fraude">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 23 DE 24</span><h1>Detección de fraude: la plataforma en tiempo real</h1><p class="lede">El banco tiene 50 milisegundos para decidir si una compra es de Patricia o de quien le robó la cartera. Este capítulo abre la plataforma que decide: qué fraudes existen, cómo se puntúa un evento, qué cuesta equivocarse hacia cada lado y qué pasa cuando quien autoriza el pago es la propia víctima.</p><p class="descargas"><a href="23-deteccion-de-fraude.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Domingo 18 de abril de 2027. A las 22:40 Patricia Rojas llama a Contacto Uno, habla con Gabriel y bloquea su tarjeta terminada en <b>4417</b>. Dos minutos después alguien intenta comprar por internet con ella y recibe un rechazo, porque la tarjeta ya no sirve. Fue suerte de tiempos: Patricia llamó rápido.</p><p>Imagina que no se hubiera dado cuenta hasta la mañana siguiente. A las 22:42 el banco habría tenido que decidir <b>solo</b>, sin que nadie le avisara, si esa compra era de ella. Tenía su historia: paga el supermercado los sábados, compra en línea de vez en cuando en tiendas conocidas, casi siempre desde su teléfono. Esta compra llegaba desde un equipo nunca visto, a una tienda nueva, de noche. Eso es lo que mira una <b>plataforma antifraude</b> (<i>fraud detection platform</i>), y lo hace en menos tiempo del que dura un parpadeo.</p><p>En Banco Ejemplo, quien cuida los modelos de esa plataforma es <b>Aurora Salcedo</b>, científica de datos del equipo antifraude.</p></div></section>
+<section><h2>Los tipos: tarjeta presente y no presente, robo de cuenta, ingeniería social, fraude en la solicitud y fraude interno</h2><div class="analogia"><b>Imagínalo así</b><p>Un portero de edificio no tiene un solo ladrón en la cabeza. Está el que usa una llave copiada, el que se hace pasar por repartidor, el que convence a un vecino para que le abra y el que trabaja en el edificio. Cada uno se detecta de otra manera, así que el portero que solo mira llaves deja pasar a tres.</p></div><div class="prose"><ul><li><b>Tarjeta presente</b> (<i>card present</i>): tarjeta robada o clonada usada en un terminal o un cajero. El chip hizo muy difícil copiarla, pero una tarjeta robada con su PIN sigue sirviendo.</li><li><b>Tarjeta no presente</b> (<i>card not present</i>, <b>CNP</b>): compras en línea o por teléfono con datos robados. Aquí no hay chip que firme. Antes del robo grande suelen venir las <b>pruebas de tarjeta</b> (<i>card testing</i>): decenas de compras mínimas para saber cuáles funcionan.</li><li><b>Robo de cuenta</b> (<b>ATO</b>, <i>account takeover</i>): el ladrón entra a la app o a la banca por internet con la clave robada, cambia el teléfono o el correo y vacía la cuenta. Es lo que intentó quien encontró la cartera de Patricia al llamar a las 23:05 para cambiar el celular.</li><li><b>Ingeniería social</b> (<i>social engineering</i>): el ladrón no rompe nada, convence a la persona para que entregue la clave o envíe el dinero ella misma.</li><li><b>Fraude en la solicitud</b> (<i>application fraud</i>): se abre una cuenta o se pide un crédito con una identidad falsa, robada o <b>sintética</b> (mezcla de datos reales e inventados).</li><li><b>Fraude interno</b> (<i>internal fraud</i>): un empleado o un comercio cómplice usa su acceso.</li></ul></div><figure class="fig fig-esquema" id="23-diagrama-1"><div class="lienzo"><svg viewBox="0 0 700 340" role="img" aria-label="Seis tipos de fraude con su puerta de entrada, quién autoriza la operación y la señal que suele delatarlo: tarjeta presente, tarjeta no presente, robo de cuenta, ingeniería social, fraude en la solicitud y fraude interno.">
+<defs></defs>
+<rect x="8" y="8" width="220" height="156" rx="10" class="c-red"/>
+<text x="118" y="34" class="t t-b" style="font-size:13px" text-anchor="middle">Tarjeta presente</text>
+<text x="20" y="62" class="t t-m" style="font-size:11px">autoriza:</text>
+<text x="20" y="82" class="t" style="font-size:12px">el ladrón con la tarjeta</text>
+<text x="20" y="116" class="t t-m" style="font-size:11px">se delata por:</text>
+<text x="20" y="136" class="t" style="font-size:12px">terminal lejano y raro</text>
+<rect x="240" y="8" width="220" height="156" rx="10" class="c-red"/>
+<text x="350" y="34" class="t t-b" style="font-size:13px" text-anchor="middle">Tarjeta no presente</text>
+<text x="252" y="62" class="t t-m" style="font-size:11px">autoriza:</text>
+<text x="252" y="82" class="t" style="font-size:12px">el ladrón con los datos</text>
+<text x="252" y="116" class="t t-m" style="font-size:11px">se delata por:</text>
+<text x="252" y="136" class="t" style="font-size:12px">pruebas chicas, equipo nuevo</text>
+<rect x="472" y="8" width="220" height="156" rx="10" class="c-tra"/>
+<text x="582" y="34" class="t t-b" style="font-size:13px" text-anchor="middle">Robo de cuenta</text>
+<text x="484" y="62" class="t t-m" style="font-size:11px">autoriza:</text>
+<text x="484" y="82" class="t" style="font-size:12px">el ladrón en la app</text>
+<text x="484" y="116" class="t t-m" style="font-size:11px">se delata por:</text>
+<text x="484" y="136" class="t" style="font-size:12px">cambio de teléfono</text>
+<rect x="8" y="176" width="220" height="156" rx="10" class="c-apl"/>
+<text x="118" y="202" class="t t-b" style="font-size:13px" text-anchor="middle">Ingeniería social</text>
+<text x="20" y="230" class="t t-m" style="font-size:11px">autoriza:</text>
+<text x="20" y="250" class="t" style="font-size:12px">la propia clienta</text>
+<text x="20" y="284" class="t t-m" style="font-size:11px">se delata por:</text>
+<text x="20" y="304" class="t" style="font-size:12px">beneficiario nuevo, apuro</text>
+<rect x="240" y="176" width="220" height="156" rx="10" class="c-fis"/>
+<text x="350" y="202" class="t t-b" style="font-size:13px" text-anchor="middle">En la solicitud</text>
+<text x="252" y="230" class="t t-m" style="font-size:11px">autoriza:</text>
+<text x="252" y="250" class="t" style="font-size:12px">el falso solicitante</text>
+<text x="252" y="284" class="t t-m" style="font-size:11px">se delata por:</text>
+<text x="252" y="304" class="t" style="font-size:12px">datos que no cuadran</text>
+<rect x="472" y="176" width="220" height="156" rx="10" class="d-sis"/>
+<text x="582" y="202" class="t t-b" style="font-size:13px" text-anchor="middle">Interno</text>
+<text x="484" y="230" class="t t-m" style="font-size:11px">autoriza:</text>
+<text x="484" y="250" class="t" style="font-size:12px">un empleado</text>
+<text x="484" y="284" class="t t-m" style="font-size:11px">se delata por:</text>
+<text x="484" y="304" class="t" style="font-size:12px">accesos fuera de hora</text>
+</svg></div><figcaption><b>Seis fraudes, seis puertas.</b> Cada recuadro muestra por dónde entra el fraude, quién lo autoriza y qué señal suele delatarlo. Lee primero la columna del que autoriza: cuando es la propia clienta, las defensas de identidad (contraseña, rostro, dispositivo) no sirven, porque todo es correcto.</figcaption></figure></section>
+<section><h2>La plataforma: recibir el evento, enriquecerlo, puntuarlo y decidir dentro del tiempo de la autorización</h2><div class="analogia"><b>Imagínalo así</b><p>En el control de un aeropuerto, cada maleta pasa por el escáner en segundos. El equipo no tiene tiempo de abrir un expediente: mira la imagen, la compara con lo que ya sabe y decide pasar, revisar o retener. La investigación a fondo ocurre después, en otra sala.</p></div><div class="prose"><p>La plataforma no vive aparte: está <b>dentro del camino de la autorización</b> de la tarjeta, y también en el de las transferencias, los inicios de sesión y los cambios de datos. Cada operación es un <b>evento</b> (<i>event</i>). El recorrido es siempre el mismo:</p><ol class="steps"><li><span><b>Recibir</b> el evento: monto, comercio, país, canal, dispositivo, hora.</span></li><li><span><b>Enriquecer</b> (<i>enrichment</i>): agregar lo que el mensaje no trae. Cuántas compras hizo en la última hora, si ese dispositivo ya se conocía, a qué distancia está del último pago presencial, si el beneficiario está marcado. Esto sale de almacenes rápidos en memoria llamados <b>almacén de variables</b> (<i>feature store</i>).</span></li><li><span><b>Puntuar</b> (<i>scoring</i>): reglas y modelos producen un número de riesgo, por ejemplo de 0 a 1 000.</span></li><li><span><b>Decidir</b>: <b>aprobar</b>, <b>retar</b> (pedir una confirmación en la app o <b>3-D Secure</b>, <i>Three-Domain Secure</i>, un paso extra de verificación del comprador en las compras en línea), <b>rechazar</b> o <b>mandar a revisión</b> a un analista.</span></li><li><span><b>Registrar</b> todo, para investigar y aprender.</span></li></ol><p>En Banco Ejemplo, todo eso debe caber en <b>50 milisegundos</b> dentro de la autorización, incluso en el pico de un viernes de quincena a las 19:00, con <b>350 transacciones de tarjeta por segundo</b>. Si el motor no contesta a tiempo, hay que tener decidido qué hacer: aprobar bajo un límite, o aplicar una regla de respaldo mínima. No contestar no es una opción.</p></div><figure class="fig fig-flujo" id="23-diagrama-2"><div class="lienzo"><svg viewBox="0 0 700 380" role="img" aria-label="Secuencia de una decisión: la compra pasa por el adquirente y la red y llega al procesador y al banco, que consulta a la plataforma, que enriquece el evento con el historial, aplica reglas y modelo y contesta en 50 milisegundos; después, sin prisa, la alerta y el aprendizaje.">
+<defs><marker id="bk23-d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk23-d2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk23-d2-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="bk23-d2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="8" y="6" width="104" height="34" rx="10" class="d-casa"/>
+<text x="60.0" y="27" class="t t-b" style="font-size:12px" text-anchor="middle">Comercio</text>
+<path d="M60 41 L60 292" class="ln" style="stroke-width:1;fill:none"/>
+<rect x="148" y="6" width="104" height="34" rx="10" class="d-inet"/>
+<text x="200.0" y="20" class="t t-b" style="font-size:11px" text-anchor="middle">Adquirente</text>
+<text x="200.0" y="34" class="t t-b" style="font-size:11px" text-anchor="middle">y red</text>
+<path d="M200 41 L200 292" class="ln" style="stroke-width:1;fill:none"/>
+<rect x="288" y="6" width="104" height="34" rx="10" class="d-oper"/>
+<text x="340.0" y="20" class="t t-b" style="font-size:11px" text-anchor="middle">Procesador</text>
+<text x="340.0" y="34" class="t t-b" style="font-size:11px" text-anchor="middle">y banco</text>
+<path d="M340 41 L340 292" class="ln" style="stroke-width:1;fill:none"/>
+<rect x="448" y="6" width="104" height="34" rx="10" class="c-tra"/>
+<text x="500.0" y="27" class="t t-b" style="font-size:12px" text-anchor="middle">Plataforma</text>
+<path d="M500 41 L500 292" class="ln" style="stroke-width:1;fill:none"/>
+<rect x="588" y="6" width="104" height="34" rx="10" class="d-sis"/>
+<text x="640.0" y="27" class="t t-b" style="font-size:12px" text-anchor="middle">Datos</text>
+<path d="M640 41 L640 292" class="ln" style="stroke-width:1;fill:none"/>
+<path d="M60 66 L199 66" class="ln s-red" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d2-red)"/>
+<text x="130" y="58" class="t" style="font-size:11px" text-anchor="middle">compra</text>
+<path d="M200 90 L339 90" class="ln s-red" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d2-red)"/>
+<text x="270" y="82" class="t t-mono" style="font-size:11px" text-anchor="middle">0100</text>
+<path d="M340 118 L499 118" class="ln s-tra" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d2-tra)"/>
+<text x="420" y="110" class="t" style="font-size:11px" text-anchor="middle">¿es ella?</text>
+<path d="M500 140 L639 140" class="ln" style="stroke-width:1.8;fill:none;stroke:var(--d-sis)" marker-end="url(#bk23-d2-sis)"/>
+<text x="570" y="132" class="t" style="font-size:11px" text-anchor="middle">historial</text>
+<path d="M640 168 L501 168" class="ln  ln-d" style="stroke-width:1.8;fill:none;stroke:var(--d-sis)" marker-end="url(#bk23-d2-sis)"/>
+<text x="570" y="160" class="t" style="font-size:11px" text-anchor="middle">variables</text>
+<rect x="440" y="182" width="120" height="40" rx="10" class="c-tra"/>
+<text x="500.0" y="206" class="t t-b" style="font-size:11px" text-anchor="middle">reglas + modelo</text>
+<path d="M500 246 L341 246" class="ln s-tra" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d2-tra)"/>
+<text x="420" y="239" class="t" style="font-size:11px" text-anchor="middle">riesgo 120: aprobar</text>
+<path d="M340 262 L61 262" class="ln s-red ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d2-red)"/>
+<text x="200" y="254" class="t" style="font-size:11px" text-anchor="middle">respuesta a la caja</text>
+<path d="M540 118 L540 118" class="ln" style="stroke-width:1.8;fill:none"/>
+<path d="M660 116v126" class="ln s-warm" style="stroke-width:3;fill:none"/>
+<text x="668" y="180" class="t t-b k-warm" style="font-size:14px">≤</text>
+<text x="668" y="196" class="t t-b k-warm" style="font-size:14px">50</text>
+<text x="668" y="212" class="t t-b k-warm" style="font-size:12px">ms</text>
+<rect x="8" y="308" width="684" height="62" rx="10" class="caja"/>
+<text x="350.0" y="335" class="t t-b" style="font-size:12px" text-anchor="middle">Después, sin prisa</text>
+<text x="350.0" y="352" class="t" style="font-size:12px" text-anchor="middle">alerta al analista · análisis de redes de mulas · etiquetas y reentrenamiento</text>
+</svg></div><figcaption><b>Los 50 milisegundos de una decisión.</b> La compra llega al procesador y al banco; el banco le pregunta a la plataforma antifraude y espera. Dentro de la plataforma, el enriquecimiento consulta el historial, las reglas y el modelo puntúan, y vuelve una decisión. El reparto del tiempo es orientativo. Debajo, lo que pasa después y sin prisa: la alerta al analista y el aprendizaje.</figcaption></figure><div class="prose"><p>En el mercado hay plataformas para esto, como FICO Falcon, Feedzai, NICE Actimize o SAS Fraud Management, y muchas redes de tarjetas ofrecen su propia puntuación al emisor. Son ejemplos; lo que todas comparten es la estructura de arriba.</p></div></section>
+<section><h2>Reglas y modelos: de «más de tres compras en una hora» a la puntuación de riesgo</h2><div class="analogia"><b>Imagínalo así</b><p>Una regla es el cartel de la puerta: «No se entra con casco». Un modelo es el portero con veinte años en el oficio, que nota algo raro aunque no sepa decir exactamente qué. El cartel es claro y se cambia en un minuto; el portero ve combinaciones que nadie escribiría en un cartel.</p></div><div class="prose"><p>Una <b>regla</b> (<i>rule</i>) es una condición escrita: «más de tres compras en una hora», «país distinto al habitual y monto mayor de 500», «dispositivo nuevo y transferencia a un beneficiario nuevo». Se entienden, se auditan y se cambian en minutos. Su defecto: el defraudador las aprende y las bordea, y con cientos de ellas nadie sabe cuál sobra.</p><p>Un <b>modelo</b> (<i>model</i>) es un programa que aprende de millones de operaciones pasadas etiquetadas como fraude o legítimas y devuelve una <b>puntuación</b>: qué tan parecido es este evento a los fraudes conocidos. Combina decenas de señales a la vez. Necesita datos buenos, se degrada cuando el fraude cambia y hay que explicar sus decisiones. Cómo funcionan por dentro está en <a href="https://aaramirez.github.io/aprendizaje-estadistico/temario.html" target="_blank" rel="noopener">Aprendizaje automático</a>, con dos casos de Banco Ejemplo: <a href="https://aaramirez.github.io/aprendizaje-estadistico/13-grafos-contra-el-fraude.html" target="_blank" rel="noopener">los grafos contra las mulas</a> y <a href="https://aaramirez.github.io/aprendizaje-estadistico/14-biometria-conductual-y-dispositivo.html" target="_blank" rel="noopener">la biometría conductual</a>.</p><p>En la práctica se usan juntos: el modelo puntúa y las reglas actúan sobre la puntuación y sobre hechos duros («la tarjeta está bloqueada», «el comercio está en lista negra»).</p></div><figure class="fig fig-comparacion" id="23-diagrama-3"><div class="lienzo"><svg viewBox="0 0 700 260" role="img" aria-label="El evento con sus señales entra a las reglas y al modelo; ambos alimentan la decisión con umbrales: aprobar, retar, rechazar o revisar.">
+<defs><marker id="bk23-d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="8" y="56" width="150" height="148" rx="10" class="d-casa"/>
+<text x="83.0" y="100" class="t t-b" style="font-size:12px" text-anchor="middle">El evento</text>
+<text x="83.0" y="117" class="t" style="font-size:12px" text-anchor="middle">86,40 USD</text>
+<text x="83.0" y="134" class="t" style="font-size:12px" text-anchor="middle">La Plaza, sábado</text>
+<text x="83.0" y="151" class="t" style="font-size:12px" text-anchor="middle">chip y PIN</text>
+<text x="83.0" y="168" class="t" style="font-size:12px" text-anchor="middle">equipo conocido</text>
+<rect x="200" y="16" width="210" height="100" rx="10" class="c-red"/>
+<text x="305.0" y="45" class="t t-b" style="font-size:12px" text-anchor="middle">Reglas</text>
+<text x="305.0" y="62" class="t" style="font-size:12px" text-anchor="middle">¿tarjeta bloqueada?</text>
+<text x="305.0" y="79" class="t" style="font-size:12px" text-anchor="middle">¿más de 3 en 1 hora?</text>
+<text x="305.0" y="96" class="t" style="font-size:12px" text-anchor="middle">¿país nuevo y monto alto?</text>
+<rect x="200" y="144" width="210" height="100" rx="10" class="c-tra"/>
+<text x="305.0" y="173" class="t t-b" style="font-size:12px" text-anchor="middle">Modelo</text>
+<text x="305.0" y="190" class="t" style="font-size:12px" text-anchor="middle">combina decenas de</text>
+<text x="305.0" y="207" class="t" style="font-size:12px" text-anchor="middle">señales y devuelve</text>
+<text x="305.0" y="224" class="t" style="font-size:12px" text-anchor="middle">puntuación 0 a 1 000</text>
+<path d="M159 110 L198 70" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d3-m)"/>
+<path d="M159 150 L198 190" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d3-m)"/>
+<rect x="452" y="80" width="110" height="100" rx="10" class="caja"/>
+<text x="507.0" y="117" class="t t-b" style="font-size:12px" text-anchor="middle">Umbrales</text>
+<text x="507.0" y="134" class="t" style="font-size:12px" text-anchor="middle">y hechos</text>
+<text x="507.0" y="151" class="t" style="font-size:12px" text-anchor="middle">duros</text>
+<path d="M411 70 L450 110" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d3-m)"/>
+<path d="M411 194 L450 150" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d3-m)"/>
+<rect x="588" y="20" width="104" height="40" rx="10" class="c-enl"/>
+<text x="640.0" y="44" class="t t-b" style="font-size:11px" text-anchor="middle">Aprobar</text>
+<path d="M563 130 L586 40" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d3-m)"/>
+<rect x="588" y="78" width="104" height="40" rx="10" class="c-fis"/>
+<text x="640.0" y="102" class="t t-b" style="font-size:11px" text-anchor="middle">Retar en la app</text>
+<path d="M563 130 L586 98" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d3-m)"/>
+<rect x="588" y="136" width="104" height="40" rx="10" class="c-tra"/>
+<text x="640.0" y="160" class="t t-b" style="font-size:11px" text-anchor="middle">Revisar</text>
+<path d="M563 130 L586 156" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d3-m)"/>
+<rect x="588" y="194" width="104" height="40" rx="10" class="c-apl"/>
+<text x="640.0" y="218" class="t t-b" style="font-size:11px" text-anchor="middle">Rechazar</text>
+<path d="M563 130 L586 214" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d3-m)"/>
+</svg></div><figcaption><b>Reglas, modelo y decisión.</b> A la izquierda, el evento con sus señales; arriba, las reglas, cada una con su respuesta clara; abajo, el modelo, que devuelve una puntuación. A la derecha, la decisión combina ambos y aplica los umbrales: hasta un punto se aprueba, en la zona gris se reta y arriba se rechaza.</figcaption></figure><div class="lab" id="23-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Motor de reglas: escribe tres reglas sobre un flujo simulado y mide qué atrapan y a quién molestan</h3></div><p class="hint">Antes de aplicar, apuesta qué regla atrapará más fraude y cuál molestará a más clientes honestos. Arma hasta tres reglas; si una sola se cumple, la operación se marca. El flujo tiene 2 000 operaciones simuladas.</p><style>
+[id="23-lab-1"] .bk23a-r{display:grid;grid-template-columns:auto minmax(0,1fr) 72px;gap:6px;align-items:center;font:600 .82rem var(--f-display)}
+[id="23-lab-1"] select,[id="23-lab-1"] input[type=number]{width:100%;min-width:0;padding:5px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);font:500 .84rem var(--f-mono)}
+</style>
+<div id="bk23a-reglas"></div>
+<div class="btns"><button type="button" class="primary" id="bk23a-ap">Aplicar las reglas</button></div>
+<div class="readout texto" id="bk23a-out" aria-live="polite">Activa hasta tres reglas, ajusta los umbrales y aplícalas. Todavía no se ha marcado nada.</div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Prueba dos reglas sobre un conjunto público de fraude</h3></div><p>Vas a descargar un conjunto de datos público con 284 807 transacciones de tarjetas de septiembre de 2013, con 492 fraudes marcados, publicado por un grupo de investigación de la Universidad Libre de Bruselas (la copia que usarás está en el sitio de TensorFlow; pesa unos 150 MB). Sus columnas V1 a V28 son señales transformadas para no revelar datos personales. Necesitas Python.</p><ol class="steps"><li><span>Crea un entorno virtual e instala pandas.</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python -m venv fraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>fraude\Scripts\activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install pandas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl.exe -L -o creditcard.csv https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m venv fraude</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source fraude/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>pip install pandas</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>curl -L -o creditcard.csv https://storage.googleapis.com/download.tensorflow.org/data/creditcard.csv</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="2" style="counter-reset:st 1"><li><span>Guarda esto como <code>reglas.py</code> y ejecútalo con <code>python reglas.py</code>.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import pandas as pd</span>
+<span class="ln"></span>
+<span class="ln">t = pd.read_csv("creditcard.csv")</span>
+<span class="ln">fraudes = t["Class"].sum()</span>
+<span class="ln">print(f"{len(t):,} transacciones, {fraudes} fraudes ({fraudes / len(t):.3%})")</span>
+<span class="ln"></span>
+<span class="ln">def medir(nombre, marca):</span>
+<span class="ln">    atrapados = int((marca &amp; (t["Class"] == 1)).sum())</span>
+<span class="ln">    honestas = int((marca &amp; (t["Class"] == 0)).sum())</span>
+<span class="ln">    razon = honestas / atrapados if atrapados else float("inf")</span>
+<span class="ln">    print(f"{nombre:28} atrapa {atrapados:3} ({atrapados / fraudes:5.1%})  "</span>
+<span class="ln">          f"marca {honestas:6} honestas  {razon:6.1f} por fraude")</span>
+<span class="ln"></span>
+<span class="ln">medir("R1: monto mayor de 500", t["Amount"] &gt; 500)</span>
+<span class="ln">medir("R2: V14 menor de -5", t["V14"] &lt; -5)</span>
+<span class="ln">medir("R1 o R2", (t["Amount"] &gt; 500) | (t["V14"] &lt; -5))</span>
+<span class="ln">medir("R1 y R2", (t["Amount"] &gt; 500) &amp; (t["V14"] &lt; -5))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Cambia los umbrales (200, 1 000, -3, -8) y agrega una regla tuya.</span></li></ol><p><b>Qué observar:</b> la regla del monto, la más intuitiva, atrapa 35 de 492 fraudes y marca más de 9 000 operaciones honestas, unas 260 por cada fraude. La regla sobre V14 atrapa 324 y marca 217. Juntarlas con «o» suma poco fraude y muchísima molestia; con «y», casi no molesta pero casi no atrapa. Los fraudes de tarjeta no son siempre grandes, y una señal aprendida de los datos vale más que una intuición.</p></div></section>
+<section><h2>Huella del dispositivo, geolocalización y biometría conductual</h2><div class="analogia"><b>Imagínalo así</b><p>Reconoces a un amigo que llega de noche por cómo camina antes de verle la cara. El paso, el ruido de las llaves y la hora a la que suele llegar pesan juntos más que cualquiera por separado.</p></div><div class="prose"><p>La <b>huella del dispositivo</b> (<i>device fingerprint</i>) reúne rasgos del equipo: modelo, sistema, idioma, red, si está en una máquina virtual o bajo control remoto. La <b>geolocalización</b> (<i>geolocation</i>) dice desde dónde parece venir, por la dirección de red o el permiso del teléfono. La prueba del <b>viaje imposible</b> (<i>impossible travel</i>) compara dos operaciones: si pagó en persona en una ciudad y diez minutos después otra ocurre a miles de kilómetros, algo no cuadra. La <b>biometría conductual</b> (<i>behavioral biometrics</i>) mide cómo escribe, toca y mueve el teléfono la persona, y la compara con su propio historial.</p><p>Ninguna señal basta sola. El lunes 19 de abril, Patricia entra a la banca por internet desde la computadora de su trabajo. Su forma de teclear coincide, pero el equipo y la red son nuevos: el sistema no la bloquea, le pide aprobar en la app de su teléfono, y entra. Esa es la idea: la señal rara sube la exigencia, no la cierra.</p></div><figure class="fig fig-esquema" id="23-diagrama-4"><div class="lienzo"><svg viewBox="0 0 700 300" role="img" aria-label="Señales del dispositivo, la ubicación y el comportamiento se comparan con el historial de Patricia. Con pocas rarezas pasa; con equipo y red nuevos se le pide aprobar en la app; con una compra a las 22:42 desde un equipo nunca visto en una tienda nueva, si ella no hubiera llamado, se corta.">
+<defs><marker id="bk23-d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="8" y="8" width="220" height="70" rx="10" class="c-red"/>
+<text x="118.0" y="30" class="t t-b" style="font-size:12px" text-anchor="middle">Dispositivo</text>
+<text x="118.0" y="47" class="t" style="font-size:12px" text-anchor="middle">modelo, sistema,</text>
+<text x="118.0" y="64" class="t" style="font-size:12px" text-anchor="middle">idioma, emulador</text>
+<path d="M118 79 L350 108" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d4-m)"/>
+<rect x="240" y="8" width="220" height="70" rx="10" class="c-enl"/>
+<text x="350.0" y="30" class="t t-b" style="font-size:12px" text-anchor="middle">Ubicación</text>
+<text x="350.0" y="47" class="t" style="font-size:12px" text-anchor="middle">red, país,</text>
+<text x="350.0" y="64" class="t" style="font-size:12px" text-anchor="middle">viaje imposible</text>
+<path d="M350 79 L350 108" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d4-m)"/>
+<rect x="472" y="8" width="220" height="70" rx="10" class="c-tra"/>
+<text x="582.0" y="30" class="t t-b" style="font-size:12px" text-anchor="middle">Comportamiento</text>
+<text x="582.0" y="47" class="t" style="font-size:12px" text-anchor="middle">cómo teclea, toca</text>
+<text x="582.0" y="64" class="t" style="font-size:12px" text-anchor="middle">y se mueve</text>
+<path d="M582 79 L350 108" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d4-m)"/>
+<rect x="200" y="110" width="300" height="34" rx="10" class="caja"/>
+<text x="350.0" y="131" class="t t-b" style="font-size:12px" text-anchor="middle">comparar con su historial</text>
+<path d="M350 145 L118 178" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d4-m)"/>
+<rect x="8" y="180" width="220" height="90" rx="10" class="c-enl"/>
+<text x="118.0" y="212" class="t t-b" style="font-size:12px" text-anchor="middle">Pasa</text>
+<text x="118.0" y="229" class="t" style="font-size:12px" text-anchor="middle">sábado, La Plaza,</text>
+<text x="118.0" y="246" class="t" style="font-size:12px" text-anchor="middle">su equipo</text>
+<path d="M350 145 L350 178" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d4-m)"/>
+<rect x="240" y="180" width="220" height="90" rx="10" class="c-fis"/>
+<text x="350.0" y="212" class="t t-b" style="font-size:12px" text-anchor="middle">Pide prueba</text>
+<text x="350.0" y="229" class="t" style="font-size:12px" text-anchor="middle">lunes, laptop del trabajo:</text>
+<text x="350.0" y="246" class="t" style="font-size:12px" text-anchor="middle">aprobar en la app</text>
+<path d="M350 145 L582 178" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d4-m)"/>
+<rect x="472" y="180" width="220" height="90" rx="10" class="c-apl"/>
+<text x="582.0" y="212" class="t t-b" style="font-size:12px" text-anchor="middle">Corta</text>
+<text x="582.0" y="229" class="t" style="font-size:12px" text-anchor="middle">22:42, si no hubiera llamado:</text>
+<text x="582.0" y="246" class="t" style="font-size:12px" text-anchor="middle">equipo y tienda nuevos</text>
+<text x="350" y="292" class="t t-m" style="font-size:12px" text-anchor="middle">cuanto más rara la suma, más se exige</text>
+</svg></div><figcaption><b>Lo que el banco sabe de la sesión.</b> Las señales del dispositivo, de la ubicación y del comportamiento llegan por separado y se comparan con el historial de Patricia. Con pocas rarezas, pasa; con una o dos, se le pide una prueba más; con muchas y graves, se corta. Los casos de ejemplo son los de la noche del 18 y la mañana del 19 de abril.</figcaption></figure><div class="prose"><p>El dato sensible se cuida: estas señales son datos personales y el banco debe decir para qué las usa. Cómo se toman y se protegen está en <a href="https://aaramirez.github.io/proteccion-de-datos/temario.html" target="_blank" rel="noopener">Protección de datos</a>.</p></div><div class="lab" id="23-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Umbral de puntuación: mueve el corte, mira fraude detenido y clientes molestos, y agrega la huella del dispositivo</h3></div><p class="hint">Las puntuaciones son simuladas: cada barra es un grupo de operaciones con la misma puntuación. Todo lo que quede a la derecha del corte se bloquea. Busca el corte con menor pérdida total y después activa la huella del dispositivo.</p><style>
+[id="23-lab-2"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px}
+[id="23-lab-2"] text{fill:var(--muted);font:11px var(--f-mono)}
+[id="23-lab-2"] .bk23b-chk{display:flex;gap:8px;align-items:center;font:600 .86rem var(--f-display)}
+</style>
+<svg id="bk23b-h" viewBox="0 0 420 250" role="img" aria-label="Cuántas operaciones honestas y fraudulentas hay en cada tramo de puntuación, con la línea de corte"></svg>
+<div class="ctls">
+  <label class="ctl">Puntaje de bloqueo <output id="bk23b-t-o"></output><input type="range" id="bk23b-t" min="0" max="1000" step="25" value="800"></label>
+  <label class="ctl">Costo de molestar a un cliente honesto (USD) <output id="bk23b-c-o"></output><input type="range" id="bk23b-c" min="1" max="60" step="1" value="8"></label>
+</div>
+<label class="bk23b-chk"><input type="checkbox" id="bk23b-d"> Agregar la huella del dispositivo al puntaje</label>
+<div class="readout texto" id="bk23b-out" aria-live="polite"></div>
+<div class="btns"><button type="button" id="bk23b-curva" aria-pressed="false">Ver la curva de pérdida completa</button></div>
+<svg id="bk23b-l" viewBox="0 0 420 190" role="img" aria-label="Pérdida total según el puntaje de bloqueo: los puntos que ya probaste"></svg></div></section>
+<section><h2>Fraude en transferencias inmediatas: la víctima que autoriza el pago, las cuentas mula y el tiempo para frenar</h2><div class="analogia"><b>Imagínalo así</b><p>Con un billete falso o una tarjeta robada, alguien se salta la puerta. En la estafa del falso empleado, el ladrón convence a la dueña de la casa para que ella misma le entregue las llaves. La puerta, la alarma y la cerradura funcionaron perfectamente.</p></div><div class="prose"><p>Con la tarjeta, el dinero tarda días en liquidarse y existen los <b>contracargos</b> (<i>chargeback</i>, la devolución de una compra que el banco de la clienta le reclama al del comercio). Con un <b>pago inmediato</b> como los de PagoAhora, el dinero llega en segundos y es difícil traerlo de vuelta. Por eso los estafadores empujan a sus víctimas a transferir. Se llama <b>fraude de pago autorizado</b> (<b>APP</b>, <i>authorised push payment fraud</i>): la clienta pulsa «enviar», desde su teléfono, con su rostro, y todo es «correcto».</p><p>El dinero llega a una <b>cuenta mula</b> (<i>money mule account</i>), abierta por alguien que presta su nombre o engañado, y desde ahí salta a otra, a otra y sale en efectivo o a otro país. La cadena suele moverse en minutos. Aurora estudia esas redes como grafos: cuentas, teléfonos y dispositivos que comparten nodos.</p><p>¿Dónde frenar? Antes de que el dinero salga:</p><ul><li><b>Verificar el nombre del beneficiario</b> (<i>confirmation of payee</i>): «el alias es de R. M. Torres, no del nombre que escribiste». En la zona euro es obligatorio en las transferencias desde octubre de 2025.</li><li><b>Fricción dirigida</b>: una pantalla que pregunta «¿alguien te está pidiendo hacer esto ahora?», un tiempo de espera, una llamada del banco.</li><li><b>Retener</b> la primera transferencia grande a un beneficiario nuevo unas horas.</li><li><b>Avisar al banco receptor</b> para que congele la cuenta mula.</li></ul><p>Y después, cuando ya salió. En el Reino Unido, desde el 7 de octubre de 2024 los bancos deben reembolsar a muchas víctimas de estos fraudes, hasta 85 000 libras por reclamo, y el costo se reparte a medias entre el banco que envía y el que recibe. En Brasil, <b>Pix</b> (el sistema de pagos inmediatos de su banco central) tiene el <b>MED</b> (<i>Mecanismo Especial de Devolução</i>, mecanismo especial de devolución), y desde febrero de 2026 su segunda versión permite seguir el dinero por varias cuentas para bloquearlo.</p></div><figure class="fig fig-flujo" id="23-diagrama-5"><div class="lienzo"><svg viewBox="0 0 700 300" role="img" aria-label="La estafa del falso empleado: llamada a la víctima, ella envía el pago inmediato, la cuenta mula uno recibe, reenvía a la mula dos y sale en efectivo. Los puntos de freno: fricción antes de enviar, verificación de nombre y retención del primer pago, bloqueo en el banco receptor y devolución.">
+<defs><marker id="bk23-d5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk23-d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="40" width="124" height="74" rx="10" class="c-fis"/>
+<text x="70.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Llamada</text>
+<text x="70.0" y="81" class="t" style="font-size:12px" text-anchor="middle">«su cuenta</text>
+<text x="70.0" y="98" class="t" style="font-size:12px" text-anchor="middle">está en riesgo»</text>
+<path d="M133 77 L147 77" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d5-warm)"/>
+<rect x="148" y="40" width="124" height="74" rx="10" class="c-apl"/>
+<text x="210.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">La víctima</text>
+<text x="210.0" y="81" class="t" style="font-size:12px" text-anchor="middle">transfiere</text>
+<text x="210.0" y="98" class="t" style="font-size:12px" text-anchor="middle">desde su app</text>
+<path d="M273 77 L287 77" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d5-warm)"/>
+<rect x="288" y="40" width="124" height="74" rx="10" class="c-tra"/>
+<text x="350.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Mula 1</text>
+<text x="350.0" y="81" class="t" style="font-size:12px" text-anchor="middle">otro banco</text>
+<text x="350.0" y="98" class="t" style="font-size:12px" text-anchor="middle">recibe</text>
+<path d="M413 77 L427 77" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d5-warm)"/>
+<rect x="428" y="40" width="124" height="74" rx="10" class="c-tra"/>
+<text x="490.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Mula 2</text>
+<text x="490.0" y="81" class="t" style="font-size:12px" text-anchor="middle">a los</text>
+<text x="490.0" y="98" class="t" style="font-size:12px" text-anchor="middle">2 minutos</text>
+<path d="M553 77 L567 77" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d5-warm)"/>
+<rect x="568" y="40" width="124" height="74" rx="10" class="d-sis"/>
+<text x="630.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Efectivo</text>
+<text x="630.0" y="81" class="t" style="font-size:12px" text-anchor="middle">o salida</text>
+<text x="630.0" y="98" class="t" style="font-size:12px" text-anchor="middle">del país</text>
+<text x="8" y="24" class="t t-b" style="font-size:13px">El camino de la plata, de izquierda a derecha</text>
+<rect x="8" y="168" width="264" height="74" rx="10" class="c-enl"/>
+<text x="140.0" y="193" class="t t-b" style="font-size:11px" text-anchor="middle">Banco que envía, antes</text>
+<text x="140.0" y="209" class="t" style="font-size:11px" text-anchor="middle">preguntar, esperar, mostrar</text>
+<text x="140.0" y="225" class="t" style="font-size:11px" text-anchor="middle">el nombre real del alias</text>
+<rect x="280" y="168" width="150" height="74" rx="10" class="c-enl"/>
+<text x="355.0" y="193" class="t t-b" style="font-size:11px" text-anchor="middle">Banco que envía</text>
+<text x="355.0" y="209" class="t" style="font-size:11px" text-anchor="middle">retener el primer</text>
+<text x="355.0" y="225" class="t" style="font-size:11px" text-anchor="middle">pago grande</text>
+<rect x="440" y="168" width="252" height="74" rx="10" class="c-enl"/>
+<text x="566.0" y="193" class="t t-b" style="font-size:11px" text-anchor="middle">Banco receptor</text>
+<text x="566.0" y="209" class="t" style="font-size:11px" text-anchor="middle">congelar la mula y devolver</text>
+<text x="566.0" y="225" class="t" style="font-size:11px" text-anchor="middle">lo que quede (MED, reembolso)</text>
+<path d="M70 115 L110 166" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d5-enl)"/>
+<path d="M210 115 L230 166" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d5-enl)"/>
+<path d="M350 115 L350 166" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d5-enl)"/>
+<path d="M490 115 L500 166" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d5-enl)"/>
+<path d="M630 115 L610 166" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d5-enl)"/>
+<text x="350" y="272" class="t t-m" style="font-size:12px" text-anchor="middle">cuanto más a la derecha, menos se recupera</text>
+</svg></div><figcaption><b>La estafa del falso empleado, de la llamada al efectivo.</b> La víctima recibe la llamada, envía el dinero ella misma y este pasa por dos cuentas mula en minutos. Las marcas señalan dónde puede actuar el banco que envía, el que recibe y la víctima misma; cuanto más a la derecha, menos se recupera.</figcaption></figure><div class="lab" id="23-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La estafa del falso empleado: en cada paso decide qué hace la plataforma y mira qué queda de la plata</h3></div><p class="hint">Un caso simulado: alguien llama a una clienta haciéndose pasar por el banco. Tú manejas la plataforma. En cada paso ves lo que ella ve y lo que ve el sistema, y eliges cómo actuar. Recuerda que molestar tiene costo.</p><style>
+[id="23-lab-3"] .bk23c-ops{display:grid;gap:6px}
+[id="23-lab-3"] .bk23c-ops button{text-align:left;border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:8px 10px;cursor:pointer;font:500 .88rem var(--f-body)}
+[id="23-lab-3"] .bk23c-ops button:hover,[id="23-lab-3"] .bk23c-ops button:focus-visible{border-color:var(--accent)}
+[id="23-lab-3"] .bk23c-paso{font:700 1.02rem var(--f-display);color:var(--accent)}
+</style>
+<div class="readout texto" id="bk23c-esc" aria-live="polite"></div>
+<div class="bk23c-ops" id="bk23c-ops"></div>
+<div class="readout texto" id="bk23c-out" aria-live="polite" hidden></div>
+<div class="btns"><button type="button" id="bk23c-rei">Volver a empezar</button></div></div></section>
+<section><h2>Consorcios y listas compartidas entre bancos y redes</h2><div class="prose"><p>Un fraude que hoy golpea a Banco Ejemplo suele haber golpeado ayer a otro banco. Por eso se comparten señales en <b>consorcios</b> (<i>consortia</i>): listas de cuentas mula, dispositivos usados en fraude, identidades sintéticas detectadas. En el Reino Unido, <b>Cifas</b> mantiene una base nacional de fraudes que comparten sus miembros. Las redes de tarjetas también ven muchos bancos a la vez y puntúan con esa vista.</p><p>Compartir tiene límites: protección de datos, secreto bancario y el riesgo de dejar fuera del sistema a alguien marcado por error. Una lista necesita fecha, motivo, plazo de caducidad y forma de reclamar.</p></div></section>
+<section><h2>Falsos positivos: el costo de bloquear a una clienta honesta en el supermercado</h2><div class="analogia"><b>Imagínalo así</b><p>Un detector de humo que suena cada vez que haces tostadas termina desconectado. El problema no es que detecte: es que nadie le cree.</p></div><div class="prose"><p>Un <b>falso positivo</b> (<i>false positive</i>) es una operación honesta tratada como fraude. Para Patricia: pasa la tarjeta en La Plaza, la caja dice «rechazada», hay fila detrás. Ese momento tiene costos reales: la compra que el banco deja de ganar, la llamada a Contacto Uno, la confianza perdida, la tarjeta que termina guardada en un cajón.</p><p>Por eso el equipo no mide solo «fraude detenido». Mide también la <b>razón de falsos positivos</b> (cuántas operaciones honestas se marcan por cada fraude), la tasa de rechazo sobre el total y cuántos clientes marcados reclaman. El umbral es una decisión de negocio, no solo técnica: cuánto fraude vale la pena aceptar para molestar menos. Las opciones intermedias ayudan: <b>retar</b> en vez de rechazar (una notificación que Patricia aprueba en la app) convierte un «no» en un «confírmame».</p></div></section>
+<section><h2>Del caso al aprendizaje: investigación, reembolso, etiquetas y reglas nuevas</h2><div class="prose"><p>Lo que la plataforma manda a revisión llega a una <b>cola de casos</b> (<i>case management</i>). El analista mira el historial, llama al cliente si hace falta y cierra cada caso como fraude, legítimo o dudoso. Si hubo dinero perdido, se abre el reembolso y, en tarjeta, el contracargo.</p><p>Ese cierre es valioso: es la <b>etiqueta</b> (<i>label</i>) que alimenta al modelo siguiente. Sin etiquetas buenas, el modelo aprende mal. Y las etiquetas llegan tarde: un fraude con tarjeta puede aparecer semanas después, cuando el cliente mira su estado de cuenta.</p></div><figure class="fig fig-flujo" id="23-diagrama-6"><div class="lienzo"><svg viewBox="0 0 700 260" role="img" aria-label="Ciclo: eventos, plataforma, casos, etiquetas, reglas y modelos nuevos probados en sombra y de vuelta a la plataforma.">
+<defs><marker id="bk23-d6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk23-d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="8" y="30" width="192" height="54" rx="10" class="d-casa"/>
+<text x="104.0" y="62" class="t t-b" style="font-size:13px" text-anchor="middle">Eventos</text>
+<rect x="254" y="30" width="192" height="54" rx="10" class="c-tra"/>
+<text x="350.0" y="62" class="t t-b" style="font-size:13px" text-anchor="middle">Plataforma</text>
+<rect x="500" y="30" width="192" height="54" rx="10" class="c-apl"/>
+<text x="596.0" y="62" class="t t-b" style="font-size:13px" text-anchor="middle">Casos y analista</text>
+<rect x="500" y="168" width="192" height="54" rx="10" class="c-fis"/>
+<text x="596.0" y="200" class="t t-b" style="font-size:13px" text-anchor="middle">Etiquetas</text>
+<rect x="254" y="168" width="192" height="54" rx="10" class="c-red"/>
+<text x="350.0" y="200" class="t t-b" style="font-size:13px" text-anchor="middle">Reglas y modelo</text>
+<rect x="8" y="168" width="192" height="54" rx="10" class="c-enl"/>
+<text x="104.0" y="200" class="t t-b" style="font-size:13px" text-anchor="middle">Prueba en sombra</text>
+<path d="M201 57 L252 57" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d6-m)"/>
+<path d="M447 57 L498 57" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d6-m)"/>
+<path d="M596 85 L596 166" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d6-m)"/>
+<path d="M498 195 L447 195" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d6-m)"/>
+<path d="M252 195 L201 195" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d6-m)"/>
+<path d="M104 167 L104 125 L350 125 L350 85" class="ln s-enl" style="stroke-width:1.8;fill:none" marker-end="url(#bk23-d6-enl)"/>
+<text x="227" y="118" class="t t-m" style="font-size:11px" text-anchor="middle">si mide bien, se activa</text>
+<text x="596" y="244" class="t t-m" style="font-size:11px" text-anchor="middle">semanas de retraso</text>
+</svg></div><figcaption><b>El ciclo que no se detiene.</b> Los eventos pasan por la plataforma; una parte termina en un caso; el caso produce una etiqueta; las etiquetas entrenan el modelo nuevo y sugieren reglas; antes de activarlos se prueban en sombra, puntuando sin decidir. Después el fraude cambia de táctica y el ciclo vuelve a empezar.</figcaption></figure><div class="caso"><b>Un caso real</b><p>Al activar un modelo nuevo, muchos equipos lo corren primero <b>en modo sombra</b> (<i>shadow mode</i>): puntúa las operaciones reales sin decidir nada, y se compara con lo que decidió el sistema viejo. Así nadie descubre el error del modelo en la caja del supermercado.</p></div><div class="ml"><b>En la práctica</b><p>La arquitectura real tiene una vía rápida (autorización, menos de 50 ms) y una vía lenta (análisis de redes, casos, reentrenamiento, en minutos u horas). Las dos comparten las mismas variables, y mucha de la ingeniería difícil está en que lo que el modelo usó para aprender sea <b>exactamente</b> lo que ve en vivo.</p></div><div class="prose"><p>El motor antifraude a fondo, con sus reglas, perfiles, modelos, decisión y el trabajo de los analistas, está en <a href="https://aaramirez.github.io/antifraude/temario.html" target="_blank" rel="noopener">Motores antifraude</a>.</p><p><b>Lo que te llevas:</b> cada regla de fraude se mide por lo que detiene y por lo que molesta, y se decide dentro de los milisegundos que dura la autorización.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el intento de compra de las 22:42 no dependió del motor antifraude?</summary><p>Porque la tarjeta ya estaba bloqueada: la regla dura la rechaza antes de puntuar. El motor habría tenido que decidir solo si Patricia no hubiera llamado.</p></details><details><summary>¿Qué tres cosas hace la plataforma entre recibir el evento y contestar?</summary><p>Enriquecerlo con historial y contexto, puntuarlo con reglas y modelos, y decidir (aprobar, retar, rechazar o revisar).</p></details><details><summary>¿Por qué la biometría y el dispositivo no bastan contra la estafa del falso empleado?</summary><p>Porque quien actúa es la propia clienta, desde su teléfono y con su rostro: todo es correcto salvo la intención.</p></details><details><summary>Una regla atrapa 90 fraudes y marca 9 000 operaciones honestas. ¿Es buena?</summary><p>Depende del costo, pero son 100 honestas por cada fraude: casi siempre es demasiada molestia; conviene retar o combinarla con otra señal.</p></details><details><summary>¿Para qué sirve el modo sombra?</summary><p>Para medir un modelo o regla nueva con operaciones reales sin que sus errores afecten a nadie.</p></details><details><summary>¿Por qué las etiquetas llegan con retraso y qué consecuencia tiene?</summary><p>Porque muchos fraudes se descubren semanas después; el modelo aprende de datos viejos y hay que vigilar que el fraude no haya cambiado.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el «SIM swap» y qué señal podría delatarlo al banco antes de una transferencia?<small>Pista: busca «SIM swap API operadora bancos».</small></li><li>¿Qué mide la curva de precisión y exhaustividad y por qué se usa más que la exactitud cuando hay pocos fraudes?<small>Pista: busca «precision recall imbalanced data».</small></li><li>¿Qué es un troyano bancario de acceso remoto en el teléfono y cómo cambia lo que ve el banco?<small>Pista: busca «Android banking trojan remote access overlay».</small></li><li>¿Qué reembolso garantiza en tu país la norma del supervisor para un fraude de transferencia?</li><li>¿Qué es la autenticación basada en riesgo y cómo se relaciona con 3-D Secure?<small>Pista: busca «risk based authentication 3DS frictionless».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.psr.org.uk/information-for-consumers/app-fraud-reimbursement-protections" target="_blank" rel="noopener">Reino Unido: protección y reembolso ante fraudes de pago autorizado (inglés) <small>regulador</small></a><a class="vid" href="https://agenciabrasil.ebc.com.br/economia/noticia/2026-02/novas-regras-de-seguranca-do-pix-entram-em-vigor-veja-mudancas" target="_blank" rel="noopener">Brasil: nuevas reglas de seguridad de Pix (portugués) <small>noticia oficial</small></a><a class="vid" href="https://www.cifas.org.uk/" target="_blank" rel="noopener">Cifas: la base compartida de fraude del Reino Unido (inglés) <small>consorcio</small></a><a class="vid" href="https://www.tensorflow.org/tutorials/structured_data/imbalanced_data" target="_blank" rel="noopener">TensorFlow: clasificar datos desbalanceados con el conjunto de tarjetas (inglés) <small>tutorial</small></a><a class="vid" href="https://aaramirez.github.io/aprendizaje-estadistico/13-grafos-contra-el-fraude.html" target="_blank" rel="noopener">Aprendizaje automático: grafos contra el fraude <small>capítulo</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let z=20270418;const rnd=()=>(z=(z*48271)%2147483647)/2147483647;
+  const norm=()=>Math.sqrt(-2*Math.log(rnd()))*Math.cos(6.2831853*rnd());
+  const ops=[];
+  for(let i=0;i<2000;i++){
+    const f=i%40===7; // 50 fraudes
+    let o;
+    if(f){const prueba=rnd()<0.3;
+      o={f:1,monto:prueba?1+rnd()*3:Math.exp(4.9+0.9*norm()),hora:rnd()<0.45?Math.floor(rnd()*6):Math.floor(rnd()*24),cnt:prueba?3+Math.floor(rnd()*7):Math.floor(rnd()*4),km:rnd()<0.5?200+rnd()*5000:rnd()*30,nuevo:rnd()<0.65?1:0,pais:rnd()<0.45?1:0};}
+    else o={f:0,monto:Math.exp(3.7+1.0*norm()),hora:rnd()<0.04?Math.floor(rnd()*6):7+Math.floor(rnd()*16),cnt:rnd()<0.97?Math.floor(rnd()*2.4):3+Math.floor(rnd()*3),km:rnd()<0.02?200+rnd()*3000:rnd()*25,nuevo:rnd()<0.07?1:0,pais:rnd()<0.035?1:0};
+    ops.push(o);
+  }
+  const V=[['monto','Monto USD >',200,(o,u)=>o.monto>u],['chico','Monto USD <',5,(o,u)=>o.monto<u],['cnt','Compras en 1 hora >',3,(o,u)=>o.cnt>u],['km','Km desde la compra en local >',500,(o,u)=>o.km>u],['noche','Hora anterior a las',6,(o,u)=>o.hora<u],['nuevo','Dispositivo nuevo',0,(o)=>o.nuevo===1],['pais','País distinto',0,(o)=>o.pais===1]];
+  const ini=[['monto',true],['nuevo',false],['cnt',false]];
+  $('#bk23a-reglas').innerHTML=ini.map((r,k)=>'<div class="bk23a-r"><input type="checkbox" id="bk23a-on'+k+'"'+(r[1]?' checked':'')+' aria-label="Activar regla '+(k+1)+'"><select id="bk23a-v'+k+'" aria-label="Variable de la regla '+(k+1)+'">'+V.map(v=>'<option value="'+v[0]+'"'+(v[0]===r[0]?' selected':'')+'>'+v[1]+'</option>').join('')+'</select><input type="number" id="bk23a-u'+k+'" min="0" step="1" aria-label="Umbral de la regla '+(k+1)+'"></div>').join('');
+  const def=k=>{const v=V.find(x=>x[0]===$('#bk23a-v'+k).value);const u=$('#bk23a-u'+k);u.value=v[2];u.disabled=v[0]==='nuevo'||v[0]==='pais';};
+  ini.forEach((r,k)=>{def(k);$('#bk23a-v'+k).addEventListener('change',()=>def(k));});
+  $('#bk23a-ap').onclick=()=>{
+    const rs=[0,1,2].filter(k=>$('#bk23a-on'+k).checked).map(k=>({k,v:V.find(x=>x[0]===$('#bk23a-v'+k).value),u:parseFloat($('#bk23a-u'+k).value)||0}));
+    if(!rs.length){$('#bk23a-out').textContent='No hay ninguna regla activa.';return;}
+    const nf=ops.filter(o=>o.f).length;
+    let atr=0,hon=0,din=0;const por=rs.map(()=>[0,0]);
+    ops.forEach(o=>{let m=false;rs.forEach((r,i)=>{if(r.v[3](o,r.u)){m=true;por[i][o.f?0:1]++;}});if(m){o.f?atr++:hon++;}else if(o.f)din+=o.monto;});
+    let h='<span class="big">Atrapa '+atr+' de '+nf+' fraudes; marca '+hon+' de '+(ops.length-nf)+' operaciones honestas</span>';
+    h+='<span>Se escapan '+(nf-atr)+' fraudes por '+Math.round(din).toLocaleString('es')+' USD. Por cada fraude atrapado, '+(atr?(hon/atr).toFixed(1).replace('.',','):'∞')+' clientes honestos molestados.</span>';
+    rs.forEach((r,i)=>{h+='<span>R'+(r.k+1)+' sola: '+por[i][0]+' fraudes y '+por[i][1]+' honestas.</span>';});
+    h+=hon>200?'<span class="warn">Molestas a demasiada gente: estas reglas no se podrían activar tal cual.</span>':atr<nf/2?'<span class="warn">Se escapa más de la mitad del fraude.</span>':'<span class="ok">Un buen equilibrio. ¿Puedes mejorarlo con otra combinación?</span>';
+    $('#bk23a-out').innerHTML=h;
+  };
+})();
+</script>
+<script>
+(function(){
+  const {$,bindOut}=window.Lab;
+  const NH=20000,NF=200,MONTO=300;
+  const erf=x=>{const s=Math.sign(x);x=Math.abs(x);const t=1/(1+0.3275911*x);return s*(1-((((1.061405429*t-1.453152027)*t+1.421413741)*t-0.284496736)*t+0.254829592)*t*Math.exp(-x*x));};
+  const cdf=(x,m,s)=>0.5*(1+erf((x-m)/(s*Math.SQRT2)));
+  const P=()=>$('#bk23b-d').checked?{h:[180,130],f:[720,160]}:{h:[220,150],f:[620,180]};
+  const dentro=(p,a,b)=>(cdf(b,p[0],p[1])-cdf(a,p[0],p[1]))/(cdf(1000,p[0],p[1])-cdf(0,p[0],p[1]));
+  const mas=(p,t)=>dentro(p,t,1000); // bloqueada si puntaje >= t
+  const calc=t=>{const p=P(),det=Math.round(NF*mas(p.f,t)),mol=Math.round(NH*mas(p.h,t)),c=+$('#bk23b-c').value;const pf=(NF-det)*MONTO,pm=mol*c;return {det,mol,pf,pm,tot:pf+pm};};
+  let vistos={},todo=false;
+  const n=v=>Math.round(v).toLocaleString('es');
+  function hist(){
+    const p=P(),t=+$('#bk23b-t').value,W=420,bw=380/40;let s='';
+    const fila=(m,y0,color,N,nom)=>{const vals=[];for(let i=0;i<40;i++){const a=i*25,b=a+25;vals.push(N*dentro(m,a,b));}
+      const mx=Math.max(...vals);s+='<text x="20" y="'+(y0-88)+'">'+nom+'</text>';
+      vals.forEach((v,i)=>{const h=v/mx*80;s+='<rect x="'+(20+i*bw)+'" y="'+(y0-h)+'" width="'+(bw-1)+'" height="'+h+'" style="fill:'+color+';opacity:'+(i*25>=t?1:0.35)+'"/>';});
+      s+='<line x1="20" y1="'+y0+'" x2="400" y2="'+y0+'" style="stroke:var(--line)"/>';};
+    fila(p.h,100,'var(--accent)',NH,'Honestas ('+n(NH)+')');fila(p.f,215,'var(--warm)',NF,'Fraudes ('+NF+')');
+    const x=20+t/1000*380;s+='<line x1="'+x+'" y1="4" x2="'+x+'" y2="220" style="stroke:var(--ink);stroke-width:2;stroke-dasharray:5 4"/>';
+    [0,250,500,750,1000].forEach(v=>s+='<text x="'+(20+v*0.38)+'" y="234" text-anchor="middle">'+v+'</text>');
+    s+='<text x="210" y="248" text-anchor="middle">puntaje de riesgo</text>';
+    $('#bk23b-h').innerHTML=s;
+  }
+  function curva(){
+    const pts=[];for(let t=0;t<=1000;t+=25)pts.push([t,calc(t).tot]);
+    const best=pts.reduce((a,b)=>b[1]<a[1]?b:a);
+    const mx=Math.min(80000,Math.max(...pts.map(q=>q[1])));
+    const X=t=>50+t*0.36,Y=v=>155-Math.min(v,mx)/mx*135;
+    let s='<text x="50" y="12">pérdida total (USD)</text><line x1="50" y1="155" x2="410" y2="155" style="stroke:var(--line)"/><text x="46" y="24" text-anchor="end">'+Math.round(mx/1000)+'k</text><text x="46" y="158" text-anchor="end">0</text>';
+    if(todo){s+='<path d="M'+pts.map(q=>X(q[0])+' '+Y(q[1])).join(' L')+'" style="fill:none;stroke:var(--accent);stroke-width:2"/><circle cx="'+X(best[0])+'" cy="'+Y(best[1])+'" r="5" style="fill:var(--good)"/><text x="'+X(best[0])+'" y="'+(Y(best[1])+16)+'" text-anchor="middle">mínimo '+best[0]+'</text>';}
+    Object.keys(vistos).forEach(t=>s+='<circle cx="'+X(+t)+'" cy="'+Y(calc(+t).tot)+'" r="3" style="fill:var(--ink)"/>');
+    [0,500,1000].forEach(v=>s+='<text x="'+X(v)+'" y="172" text-anchor="'+(v===1000?'end':'middle')+'">'+v+'</text>');
+    s+='<text x="230" y="186" text-anchor="middle">puntaje de bloqueo</text>';
+    $('#bk23b-l').innerHTML=s;
+  }
+  function draw(){
+    const t=+$('#bk23b-t').value,r=calc(t);vistos[t]=1;hist();curva();
+    $('#bk23b-out').innerHTML='<span class="big">Pérdida total del mes: '+n(r.tot)+' USD</span><span>Fraudes detenidos: '+n(r.det)+' de '+NF+' · dinero perdido por los que pasan: '+n(r.pf)+' USD</span><span>Clientes honestos molestados: '+n(r.mol)+' · costo de molestarlos: '+n(r.pm)+' USD</span>';
+  }
+  bindOut('#bk23b-t');bindOut('#bk23b-c');
+  ['#bk23b-t','#bk23b-c'].forEach(id=>$(id).addEventListener('input',draw));
+  $('#bk23b-d').addEventListener('change',()=>{vistos={};draw();});
+  $('#bk23b-curva').addEventListener('click',e=>{todo=!todo;e.currentTarget.setAttribute('aria-pressed',todo);curva();});
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // [título, qué ve ella, qué ve el sistema, [ [clave, texto, clientes honestos afectados al mes] ] ]
+  const P=[
+   ['1. Abre la app con una llamada en curso','Un hombre amable le dice que es de Banco Ejemplo y que su cuenta está en riesgo.','El teléfono está en una llamada activa mientras ella usa la app. El equipo y el rostro son los de siempre.',
+     [['nada','Seguir sin intervenir',0],['aviso','Mostrar «¿Alguien te está pidiendo mover dinero? Banco Ejemplo nunca lo hace»',300]]],
+   ['2. Agrega un beneficiario nuevo','Él le dicta un número de celular: «es la cuenta segura, a su nombre».','Alias nunca usado; la cuenta se abrió hace 12 días en otro banco.',
+     [['nada','Permitir el alta',0],['nombre','Mostrar el nombre real del titular del alias antes de guardar',0],['alta','Bloquear altas de beneficiarios nuevos durante la llamada',2000]]],
+   ['3. Envía 1 180 USD','Él la apura: «en 10 minutos le vacían la cuenta».','Es casi todo su saldo; su mayor pago a terceros habitual es el arriendo, de 650.',
+     [['nada','Aprobar',0],['espera','Pedir confirmación y hacer esperar 30 minutos',150],['llama','Retener el pago y que un agente la llame al número registrado',60],['rechazo','Rechazar toda transferencia grande a beneficiario nuevo',900]]],
+   ['4. El dinero ya salió','Él le dice que todo quedó bien y cuelga.','La cuenta receptora reenvió 700 a otra cuenta en 2 minutos; le quedan 480.',
+     [['nada','Esperar a que ella reclame',0],['avisa','Avisar ahora al banco receptor para congelar la mula',5]]]
+  ];
+  let i=0,d={},mol=0;
+  const out=$('#bk23c-out');
+  function detenido(){ // ¿se frenó antes de salir?
+    if(d[1]==='alta')return 2;
+    if(i>=1&&d[0]==='aviso'&&d[1]==='nombre')return 2;
+    if(d[2]==='llama'||d[2]==='rechazo')return 3;
+    if(d[2]==='espera'&&d[0]==='aviso')return 3;
+    return 0;
+  }
+  function paso(){
+    const p=P[i];
+    $('#bk23c-esc').innerHTML='<span class="bk23c-paso">'+p[0]+'</span><span><b>Ella:</b> '+p[1]+'</span><span><b>El sistema ve:</b> '+p[2]+'</span><span>¿Qué hace la plataforma?</span>';
+    $('#bk23c-ops').innerHTML=p[3].map((o,k)=>'<button type="button" data-k="'+k+'">'+o[1]+'</button>').join('');
+    $('#bk23c-ops').querySelectorAll('button').forEach(b=>b.onclick=()=>{const o=p[3][+b.dataset.k];d[i]=o[0];mol+=o[2];
+      const det=detenido();
+      if(i<3&&det)return fin(true);
+      if(i<3){i++;paso();$('#bk23c-ops button').focus();}else fin(false);});
+  }
+  function fin(frenado){
+    $('#bk23c-ops').innerHTML='';$('#bk23c-esc').innerHTML='<span class="bk23c-paso">Resultado</span>';
+    let rec=0,txt;
+    if(frenado){rec=1180;
+      txt=d[1]==='alta'?'No pudo agregar al beneficiario. El estafador se quedó sin destino, pero bloquear altas durante cualquier llamada frena a mucha gente honesta.':
+        d[2]==='llama'?'El agente la llamó al número registrado: ella contó la historia y él la reconoció como estafa. La llamada humana es cara, pero funciona.':
+        d[2]==='rechazo'?'El pago no salió. Protege, pero rechaza también a quien paga a un beneficiario nuevo de verdad.':
+        d[2]==='espera'?'Con el aviso ya en la cabeza, los 30 minutos le dieron tiempo de colgar y llamar al banco.':
+        'El aviso y el nombre distinto al que él le dijo la hicieron dudar: colgó.';}
+    else{rec=d[3]==='avisa'?480:0;
+      txt='El pago salió con su rostro y desde su teléfono: para el sistema todo era correcto. '+(d[3]==='avisa'?'Avisar enseguida permitió congelar lo que quedaba en la primera mula.':'Cuando ella reclamó, horas después, no quedaba nada.');
+      if(d[0]==='aviso'||d[1]==='nombre'||d[2]==='espera')txt+=' Una sola fricción suave no alcanzó: él tenía respuesta para cada duda.';}
+    out.hidden=false;
+    out.innerHTML='<span class="big '+(rec===1180?'ok':'warn')+'">Se salvan '+rec+' de 1 180 USD</span><span>'+txt+'</span><span>Clientes honestos afectados al mes por tus decisiones: unos '+mol.toLocaleString('es')+' (cifra simulada).</span><span>Prueba otra combinación: ¿cuál salva todo molestando menos?</span>';
+  }
+  $('#bk23c-rei').onclick=()=>{i=0;d={};mol=0;out.hidden=true;paso();};
+  paso();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,449 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tarjetas y redes · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="tarjetas-y-redes">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 12 DE 24</span><h1>Tarjetas y redes de tarjetas: emisor, adquirente, procesador y red</h1><p class="lede">Patricia paga 86,40 en el supermercado y en un par de segundos el terminal dice «aprobada». En ese instante nadie movió dinero: solo hubo una promesa. Este capítulo presenta a quienes participan, cómo la red sabe a quién preguntar, quién cobra cada centavo y qué pasa cuando la clienta desconoce una compra.</p><p class="descargas"><a href="12-tarjetas-y-redes.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Sábado 6 de marzo de 2027. Patricia hace la compra de la semana en <b>Supermercados La Plaza</b>: 86,40 dólares. Introduce su tarjeta de débito, la <code>4555 0110 5862 2208</code>, teclea el <b>PIN</b> (<i>Personal Identification Number</i>, número de identificación personal) y, antes de que el cajero termine de guardar las bolsas, la pantalla dice <b>Aprobada</b>. El dinero no salió todavía de su banco hacia el supermercado. Lo que ocurrió es que una cadena de sistemas se preguntó, en menos de dos segundos, si podía confiar en esa compra, y apartó el monto de su saldo.</p></div><figure class="fig fig-arquitectura" id="12-diagrama-1"><div class="lienzo"><svg viewBox="0 0 700 400" role="img" aria-label="Modelo de cuatro partes en la compra de Patricia: Patricia y Supermercados La Plaza abajo; arriba el emisor Banco Ejemplo con Procesadora Ejemplo, la red (Visa como ejemplo) en medio y Adquirencia Ejemplo como adquirente. El mensaje de autorización va del comercio al emisor y vuelve; el dinero viaja días después.">
+<defs><marker id="bk12-d1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk12-d1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk12-d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk12-d1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk12-d1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="10" y="30" width="190" height="80" rx="9" class="c-red"/>
+<text x="105.0" y="58.0" class="t t-b" text-anchor="middle">Emisor</text>
+<text x="105.0" y="74.0" class="t" text-anchor="middle" style="font-size:12px">Banco Ejemplo</text>
+<text x="105.0" y="90.0" class="t" text-anchor="middle" style="font-size:12px">con Procesadora Ejemplo</text>
+<rect x="260" y="30" width="180" height="80" rx="9" class="c-tra"/>
+<text x="350.0" y="58.0" class="t t-b" text-anchor="middle">Red</text>
+<text x="350.0" y="74.0" class="t" text-anchor="middle" style="font-size:12px">de la tarjeta</text>
+<text x="350.0" y="90.0" class="t" text-anchor="middle" style="font-size:12px">(Visa, como ejemplo)</text>
+<rect x="500" y="30" width="190" height="80" rx="9" class="c-apl"/>
+<text x="595.0" y="66.0" class="t t-b" text-anchor="middle">Adquirente</text>
+<text x="595.0" y="82.0" class="t" text-anchor="middle" style="font-size:12px">Adquirencia Ejemplo</text>
+<rect x="10" y="260" width="190" height="70" rx="9" class="d-casa"/>
+<text x="105.0" y="291.0" class="t t-b" text-anchor="middle">Tarjetahabiente</text>
+<text x="105.0" y="307.0" class="t" text-anchor="middle" style="font-size:12px">Patricia</text>
+<rect x="500" y="260" width="190" height="70" rx="9" class="d-casa"/>
+<text x="595.0" y="291.0" class="t t-b" text-anchor="middle">Comercio</text>
+<text x="595.0" y="307.0" class="t" text-anchor="middle" style="font-size:12px">Supermercados La Plaza</text>
+<path d="M575 258L575 114" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk12-d1-apl)"/>
+<path d="M496 58L444 58" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk12-d1-tra)"/>
+<path d="M256 58L204 58" class="ln s-red" style="stroke-width:2" marker-end="url(#bk12-d1-red)"/>
+<path d="M204 90L256 90" class="ln s-red" style="stroke-width:2" marker-end="url(#bk12-d1-red)"/>
+<path d="M444 90L496 90" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk12-d1-tra)"/>
+<path d="M615 114L615 258" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk12-d1-apl)"/>
+<text x="562" y="190" class="t" text-anchor="end" style="font-size:12px">solicitud</text>
+<text x="626" y="190" class="t" text-anchor="start" style="font-size:12px">respuesta</text>
+<path d="M204 280L496 280" class="ln" style="stroke-width:2" marker-end="url(#bk12-d1-m)"/>
+<text x="350" y="272" class="t" text-anchor="middle" style="font-size:12px">① compra con tarjeta</text>
+<path d="M496 320L204 320" class="ln" style="stroke-width:2" marker-end="url(#bk12-d1-m)"/>
+<text x="350" y="338" class="t" text-anchor="middle" style="font-size:12px">bienes</text>
+<path d="M105 114L105 256" class="ln ln-d s-enl" style="stroke-width:2" marker-end="url(#bk12-d1-enl)" marker-start="url(#bk12-d1-enl)"/>
+<text x="116" y="190" class="t" text-anchor="start" style="font-size:12px">estado de cuenta</text>
+<path d="M200 130L500 130" class="ln ln-d s-enl" style="stroke-width:2" marker-end="url(#bk12-d1-enl)"/>
+<text x="350" y="148" class="t t-b" text-anchor="middle" style="font-size:12px">dinero (días después): emisor → red → adquirente → comercio</text>
+<text x="350" y="378" class="t t-m" text-anchor="middle">línea continua: mensaje de autorización · punteada: dinero y cuentas</text>
+</svg></div><figcaption><b>El modelo de cuatro partes en la compra de Patricia.</b> Abajo, las dos personas: la tarjetahabiente (Patricia) y el comercio (Supermercados La Plaza). Arriba, sus bancos: a la izquierda el emisor, Banco Ejemplo, con su procesador, Procesadora Ejemplo; a la derecha el adquirente, Adquirencia Ejemplo. En medio, la red de la tarjeta (Visa como ejemplo del mercado). Las flechas continuas son el mensaje de la autorización, que va del comercio al emisor y vuelve; las punteadas son el dinero, que viaja días después.</figcaption></figure></section>
+<section><h2>El modelo de cuatro partes: tarjetahabiente, comercio, adquirente y emisor</h2><div class="prose"><p>Para pagar con tarjeta hacen falta cuatro participantes y alguien que los conecte:</p><div class="tbl"><table><thead><tr><th>Participante</th><th>Qué hace</th><th>En la compra de Patricia</th></tr></thead><tbody><tr><td><b>Tarjetahabiente</b> (<i>cardholder</i>)</td><td>tiene la tarjeta y ordena el pago</td><td>Patricia</td></tr><tr><td><b>Comercio</b> (<i>merchant</i>)</td><td>vende y recibe el pago</td><td>Supermercados La Plaza</td></tr><tr><td><b>Emisor</b> (<i>issuer</i>)</td><td>el banco que dio la tarjeta; decide si aprueba</td><td>Banco Ejemplo</td></tr><tr><td><b>Adquirente</b> (<i>acquirer</i>)</td><td>la entidad que da servicio al comercio y le paga</td><td>Adquirencia Ejemplo</td></tr><tr><td><b>Red</b> (<i>card network</i> o <i>scheme</i>)</td><td>pone las reglas y conecta emisores con adquirentes</td><td>Visa, como ejemplo; Mastercard es otra</td></tr></tbody></table></div><p>Los dos bancos no se conocen necesariamente, y el comercio no sabe nada del emisor. La red resuelve eso: cada uno se conecta a ella una sola vez, sigue sus reglas y puede hacer negocios con millones de otros. No presta el dinero ni es dueña de la cuenta: define el formato de los mensajes, los plazos, las disputas y cuánto se cobra.</p></div><div class="analogia"><b>Imagínalo así</b><p>La red es como el correo internacional. No necesitas un acuerdo con cada país para mandar una carta: entregas la tuya al correo local, que sigue reglas comunes, y la recibe el correo del destino. Cada uno cobra su parte del servicio.</p></div></section>
+<section><h2>El modelo de tres partes y las redes locales de débito</h2><div class="prose"><p>En el <b>modelo de tres partes</b> (<i>three-party</i>), una misma empresa hace de red, de emisor y de adquirente: emite la tarjeta, firma con el comercio y cobra todo. American Express es el ejemplo público clásico, aunque hoy también trabaja con bancos asociados. Como hay un solo actor, no necesita un <i>intercambio</i> entre bancos.</p><p>Muchos países tienen además una <b>red local de débito</b> (<i>domestic debit network</i>): un <b><i>switch</b></i> (conmutador: el sistema que recibe cada pago y lo envía al banco que corresponde) nacional que mueve los pagos con débito entre bancos sin salir del país, con sus propias reglas y comisiones. En el mundo de este curso esa pieza es <b>Red Enlace</b>, la red interbancaria y de cajeros. Una tarjeta puede llevar el logo de una red local y el de una internacional, y el adquirente o el comercio elegir por cuál enrutar según las reglas del país. Para el curso, la compra de Patricia va por la red internacional.</p></div><figure class="fig fig-comparacion" id="12-diagrama-2"><div class="lienzo"><svg viewBox="0 0 700 350" role="img" aria-label="Tres formas de conectar: cuatro partes, donde emisor y adquirente son entidades distintas unidas por una red; tres partes, donde una sola empresa emite y adquiere; y red local de débito, donde un switch nacional une emisor y adquirente.">
+<defs><marker id="bk12-d2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk12-d2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk12-d2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="10" y="24" class="t t-b" text-anchor="start">Cuatro partes</text>
+<rect x="10" y="36" width="150" height="52" rx="9" class="c-red"/>
+<text x="85.0" y="66.0" class="t t-b" text-anchor="middle">Emisor</text>
+<rect x="275" y="36" width="150" height="52" rx="9" class="c-tra"/>
+<text x="350.0" y="66.0" class="t t-b" text-anchor="middle">Red internacional</text>
+<rect x="540" y="36" width="150" height="52" rx="9" class="c-apl"/>
+<text x="615.0" y="66.0" class="t t-b" text-anchor="middle">Adquirente</text>
+<path d="M164 62L271 62" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk12-d2-tra)" marker-start="url(#bk12-d2-tra)"/>
+<path d="M429 62L536 62" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk12-d2-tra)" marker-start="url(#bk12-d2-tra)"/>
+<text x="10" y="130" class="t t-b" text-anchor="start">Tres partes</text>
+<rect x="175" y="142" width="350" height="52" rx="9" class="c-fis"/>
+<text x="350.0" y="172.0" class="t t-b" text-anchor="middle">Una sola empresa: emite y adquiere</text>
+<rect x="10" y="142" width="110" height="52" rx="9" class="d-casa"/>
+<text x="65.0" y="172.0" class="t t-b" text-anchor="middle">Cliente</text>
+<rect x="580" y="142" width="110" height="52" rx="9" class="d-casa"/>
+<text x="635.0" y="172.0" class="t t-b" text-anchor="middle">Comercio</text>
+<path d="M124 168L171 168" class="ln s-fis" style="stroke-width:2" marker-end="url(#bk12-d2-fis)" marker-start="url(#bk12-d2-fis)"/>
+<path d="M529 168L576 168" class="ln s-fis" style="stroke-width:2" marker-end="url(#bk12-d2-fis)" marker-start="url(#bk12-d2-fis)"/>
+<text x="10" y="236" class="t t-b" text-anchor="start">Red local de débito</text>
+<rect x="10" y="248" width="150" height="52" rx="9" class="c-red"/>
+<text x="85.0" y="278.0" class="t t-b" text-anchor="middle">Emisor</text>
+<rect x="275" y="248" width="150" height="52" rx="9" class="c-enl"/>
+<text x="350.0" y="270.0" class="t t-b" text-anchor="middle">Switch nacional</text>
+<text x="350.0" y="286.0" class="t" text-anchor="middle" style="font-size:12px">Red Enlace</text>
+<rect x="540" y="248" width="150" height="52" rx="9" class="c-apl"/>
+<text x="615.0" y="278.0" class="t t-b" text-anchor="middle">Adquirente</text>
+<path d="M164 274L271 274" class="ln s-enl" style="stroke-width:2" marker-end="url(#bk12-d2-enl)" marker-start="url(#bk12-d2-enl)"/>
+<path d="M429 274L536 274" class="ln s-enl" style="stroke-width:2" marker-end="url(#bk12-d2-enl)" marker-start="url(#bk12-d2-enl)"/>
+<text x="350" y="336" class="t t-m" text-anchor="middle">Para el comercio y la clienta, las tres se ven igual: acercar y esperar respuesta.</text>
+</svg></div><figcaption><b>Tres formas de conectar a las partes.</b> Cuatro partes: emisor y adquirente son entidades distintas que se hablan por una red. Tres partes: una sola empresa emite y adquiere. Red local de débito: emisor y adquirente se hablan por un switch nacional. En las tres, el comercio y la clienta ven lo mismo: acercan la tarjeta y reciben una respuesta.</figcaption></figure></section>
+<section><h2>El procesador: quien opera la tecnología por cuenta del otro</h2><div class="prose"><p>Operar tarjetas exige sistemas que funcionen día y noche, certificados por las redes y protegidos según normas estrictas. Por eso muchos bancos contratan un <b>procesador</b> (<i>processor</i>): una empresa que opera la tecnología <b>por cuenta</b> del emisor o del adquirente. Banco Ejemplo usa <b>Procesadora Ejemplo</b>: es ella la que recibe el mensaje de la red, verifica el PIN y el chip, aplica límites y consulta el motor de fraude, antes de preguntarle al <b>core</b> (<i>core banking system</i>, el sistema central que lleva las cuentas) del banco si hay saldo.</p><p>Contratar no traspasa la responsabilidad: ante el regulador y ante Patricia sigue respondiendo Banco Ejemplo. El procesador del lado adquirente hace lo propio con los terminales y el comercio. Cómo se procesa por dentro está en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/temario.html" target="_blank" rel="noopener">Procesadores de tarjetas</a>.</p></div></section>
+<section><h2>Débito, crédito y prepago: de dónde sale el dinero</h2><div class="prose"><p>La tarjeta puede parecer igual; lo que cambia es el dinero que hay detrás.</p><div class="tbl"><table><thead><tr><th>Tipo</th><th>De dónde sale</th><th>Cuándo</th><th>Ejemplo</th></tr></thead><tbody><tr><td><b>Débito</b> (<i>debit</i>)</td><td>de tu cuenta</td><td>se aparta al autorizar y se carga al compensar</td><td>la compra de 86,40</td></tr><tr><td><b>Crédito</b> (<i>credit</i>)</td><td>de un préstamo del banco, hasta un límite</td><td>se paga después, con o sin intereses</td><td>la tarjeta 4417, límite 3 000</td></tr><tr><td><b>Prepago</b> (<i>prepaid</i>)</td><td>de un saldo que se cargó antes</td><td>se descuenta del saldo cargado</td><td>una tarjeta de regalo o de viaje</td></tr></tbody></table></div><p>Patricia tiene dos tarjetas: la de débito y la de crédito (terminada en <b>4417</b>, límite 3 000, emitida en febrero de 2027). La segunda es un préstamo rotativo: el producto y su cobro están en <a href="04-el-credito-de-punta-a-punta.html">El crédito de punta a punta</a>.</p></div></section>
+<section><h2>El número de la tarjeta: BIN o IIN, Luhn y cómo la red sabe a quién preguntar</h2><div class="prose"><p>El número impreso o guardado en el chip se llama <b>PAN</b> (<i>Primary Account Number</i>, número principal de cuenta). No es arbitrario:</p><ul><li>Los primeros dígitos son el <b>BIN</b> (<i>Bank Identification Number</i>, número de identificación del banco), que hoy se llama formalmente <b>IIN</b> (<i>Issuer Identification Number</i>, número de identificación del emisor, norma ISO/IEC 7812). Dicen quién emitió la tarjeta. La revisión de 2017 lo alargó de seis a ocho dígitos, y Visa y Mastercard adoptaron los ocho dígitos a partir de abril de 2022; muchas tarjetas siguen con seis.</li><li>Los dígitos del medio identifican la cuenta dentro del emisor.</li><li>El último es el <b>dígito verificador</b> (<i>check digit</i>), que se calcula con el <b>algoritmo de Luhn</b>.</li></ul><p>El BIN de ejemplo de Banco Ejemplo es <b>455501</b> (ficticio). Cuando el adquirente recibe la tarjeta, mira el BIN en una tabla, sabe qué red corresponde y la red sabe qué emisor. El primer dígito ya da una pista: las tarjetas Visa empiezan con 4 y muchas Mastercard con 5.</p><p><b>Luhn</b> detecta errores de tecleo, no fraudes. Se hace así, de derecha a izquierda: se deja el último dígito tal cual, se <b>duplica</b> el siguiente (si pasa de 9, se le restan 9), y así alternando; se suma todo y la suma debe terminar en 0.</p></div><figure class="fig fig-esquema" id="12-diagrama-3"><div class="lienzo"><svg viewBox="0 0 700 300" role="img" aria-label="El número de la débito de Patricia 4555 0110 5862 2208 dividido en BIN 455501, cuenta 105862220 y dígito verificador 8. Debajo, el cálculo de Luhn: se duplican los dígitos en posiciones alternas desde la derecha y la suma de todos termina en cero.">
+<defs><marker id="bk12-d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="30" y="40" width="34" height="38" rx="6" class="c-red"/>
+<text x="47" y="64" class="t t-b t-mono" text-anchor="middle">4</text>
+<rect x="70" y="40" width="34" height="38" rx="6" class="c-red"/>
+<text x="87" y="64" class="t t-b t-mono" text-anchor="middle">5</text>
+<rect x="110" y="40" width="34" height="38" rx="6" class="c-red"/>
+<text x="127" y="64" class="t t-b t-mono" text-anchor="middle">5</text>
+<rect x="150" y="40" width="34" height="38" rx="6" class="c-red"/>
+<text x="167" y="64" class="t t-b t-mono" text-anchor="middle">5</text>
+<rect x="190" y="40" width="34" height="38" rx="6" class="c-red"/>
+<text x="207" y="64" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="230" y="40" width="34" height="38" rx="6" class="c-red"/>
+<text x="247" y="64" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="270" y="40" width="34" height="38" rx="6" class="caja"/>
+<text x="287" y="64" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="310" y="40" width="34" height="38" rx="6" class="caja"/>
+<text x="327" y="64" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="350" y="40" width="34" height="38" rx="6" class="caja"/>
+<text x="367" y="64" class="t t-b t-mono" text-anchor="middle">5</text>
+<rect x="390" y="40" width="34" height="38" rx="6" class="caja"/>
+<text x="407" y="64" class="t t-b t-mono" text-anchor="middle">8</text>
+<rect x="430" y="40" width="34" height="38" rx="6" class="caja"/>
+<text x="447" y="64" class="t t-b t-mono" text-anchor="middle">6</text>
+<rect x="470" y="40" width="34" height="38" rx="6" class="caja"/>
+<text x="487" y="64" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="510" y="40" width="34" height="38" rx="6" class="caja"/>
+<text x="527" y="64" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="550" y="40" width="34" height="38" rx="6" class="caja"/>
+<text x="567" y="64" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="590" y="40" width="34" height="38" rx="6" class="caja"/>
+<text x="607" y="64" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="630" y="40" width="34" height="38" rx="6" class="c-fis"/>
+<text x="647" y="64" class="t t-b t-mono" text-anchor="middle">8</text>
+<path d="M30 90L264 90" class="ln" style="stroke-width:2"/>
+<text x="147.0" y="108" class="t t-b" text-anchor="middle">BIN 455501</text>
+<path d="M270 90L624 90" class="ln" style="stroke-width:2"/>
+<text x="447.0" y="108" class="t t-b" text-anchor="middle">cuenta dentro del emisor</text>
+<text x="647" y="28" class="t" text-anchor="end" style="font-size:12px">dígito verificador</text>
+<text x="30" y="145" class="t" text-anchor="start" style="font-size:12px">Luhn: se duplican los marcados (contando desde la derecha, uno sí y uno no)</text>
+<rect x="30" y="162" width="34" height="56" rx="6" class="c-apl"/>
+<text x="47" y="184" class="t t-mono" text-anchor="middle">4</text>
+<text x="47" y="208" class="t t-b t-mono" text-anchor="middle">8</text>
+<rect x="70" y="162" width="34" height="56" rx="6" class="caja"/>
+<text x="87" y="184" class="t t-mono" text-anchor="middle">5</text>
+<text x="87" y="208" class="t t-b t-mono" text-anchor="middle">5</text>
+<rect x="110" y="162" width="34" height="56" rx="6" class="c-apl"/>
+<text x="127" y="184" class="t t-mono" text-anchor="middle">5</text>
+<text x="127" y="208" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="150" y="162" width="34" height="56" rx="6" class="caja"/>
+<text x="167" y="184" class="t t-mono" text-anchor="middle">5</text>
+<text x="167" y="208" class="t t-b t-mono" text-anchor="middle">5</text>
+<rect x="190" y="162" width="34" height="56" rx="6" class="c-apl"/>
+<text x="207" y="184" class="t t-mono" text-anchor="middle">0</text>
+<text x="207" y="208" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="230" y="162" width="34" height="56" rx="6" class="caja"/>
+<text x="247" y="184" class="t t-mono" text-anchor="middle">1</text>
+<text x="247" y="208" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="270" y="162" width="34" height="56" rx="6" class="c-apl"/>
+<text x="287" y="184" class="t t-mono" text-anchor="middle">1</text>
+<text x="287" y="208" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="310" y="162" width="34" height="56" rx="6" class="caja"/>
+<text x="327" y="184" class="t t-mono" text-anchor="middle">0</text>
+<text x="327" y="208" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="350" y="162" width="34" height="56" rx="6" class="c-apl"/>
+<text x="367" y="184" class="t t-mono" text-anchor="middle">5</text>
+<text x="367" y="208" class="t t-b t-mono" text-anchor="middle">1</text>
+<rect x="390" y="162" width="34" height="56" rx="6" class="caja"/>
+<text x="407" y="184" class="t t-mono" text-anchor="middle">8</text>
+<text x="407" y="208" class="t t-b t-mono" text-anchor="middle">8</text>
+<rect x="430" y="162" width="34" height="56" rx="6" class="c-apl"/>
+<text x="447" y="184" class="t t-mono" text-anchor="middle">6</text>
+<text x="447" y="208" class="t t-b t-mono" text-anchor="middle">3</text>
+<rect x="470" y="162" width="34" height="56" rx="6" class="caja"/>
+<text x="487" y="184" class="t t-mono" text-anchor="middle">2</text>
+<text x="487" y="208" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="510" y="162" width="34" height="56" rx="6" class="c-apl"/>
+<text x="527" y="184" class="t t-mono" text-anchor="middle">2</text>
+<text x="527" y="208" class="t t-b t-mono" text-anchor="middle">4</text>
+<rect x="550" y="162" width="34" height="56" rx="6" class="caja"/>
+<text x="567" y="184" class="t t-mono" text-anchor="middle">2</text>
+<text x="567" y="208" class="t t-b t-mono" text-anchor="middle">2</text>
+<rect x="590" y="162" width="34" height="56" rx="6" class="c-apl"/>
+<text x="607" y="184" class="t t-mono" text-anchor="middle">0</text>
+<text x="607" y="208" class="t t-b t-mono" text-anchor="middle">0</text>
+<rect x="630" y="162" width="34" height="56" rx="6" class="caja"/>
+<text x="647" y="184" class="t t-mono" text-anchor="middle">8</text>
+<text x="647" y="208" class="t t-b t-mono" text-anchor="middle">8</text>
+<text x="350" y="258" class="t t-b" text-anchor="middle">Suma de la fila de abajo: 50 · termina en 0, el número cuadra</text>
+<text x="350" y="284" class="t t-m" text-anchor="middle">Número de ejemplo, ficticio.</text>
+</svg></div><figcaption><b>El número de Patricia, por partes.</b> El BIN 455501, la cuenta en el medio y el dígito verificador 8 al final. Debajo, el cálculo de Luhn: los dígitos, cuáles se duplican (en las posiciones alternas contando desde la derecha) y la suma, que termina en cero. Un número de ejemplo, ficticio.</figcaption></figure><div class="lab" id="12-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Luhn y BIN: ¿a quién pregunta la red?</h3></div><p class="hint">Escribe un número de tarjeta (usa los de ejemplo, nunca una tarjeta real), adivina si el dígito verificador cuadra y luego verifica. El laboratorio tiene una pequeña tabla de BIN ficticios.</p><style>
+[id="12-lab-3"] input[type=text]{width:100%;box-sizing:border-box;font:600 1.1rem var(--f-mono);padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+[id="12-lab-3"] .bk12c-scroll{overflow-x:auto}
+[id="12-lab-3"] .bk12c-d{display:flex;gap:3px;font:600 .9rem var(--f-mono);width:max-content}
+[id="12-lab-3"] .bk12c-d span{display:grid;justify-items:center;gap:2px;width:22px;padding:4px 0;border-radius:5px;background:var(--paper);border:1px solid var(--line)}
+[id="12-lab-3"] .bk12c-d span.dob{background:var(--accent-soft);border-color:var(--accent)}
+[id="12-lab-3"] .bk12c-d small{color:var(--accent);font-size:.75rem}
+</style>
+<p class="hint">Usa los ejemplos o inventa dígitos. <b>Nunca escribas una tarjeta real.</b></p>
+<input type="text" id="bk12c-n" inputmode="numeric" autocomplete="off" maxlength="23" aria-label="Número de tarjeta de prueba" placeholder="4555 …">
+<div class="btns"><button type="button" data-p="4555 0110 5862 2208">Débito de Patricia</button><button type="button" data-p="4555 0113 5698 4417">Crédito de Patricia</button><button type="button" data-p="4555 0113 5698 4471">Con dos dígitos cambiados de lugar</button><button type="button" data-p="9902 0100 2048 3011">De otro emisor</button></div>
+<div class="btns"><button type="button" class="primary" data-a="si">Apuesto que cuadra</button><button type="button" class="primary" data-a="no">Apuesto que no cuadra</button></div>
+<div class="bk12c-scroll" id="bk12c-det"></div>
+<div class="readout texto" id="bk12c-out" aria-live="polite"><span>Escribe un número y apuesta.</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Calcula el dígito verificador de Luhn en Python</h3></div><p>Con Python 3, sin librerías. Guarda este código como <code>luhn.py</code> en una carpeta vacía y ejecútalo.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def luhn_ok(pan):</span>
+<span class="ln">    suma = 0</span>
+<span class="ln">    for i, c in enumerate(reversed(pan)):</span>
+<span class="ln">        d = int(c)</span>
+<span class="ln">        if i % 2 == 1:</span>
+<span class="ln">            d *= 2</span>
+<span class="ln">            if d &gt; 9:</span>
+<span class="ln">                d -= 9</span>
+<span class="ln">        suma += d</span>
+<span class="ln">    return suma % 10 == 0</span>
+<span class="ln"></span>
+<span class="ln">for pan in ["4555011058622208", "4555011356984417", "4555011356984418", "4555011356984471"]:</span>
+<span class="ln">    print(pan, "ok" if luhn_ok(pan) else "NO")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py luhn.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 luhn.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> las dos tarjetas de Patricia pasan; la tercera, con un solo dígito cambiado, falla, y la cuarta, con dos dígitos intercambiados, también. Luhn detecta todos los errores de un solo dígito y casi todos los intercambios de vecinos (no detecta el de <code>09</code> por <code>90</code>). Pasar Luhn no significa que la tarjeta exista ni que tenga fondos.</p></div></section>
+<section><h2>Autorización, compensación y liquidación: decir que sí en línea y mover el dinero después</h2><div class="prose"><p>Una compra con tarjeta tiene tres tiempos distintos:</p><ol class="steps"><li><span><b>Autorización</b> (<i>authorization</i>): en línea, en segundos. El emisor responde si aprueba y <b>aparta</b> el monto del saldo disponible.</span></li><li><span><b>Compensación</b> (<i>clearing</i>): después, en lote. El adquirente envía a la red el detalle de las ventas confirmadas; la red se lo reparte a cada emisor y calcula lo que cada uno debe.</span></li><li><span><b>Liquidación</b> (<i>settlement</i>): se mueve el dinero. Los emisores pagan a la red el neto, la red paga a los adquirentes y el adquirente abona al comercio, descontando su comisión, según su contrato (por ejemplo al día siguiente).</span></li></ol></div><figure class="fig fig-flujo" id="12-diagrama-4"><div class="lienzo"><svg viewBox="0 0 720 500" role="img" aria-label="Diagrama de secuencia: el sábado la solicitud va del terminal al adquirente, la red, el procesador y el core; vuelve aprobada y el core aparta 86,40. Al cierre del día el comercio envía el lote; el día hábil siguiente la red calcula el neto y se mueve el dinero.">
+<defs><marker id="bk12-d4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk12-d4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk12-d4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk12-d4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk12-d4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="12.0" y="10" width="120" height="46" rx="9" class="d-casa"/>
+<text x="72.0" y="37.0" class="t t-b" text-anchor="middle">Terminal</text>
+<line x1="72.0" y1="56" x2="72.0" y2="490" class="vida"/>
+<rect x="156.0" y="10" width="120" height="46" rx="9" class="c-apl"/>
+<text x="216.0" y="37.0" class="t t-b" text-anchor="middle">Adquirente</text>
+<line x1="216.0" y1="56" x2="216.0" y2="490" class="vida"/>
+<rect x="300.0" y="10" width="120" height="46" rx="9" class="c-tra"/>
+<text x="360.0" y="37.0" class="t t-b" text-anchor="middle">Red</text>
+<line x1="360.0" y1="56" x2="360.0" y2="490" class="vida"/>
+<rect x="444.0" y="10" width="120" height="46" rx="9" class="c-fis"/>
+<text x="504.0" y="37.0" class="t t-b" text-anchor="middle">Procesador</text>
+<line x1="504.0" y1="56" x2="504.0" y2="490" class="vida"/>
+<rect x="588.0" y="10" width="120" height="46" rx="9" class="c-red"/>
+<text x="648.0" y="37.0" class="t t-b" text-anchor="middle">Core</text>
+<line x1="648.0" y1="56" x2="648.0" y2="490" class="vida"/>
+<text x="5" y="76" class="t t-b" text-anchor="start">Sábado, en segundos</text>
+<path d="M75.0 100L213.0 100" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk12-d4-apl)"/>
+<text x="144.0" y="94" class="t" text-anchor="middle" style="font-size:12px">① 86,40</text>
+<path d="M219.0 125L357.0 125" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk12-d4-tra)"/>
+<text x="288.0" y="119" class="t" text-anchor="middle" style="font-size:12px">② por BIN</text>
+<path d="M363.0 150L501.0 150" class="ln s-fis" style="stroke-width:2" marker-end="url(#bk12-d4-fis)"/>
+<text x="432.0" y="144" class="t" text-anchor="middle" style="font-size:12px">③ al emisor</text>
+<path d="M507.0 175L645.0 175" class="ln s-red" style="stroke-width:2" marker-end="url(#bk12-d4-red)"/>
+<text x="576.0" y="169" class="t" text-anchor="middle" style="font-size:12px">④ fraude y saldo</text>
+<path d="M645.0 215L75.0 215" class="ln ln-d s-enl" style="stroke-width:2" marker-end="url(#bk12-d4-enl)"/>
+<text x="360.0" y="209" class="t t-b" text-anchor="middle" style="font-size:12px">⑤ aprobada (código 00) · el core aparta 86,40</text>
+<text x="5" y="265" class="t t-b" text-anchor="start">Al cierre del día</text>
+<path d="M75.0 290L213.0 290" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk12-d4-apl)"/>
+<text x="144.0" y="284" class="t" text-anchor="middle" style="font-size:12px">⑥ lote de ventas</text>
+<path d="M219.0 320L357.0 320" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk12-d4-tra)"/>
+<text x="288.0" y="314" class="t" text-anchor="middle" style="font-size:12px">archivo</text>
+<text x="5" y="365" class="t t-b" text-anchor="start">Día hábil siguiente</text>
+<path d="M363.0 395L501.0 395" class="ln ln-d s-fis" style="stroke-width:2" marker-end="url(#bk12-d4-fis)"/>
+<text x="432.0" y="389" class="t" text-anchor="middle" style="font-size:12px">⑦ neto a pagar</text>
+<path d="M507.0 420L645.0 420" class="ln s-red" style="stroke-width:2" marker-end="url(#bk12-d4-red)"/>
+<text x="576.0" y="414" class="t" text-anchor="middle" style="font-size:12px">cargo definitivo</text>
+<path d="M501.0 450L363.0 450" class="ln s-enl" style="stroke-width:2" marker-end="url(#bk12-d4-enl)"/>
+<text x="432.0" y="444" class="t" text-anchor="middle" style="font-size:12px">⑧ dinero a la red</text>
+<path d="M357.0 450L219.0 450" class="ln s-enl" style="stroke-width:2" marker-end="url(#bk12-d4-enl)"/>
+<text x="288.0" y="444" class="t" text-anchor="middle" style="font-size:12px">y al adquirente</text>
+<path d="M213.0 480L75.0 480" class="ln s-enl" style="stroke-width:2" marker-end="url(#bk12-d4-enl)"/>
+<text x="144.0" y="474" class="t" text-anchor="middle" style="font-size:12px">abono al comercio</text>
+</svg></div><figcaption><b>Autorizar hoy, cobrar después.</b> Cinco participantes: terminal, adquirente, red, procesador y core. El sábado, en segundos, ① a ④ la solicitud va hasta el emisor, se comprueba la tarjeta, el fraude y el saldo, y ⑤ vuelve «aprobada». El core aparta 86,40. Al cierre del día, ⑥ el comercio envía su lote y el adquirente lo manda a la red. El día hábil siguiente, ⑦ la red calcula el neto y ⑧ el dinero se mueve. Entonces el apartado de Patricia se convierte en cargo definitivo.</figcaption></figure><div class="prose"><p>El mensaje que viaja se llama <b>ISO 8583</b>, y sus campos se ven uno por uno en <a href="13-iso-8583.html">ISO 8583</a>. En el código de respuesta, <code>00</code> es aprobada y <code>51</code>, fondos insuficientes. El motor de fraude del banco tiene <b>50 milisegundos</b> para opinar dentro de la autorización (ver <a href="23-deteccion-de-fraude.html">Detección de fraude</a>). En el viernes de quincena a las 19:00, Banco Ejemplo y su procesador llegan a unas 350 transacciones por segundo.</p><p>Si el terminal no recibe la respuesta, manda un <b>reverso</b> (<i>reversal</i>) para que el banco no deje apartado un dinero que la compra no usó. El mensaje de autorización y el apartado no son el cargo: el cargo final llega en la compensación, y puede diferir (un hotel o una estación de gasolina apartan un monto estimado y luego cobran el real).</p></div><div class="lab" id="12-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Sigue la compra del supermercado</h3></div><p class="hint">Avanza la compra paso a paso: terminal, adquirente, red, emisor, respuesta y, el día siguiente, el archivo de compensación. Cambia la situación (saldo insuficiente, sospecha de fraude) y adivina en qué paso se corta antes de avanzar.</p><style>
+[id="12-lab-1"] .bk12a-l{overflow-x:auto}
+[id="12-lab-1"] svg{min-width:520px;width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="12-lab-1"] .bk12a-n rect{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+[id="12-lab-1"] .bk12a-n text{fill:var(--muted);font-size:12px;font-weight:700}
+[id="12-lab-1"] .bk12a-n.on rect{fill:var(--accent);stroke:var(--accent)}
+[id="12-lab-1"] .bk12a-n.on text{fill:var(--card)}
+[id="12-lab-1"] .bk12a-n.mal rect{fill:var(--warm);stroke:var(--warm)}
+[id="12-lab-1"] .bk12a-n.mal text{fill:var(--card)}
+[id="12-lab-1"] .bk12a-f{stroke:var(--muted);stroke-width:1.4;fill:none}
+</style>
+<div class="opciones"><label>Situación<select id="bk12a-s"><option value="ok">Saldo suficiente</option><option value="saldo">Saldo insuficiente</option><option value="fraude">El motor de fraude la marca</option></select></label></div>
+<div class="bk12a-l"><svg id="bk12a-g" viewBox="0 0 720 110" role="img" aria-label="Camino de la compra: terminal, adquirente, red, procesador y banco emisor"></svg></div>
+<div class="btns"><button type="button" id="bk12a-ant">◀ Anterior</button><button type="button" class="primary" id="bk12a-sig">Siguiente ▶</button><button type="button" id="bk12a-rei">Volver al inicio</button></div>
+<div class="readout texto" id="bk12a-out" aria-live="polite"></div>
+<p class="hint">Saldos y tiempos de ejemplo. Antes de avanzar, di en qué paso crees que se cortará.</p></div></section>
+<section><h2>Quién cobra qué: tasa de descuento, intercambio y comisión de la red</h2><div class="prose"><p>El comercio no recibe los 86,40 completos. Paga una <b>tasa de descuento</b> (<i>merchant discount rate</i>, MDR) a su adquirente, y esa comisión se reparte:</p><ul><li><b>Intercambio</b> (<i>interchange fee</i>): va del adquirente al <b>emisor</b>. Lo fija la red o la ley. Paga el riesgo, la emisión y los beneficios del tarjetahabiente. Es la parte más grande en muchos mercados.</li><li><b>Comisión de la red</b> (<i>scheme fee</i>): lo que cobra la red por usarla.</li><li><b>Margen del adquirente:</b> lo que le queda.</li></ul></div><figure class="fig fig-esquema" id="12-diagrama-5"><div class="lienzo"><svg viewBox="0 0 700 300" role="img" aria-label="Reparto de 86,40 con valores de ejemplo: el comercio recibe 85,10 y paga 1,30 de tasa de descuento, que se reparte en 0,69 de intercambio para el emisor, 0,13 para la red y 0,48 para el adquirente.">
+<defs><marker id="bk12-d5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk12-d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="20" width="220" height="56" rx="9" class="d-casa"/>
+<text x="120.0" y="44.0" class="t t-b" text-anchor="middle">Compra: 86,40</text>
+<text x="120.0" y="60.0" class="t" text-anchor="middle" style="font-size:12px">Patricia paga esto</text>
+<path d="M234 48L324 48" class="ln" style="stroke-width:2" marker-end="url(#bk12-d5-m)"/>
+<rect x="330" y="20" width="170" height="56" rx="9" class="c-enl"/>
+<text x="415.0" y="44.0" class="t t-b" text-anchor="middle">Comercio recibe</text>
+<text x="415.0" y="60.0" class="t" text-anchor="middle" style="font-size:12px">85,10</text>
+<path d="M415 78L415 112" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk12-d5-apl)"/>
+<text x="425" y="100" class="t t-b" text-anchor="start">paga 1,30 (1,50 %)</text>
+<rect x="330" y="114" width="170" height="52" rx="9" class="c-apl"/>
+<text x="415.0" y="136.0" class="t t-b" text-anchor="middle">Tasa de descuento</text>
+<text x="415.0" y="152.0" class="t" text-anchor="middle" style="font-size:12px">1,30</text>
+<rect x="40" y="220" width="180" height="60" rx="9" class="c-red"/>
+<text x="130.0" y="246.0" class="t t-b" text-anchor="middle">Emisor: intercambio</text>
+<text x="130.0" y="262.0" class="t" text-anchor="middle" style="font-size:12px">0,69 (0,80 %)</text>
+<path d="M415 168L130 216" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk12-d5-apl)"/>
+<rect x="260" y="220" width="180" height="60" rx="9" class="c-tra"/>
+<text x="350.0" y="246.0" class="t t-b" text-anchor="middle">Red: comisión</text>
+<text x="350.0" y="262.0" class="t" text-anchor="middle" style="font-size:12px">0,13 (0,15 %)</text>
+<path d="M415 168L350 216" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk12-d5-apl)"/>
+<rect x="480" y="220" width="180" height="60" rx="9" class="c-apl"/>
+<text x="570.0" y="246.0" class="t t-b" text-anchor="middle">Adquirente: margen</text>
+<text x="570.0" y="262.0" class="t" text-anchor="middle" style="font-size:12px">0,48 (0,55 %)</text>
+<path d="M415 168L570 216" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk12-d5-apl)"/>
+</svg></div><figcaption><b>El reparto de 86,40, con valores de ejemplo.</b> El comercio entrega la compra y paga una tasa de descuento del 1,50 % (1,30); recibe 85,10. De esos 1,30, el intercambio (0,80 %, 0,69) va al emisor, la comisión de red (0,15 %, 0,13) a la red y el resto (0,48) se queda con el adquirente. Los porcentajes son inventados: cada contrato y cada país tienen los suyos.</figcaption></figure><div class="prose"><p>Muchos países ponen topes al intercambio. La Unión Europea, por ejemplo, lo limitó en 2015 a 0,2 % en débito y 0,3 % en crédito para tarjetas de consumo (Reglamento (UE) 2015/751), y en Estados Unidos hay un tope para los emisores grandes de débito (<i>Regulation II</i>). En países sin tope, el comercio pequeño suele pagar más y negocia con menos fuerza.</p></div><div class="lab" id="12-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>¿Quién se queda con qué?</h3></div><p class="hint">Mueve el monto, la tasa de descuento y el intercambio. Antes de mover, apuesta: si el intercambio baja, ¿quién gana? Luego mira cuánto reciben el comercio, el adquirente, la red y el emisor.</p><style>
+[id="12-lab-2"] .bk12b-bar{display:flex;height:34px;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:var(--paper)}
+[id="12-lab-2"] .bk12b-bar i{display:block;height:100%}
+</style>
+<div class="ctls">
+  <label class="ctl">Monto de la compra <output id="bk12b-mo"></output><input type="range" id="bk12b-m" min="5" max="1000" step="0.2" value="86.4" aria-label="Monto de la compra en dólares"></label>
+  <label class="ctl">Tasa de descuento al comercio <output id="bk12b-do"></output><input type="range" id="bk12b-d" min="0.3" max="4" step="0.05" value="1.5" aria-label="Tasa de descuento en porcentaje"></label>
+  <label class="ctl">Intercambio <output id="bk12b-io"></output><input type="range" id="bk12b-i" min="0" max="2.5" step="0.05" value="0.8" aria-label="Intercambio en porcentaje"></label>
+  <label class="ctl">Comisión de la red <output id="bk12b-ro"></output><input type="range" id="bk12b-r" min="0" max="0.4" step="0.01" value="0.15" aria-label="Comisión de la red en porcentaje"></label>
+</div>
+<div class="bk12b-bar" id="bk12b-bar" aria-hidden="true"></div>
+<div class="legend"><span><i style="background:var(--c-enl)"></i>comercio</span><span><i style="background:var(--c-red)"></i>emisor (intercambio)</span><span><i style="background:var(--c-tra)"></i>red</span><span><i style="background:var(--c-apl)"></i>adquirente</span></div>
+<div class="readout texto" id="bk12b-out" aria-live="polite"></div>
+<p class="hint">Modelo simplificado: la red cobra al adquirente; en la práctica también cobra al emisor y hay cargos fijos.</p></div></section>
+<section><h2>Contracargos y disputas: cuando la clienta desconoce una compra</h2><div class="prose"><p>Si Patricia ve en su estado una compra que no hizo, o un cargo repetido, <b>disputa</b> (<i>dispute</i>). El emisor investiga y, si la queja tiene fundamento, inicia un <b>contracargo</b> (<i>chargeback</i>): devuelve el dinero tomándolo del adquirente, que a su vez lo cobra al comercio. El comercio puede responder con pruebas (la <b>representación</b>, <i>representment</i>), y si no hay acuerdo, decide la red (<b>arbitraje</b>, <i>arbitration</i>).</p><p>Los plazos y los códigos de motivo los pone cada red y suelen contarse en meses desde la compra; conviene reclamar apenas se ve el cargo. Hay motivos típicos: fraude (no reconozco la compra), error de procesamiento (cargo duplicado o por otro monto) y disputas del consumidor (no llegó lo que compré).</p></div><figure class="fig fig-flujo" id="12-diagrama-6"><div class="lienzo"><svg viewBox="0 0 720 330" role="img" aria-label="Flujo del contracargo: Patricia avisa a su banco, el emisor investiga y abre el contracargo, la red lo entrega al adquirente, que pide pruebas al comercio; si prueba la compra envía la representación y si no pierde el dinero; si siguen en desacuerdo la red arbitra.">
+<defs><marker id="bk12-d6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk12-d6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk12-d6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk12-d6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="12.0" y="10" width="120" height="46" rx="9" class="d-casa"/>
+<text x="72.0" y="37.0" class="t t-b" text-anchor="middle">Patricia</text>
+<line x1="72.0" y1="56" x2="72.0" y2="320" class="vida"/>
+<rect x="156.0" y="10" width="120" height="46" rx="9" class="c-red"/>
+<text x="216.0" y="37.0" class="t t-b" text-anchor="middle">Emisor</text>
+<line x1="216.0" y1="56" x2="216.0" y2="320" class="vida"/>
+<rect x="300.0" y="10" width="120" height="46" rx="9" class="c-tra"/>
+<text x="360.0" y="37.0" class="t t-b" text-anchor="middle">Red</text>
+<line x1="360.0" y1="56" x2="360.0" y2="320" class="vida"/>
+<rect x="444.0" y="10" width="120" height="46" rx="9" class="c-apl"/>
+<text x="504.0" y="37.0" class="t t-b" text-anchor="middle">Adquirente</text>
+<line x1="504.0" y1="56" x2="504.0" y2="320" class="vida"/>
+<rect x="588.0" y="10" width="120" height="46" rx="9" class="d-casa"/>
+<text x="648.0" y="37.0" class="t t-b" text-anchor="middle">Comercio</text>
+<line x1="648.0" y1="56" x2="648.0" y2="320" class="vida"/>
+<path d="M75.0 85L213.0 85" class="ln s-red" style="stroke-width:2" marker-end="url(#bk12-d6-red)"/>
+<text x="144.0" y="79" class="t" text-anchor="middle" style="font-size:12px">① no reconozco</text>
+<text x="216.0" y="112" class="t t-b" text-anchor="middle" style="font-size:12px">② investiga</text>
+<path d="M219.0 140L357.0 140" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk12-d6-tra)"/>
+<text x="288.0" y="134" class="t" text-anchor="middle" style="font-size:12px">contracargo</text>
+<path d="M363.0 165L501.0 165" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk12-d6-tra)"/>
+<text x="432.0" y="159" class="t" text-anchor="middle" style="font-size:12px">③ lo entrega</text>
+<path d="M507.0 200L645.0 200" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk12-d6-apl)"/>
+<text x="576.0" y="194" class="t" text-anchor="middle" style="font-size:12px">④ ¿pruebas?</text>
+<path d="M645.0 240L507.0 240" class="ln ln-d s-apl" style="stroke-width:2" marker-end="url(#bk12-d6-apl)"/>
+<text x="576.0" y="234" class="t" text-anchor="middle" style="font-size:12px">⑤ representación</text>
+<path d="M501.0 265L363.0 265" class="ln ln-d s-tra" style="stroke-width:2" marker-end="url(#bk12-d6-tra)"/>
+<text x="432.0" y="259" class="t" text-anchor="middle" style="font-size:12px">con pruebas</text>
+<path d="M357.0 265L219.0 265" class="ln ln-d s-tra" style="stroke-width:2" marker-end="url(#bk12-d6-tra)"/>
+<text x="288.0" y="259" class="t" text-anchor="middle" style="font-size:12px">al emisor</text>
+<path d="M219.0 300L357.0 300" class="ln s-fis" style="stroke-width:2" marker-end="url(#bk12-d6-fis)"/>
+<text x="288.0" y="294" class="t" text-anchor="middle" style="font-size:12px">⑥ arbitraje</text>
+</svg></div><figcaption><b>El camino de un contracargo.</b> ① Patricia desconoce la compra y avisa a su banco. ② El emisor la investiga y abre el contracargo. ③ La red lo entrega al adquirente. ④ El adquirente pide pruebas al comercio. ⑤ Si el comercio prueba la compra, devuelve el caso con la representación; si no, pierde el dinero. ⑥ Si siguen en desacuerdo, la red arbitra.</figcaption></figure><div class="prose"><p>En el comercio en línea, donde no hay chip ni PIN, quien paga el fraude depende mucho de si hubo autenticación del tarjetahabiente; ese «cambio de responsabilidad» se ve en <a href="16-pasarelas-de-pago.html">Pasarelas de pago</a>.</p><p>La emisión y el procesamiento de tarjetas a fondo están en <a href="https://aaramirez.github.io/procesadores-de-tarjetas/temario.html" target="_blank" rel="noopener">Procesadores de tarjetas</a>: de aquí te llevas quién es quién, el número y el reparto; allá encontrarás cómo se emite una tarjeta y cómo funciona por dentro el sistema que autoriza.</p></div><div class="caso"><b>Un caso real</b><p>Un comercio de la región vio crecer los contracargos por «cargo duplicado» después de actualizar sus terminales. La causa no era fraude: cuando la respuesta del banco tardaba, el cajero repetía la venta y el primer intento, que también había sido aprobado, no se reversaba. Bastó con que el terminal mandara el reverso automático antes de permitir un nuevo intento.</p></div><div class="ml"><b>En la práctica</b><p>Si tu área negocia con un adquirente, pide el desglose de la comisión en tres partes (intercambio, red y margen) y el plazo de abono. Si atiendes reclamos, distingue un apartado que aún no se cobró de un cargo definitivo: muchos «me cobraron dos veces» son un apartado y un cargo del mismo pago, y se resuelven solos al compensar.</p></div><div class="prose"><p><b>Lo que te llevas:</b> autorizar es decir «sí» en tiempo real; cobrar y repartir el dinero pasa después, en lote, y cada parte cobra su tajada.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las cuatro partes y quién es cada una en la compra de Patricia?</summary><p>Tarjetahabiente (Patricia), comercio (Supermercados La Plaza), emisor (Banco Ejemplo) y adquirente (Adquirencia Ejemplo); la red las conecta.</p></details><details><summary>¿Qué pasa con el saldo entre la autorización y la compensación?</summary><p>El monto queda apartado y baja el saldo disponible, pero el cargo definitivo llega con la compensación.</p></details><details><summary>¿Qué comprueba el algoritmo de Luhn y qué no?</summary><p>Que no haya un error de tecleo en el número; no comprueba que la tarjeta exista, que tenga fondos ni que sea de quien la usa.</p></details><details><summary>¿Quién recibe el intercambio y quién lo paga?</summary><p>Lo paga el adquirente (con cargo a la tasa de descuento del comercio) y lo recibe el emisor.</p></details><details><summary>¿Qué es un contracargo?</summary><p>La devolución forzada de un pago que el emisor inicia cuando el tarjetahabiente lo disputa con fundamento; el adquirente la cobra al comercio, que puede responder con pruebas.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un código de categoría de comercio (MCC) y para qué lo usan la red, el emisor y el adquirente?<small>Pista: busca «merchant category code ISO 18245».</small></li><li>¿Qué es la conversión dinámica de moneda (DCC) en un terminal y por qué conviene rechazarla muchas veces?<small>Pista: busca «dynamic currency conversion».</small></li><li>Después de la preautorización de un hotel, ¿cuánto tarda en liberarse lo que no se cobró?<small>Pista: busca «preauthorization hold release card».</small></li><li>¿Qué dice la regulación de algún país o región sobre quién elige la red en una tarjeta de marca compartida (<i>co-badged</i>)?<small>Pista: busca «co-badged card choice of brand regulation».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.legislation.gov.uk/eur/2015/751" target="_blank" rel="noopener">Reglamento (UE) 2015/751 sobre las comisiones de intercambio, texto conservado en el Reino Unido (inglés) <small>norma</small></a><a class="vid" href="https://www.federalreserve.gov/paymentsystems/regii-about.htm" target="_blank" rel="noopener">Regulation II: comisiones de débito en Estados Unidos (Reserva Federal, inglés) <small>referencia</small></a><a class="vid" href="https://www.deloitte.com/us/en/services/consulting/articles/8-digit-bin-expansion.html" target="_blank" rel="noopener">El paso a BIN de ocho dígitos (Deloitte, inglés) <small>lectura</small></a><a class="vid" href="https://es.wikipedia.org/wiki/Algoritmo_de_Luhn" target="_blank" rel="noopener">Algoritmo de Luhn (Wikipedia) <small>lectura</small></a><a class="vid" href="https://www.consumerfinance.gov/ask-cfpb/how-do-i-dispute-a-charge-on-my-credit-card-bill-en-61/" target="_blank" rel="noopener">Cómo disputar un cargo en una tarjeta de crédito (CFPB, inglés) <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const raiz=document.getElementById('12-lab-3');
+  const BIN={'455501':'Banco Ejemplo','990201':'Banco Austral'};
+  function limpia(){$('#bk12c-det').innerHTML='';$('#bk12c-out').innerHTML='<span>Apuesta antes de ver el cálculo.</span>';}
+  function probar(ap){
+    const s=$('#bk12c-n').value.replace(/[\s-]/g,'');
+    if(!/^\d{12,19}$/.test(s)){$('#bk12c-det').innerHTML='';$('#bk12c-out').innerHTML='<span class="warn">Escribe entre 12 y 19 dígitos.</span>';return;}
+    const n=s.length;let suma=0,cel='';
+    for(let k=0;k<n;k++){const dobla=(n-1-k)%2===1;let v=+s[k],x=v;if(dobla){x=v*2;if(x>9)x-=9;}suma+=x;cel+='<span class="'+(dobla?'dob':'')+'">'+v+'<small>'+x+'</small></span>';}
+    const ok=suma%10===0;
+    $('#bk12c-det').innerHTML='<div class="bk12c-d">'+cel+'</div>';
+    const bin=s.slice(0,6);
+    const red=s[0]==='4'?'Visa (empieza por 4)':s[0]==='5'?'Mastercard (muchas empiezan por 5)':s[0]==='9'?'una red local, como Red Enlace':'otra red o esquema';
+    $('#bk12c-out').innerHTML='<span class="'+(ok?'ok':'warn')+'">La suma es '+suma+': '+(ok?'termina en 0, el dígito cuadra.':'no termina en 0, el número está mal escrito.')+' '+((ap==='si')===ok?'Acertaste.':'No acertaste.')+'</span><span>BIN '+bin+': '+(BIN[bin]?'emisor '+BIN[bin]+' (ficticio)':'no está en la tabla de este laboratorio')+'. Red probable: '+red+'.</span><span>'+(ok?'Que cuadre no significa que la tarjeta exista ni tenga fondos.':'El terminal o la web lo rechazarían antes de preguntar a nadie.')+'</span>';
+  }
+  $('#bk12c-n').addEventListener('input',limpia);
+  raiz.querySelectorAll('button[data-p]').forEach(b=>b.addEventListener('click',()=>{$('#bk12c-n').value=b.dataset.p;limpia();}));
+  raiz.querySelectorAll('button[data-a]').forEach(b=>b.addEventListener('click',()=>probar(b.dataset.a)));
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const N=[['Terminal','La Plaza',6],['Adquirencia','Ejemplo',150],['Red','(Visa)',294],['Procesadora','Ejemplo',438],['Banco Ejemplo','core y fraude',582]];
+  // [nodos, título, texto, ms]
+  function pasos(s){
+    const P=[
+      [[0],'El terminal lee la tarjeta','Patricia inserta la débito, el chip y el terminal se entienden y ella teclea el PIN. El terminal arma la solicitud de 86,40.',300],
+      [[0,1],'Al adquirente','Adquirencia Ejemplo recibe la solicitud por la red de datos, añade su identificación y mira el BIN 455501 para saber a qué red va.',150],
+      [[1,2],'A la red','La red de la tarjeta recibe el mensaje y lo manda al emisor que corresponde a ese BIN.',200],
+      [[2,3],'Al procesador del emisor','Procesadora Ejemplo comprueba el PIN, el criptograma del chip, el estado de la tarjeta y los límites.',150],
+      [[3,4],'Fraude y saldo','El motor antifraude opina en 50 ms o menos y el core dice si hay saldo disponible.',120]
+    ];
+    if(s==='ok')P.push(
+      [[4,3],'El banco aprueba','Hay saldo (disponible 900,00): el core aparta 86,40 y el disponible queda en 813,60. Código de respuesta 00.',80],
+      [[3,2,1,0],'La respuesta vuelve','La respuesta recorre el camino al revés y el terminal muestra APROBADA. Sale el comprobante.',350],
+      [[0,1],'Sábado, al cierre: el lote','El comercio envía su lote de ventas al adquirente: aquí empieza la compensación. Hasta ahora nadie movió dinero.',0],
+      [[1,2,3],'Lunes: compensación y liquidación','La red calcula el neto de cada banco y el dinero se mueve. El apartado de Patricia se convierte en un cargo de 86,40 y el comercio recibe 86,40 menos la comisión, según su contrato.',0]);
+    else if(s==='saldo')P.push(
+      [[4,3],'El banco rechaza','El disponible es 50,00 y la compra es de 86,40. No se aparta nada. Código de respuesta 51 (fondos insuficientes).',80],
+      [[3,2,1,0],'La respuesta vuelve','El terminal muestra RECHAZADA. No habrá compensación porque no hubo venta.',350]);
+    else P.push(
+      [[4,3],'El motor de fraude frena','El banco responde código 59 (sospecha de fraude). No se aparta nada; según las reglas, se avisa a la clienta.',80],
+      [[3,2,1,0],'La respuesta vuelve','El terminal muestra RECHAZADA. El caso queda para investigar; si era ella, la regla puede ajustarse.',350]);
+    return P;
+  }
+  let i=0;
+  function draw(){
+    const s=$('#bk12a-s').value,P=pasos(s);i=Math.min(i,P.length-1);
+    const p=P[i],corta=(s!=='ok'&&i===5);
+    let h='';
+    for(let k=0;k<4;k++)h+='<line class="bk12a-f" x1="'+(N[k][2]+120)+'" y1="55" x2="'+N[k+1][2]+'" y2="55"/>';
+    N.forEach((n,k)=>{const cl=p[0].includes(k)?(corta&&k===4?'mal':'on'):'';h+='<g class="bk12a-n '+cl+'"><rect x="'+n[2]+'" y="30" width="120" height="50" rx="8"/><text x="'+(n[2]+60)+'" y="52" text-anchor="middle">'+n[0]+'</text><text x="'+(n[2]+60)+'" y="68" text-anchor="middle" style="font-weight:500">'+n[1]+'</text></g>';});
+    $('#bk12a-g').innerHTML=h;
+    let t=0;P.slice(0,i+1).forEach(q=>t+=q[3]);
+    const enLinea=p[3]>0;
+    $('#bk12a-out').innerHTML='<span class="big">Paso '+(i+1)+' de '+P.length+': '+p[1]+'</span><span>'+p[2]+'</span><span>'+(enLinea?'Tiempo acumulado en línea: '+t+' ms':'Fuera de línea: esto ya no corre contra el reloj de la compra.')+'</span>';
+    $('#bk12a-ant').disabled=i===0;$('#bk12a-sig').disabled=i===P.length-1;
+  }
+  $('#bk12a-sig').addEventListener('click',()=>{i++;draw();});
+  $('#bk12a-ant').addEventListener('click',()=>{i--;draw();});
+  $('#bk12a-rei').addEventListener('click',()=>{i=0;draw();});
+  $('#bk12a-s').addEventListener('change',()=>{i=0;draw();});
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const din=x=>x.toFixed(2).replace('.',',');
+  const pc=x=>x.toFixed(2).replace('.',',')+' %';
+  function calc(){
+    const m=+$('#bk12b-m').value,d=+$('#bk12b-d').value,i=+$('#bk12b-i').value,r=+$('#bk12b-r').value;
+    $('#bk12b-mo').textContent=din(m);$('#bk12b-do').textContent=pc(d);$('#bk12b-io').textContent=pc(i);$('#bk12b-ro').textContent=pc(r);
+    const desc=m*d/100,inter=m*i/100,red=m*r/100,adq=desc-inter-red,com=m-desc;
+    const seg=[['var(--c-enl)',com],['var(--c-red)',inter],['var(--c-tra)',red],['var(--c-apl)',Math.max(adq,0)]];
+    const tot=seg.reduce((a,b)=>a+b[1],0);
+    $('#bk12b-bar').innerHTML=seg.map(s=>'<i style="width:'+(s[1]/tot*100)+'%;background:'+s[0]+'"></i>').join('');
+    $('#bk12b-out').innerHTML='<span class="big">El comercio recibe '+din(com)+' de '+din(m)+'</span><span>Paga de comisión '+din(desc)+', que se reparte así:</span><span>Emisor (intercambio): '+din(inter)+'</span><span>Red: '+din(red)+'</span>'+(adq<0?'<span class="warn">Adquirente: '+din(adq)+'. Pierde dinero: el intercambio y la red suman más que lo que cobra al comercio.</span>':'<span>Adquirente (margen): '+din(adq)+'</span>');
+  }
+  ['#bk12b-m','#bk12b-d','#bk12b-i','#bk12b-r'].forEach(s=>$(s).addEventListener('input',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

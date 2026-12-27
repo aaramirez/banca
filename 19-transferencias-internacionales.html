@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Transferencias internacionales · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="transferencias-internacionales">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 19 DE 24</span><h1>Transferencias internacionales: corresponsales y SWIFT</h1><p class="lede">Patricia le paga 1 200 euros a una universidad de Barcelona. El dinero no cruza el océano en un sobre: se mueven anotaciones entre cuentas que unos bancos tienen en otros, con mensajes que avisan qué anotar. Este capítulo sigue ese pago eslabón por eslabón.</p><p class="descargas"><a href="19-transferencias-internacionales.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Lunes 3 de mayo de 2027, 16:40. Patricia Rojas se inscribió en un curso de farmacia clínica en la <b>Universidad del Mediterráneo</b>, en Barcelona. La universidad le mandó una factura de <b>1 200 euros</b> y un número de cuenta: <code>ES85 0999 0001 7000 1234 5678</code>. Patricia tiene su dinero en dólares, en la cuenta de ahorro <code>21-0045871-3</code> de Banco Ejemplo. Abre la app, escribe los datos, confirma y aparece un mensaje: «Su transferencia internacional fue recibida. Se enviará el martes».</p><p>¿Por qué el martes y no ahora? ¿Por qué el banco le pregunta quién paga las comisiones? ¿Y por qué, si todo es digital, este pago tarda más que el arriendo que Patricia le manda a su arrendador en segundos, que viste en <a href="18-pagos-locales.html">Pagos locales</a>? Porque entre Banco Ejemplo y el banco de la universidad no hay una red común que mueva el dinero. Hay una <b>cadena</b> de bancos que se conocen entre sí.</p></div></section>
+<section><h2>La banca corresponsal: ningún banco tiene cuenta en todos los demás</h2><div class="analogia"><b>Imagínalo así</b><p>Imagina que quieres hacerle llegar dinero a un primo en un pueblo lejano donde no tienes a nadie. Conoces a una comerciante que sí hace negocios allá. Tú le das el dinero a ella, ella le debe al comerciante del pueblo, y él le paga a tu primo. Nadie llevó billetes por el camino: se cambiaron deudas. Si no conoces a nadie que llegue hasta el pueblo, necesitas una segunda persona en medio, y cada una cobra por el favor.</p></div><div class="prose"><p>Dentro de un país, los bancos se pagan entre sí usando las cuentas que todos tienen en el banco central, como viste con el <b>LBTR</b> (liquidación bruta en tiempo real, en inglés <i>Real-Time Gross Settlement</i>) del banco central y la cámara. Entre países no hay un banco central del mundo. Banco Ejemplo no puede tener cuenta en los miles de bancos que existen: cada una cuesta dinero, hay que revisarla y mantener en ella fondos quietos. La solución es la <b>banca corresponsal</b> (<i>correspondent banking</i>): un banco, el <b>corresponsal</b> (<i>correspondent bank</i>), le presta servicios de cuenta y pago a otro, llamado <b>respondiente</b> (<i>respondent bank</i>), en un país o en una moneda donde este no está.</p><p>Banco Ejemplo es un banco mediano. Para pagar en euros usa a un corresponsal de Fráncfort que aquí llamamos <b>Eurobanco Ejemplo</b> (BIC <code>EUEJDEFF</code>, ficticio). Eurobanco Ejemplo, a su vez, está conectado con el sistema de pagos en euros y conoce al banco de la universidad, <b>Banco del Puerto</b> (BIC <code>PUERESBB</code>, ficticio), en Barcelona.</p></div><figure class="fig fig-flujo" id="19-diagrama-1"><div class="lienzo"><svg viewBox="0 0 620 480" role="img" aria-label="El pago de Patricia a la universidad: Patricia pide la transferencia a Banco Ejemplo, este manda un mensaje y descuenta de su cuenta en Eurobanco Ejemplo de Fráncfort, Eurobanco paga a Banco del Puerto de Barcelona por el sistema de pagos en euros, y Banco del Puerto acredita a la Universidad del Mediterráneo. A un lado van los movimientos de saldos y al otro los mensajes.">
+<defs><marker id="bk19a-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk19a-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<text x="10" y="22" class="t t-b t-m" style="font-size:12px">EL DINERO: cambios de saldo</text>
+<text x="610" y="22" class="t t-b t-m" style="font-size:12px" text-anchor="end">EL MENSAJE: la orden</text>
+<rect x="195" y="38" width="230" height="52" rx="8" class="d-casa"/>
+<text x="310.0" y="60.0" class="t t-b" style="font-size:13px" text-anchor="middle">Patricia (app)</text>
+<text x="310.0" y="77.0" class="t" style="font-size:12px" text-anchor="middle">dólares en ahorro</text>
+<rect x="195" y="130" width="230" height="52" rx="8" class="d-sis"/>
+<text x="310.0" y="152.1" class="t t-b" style="font-size:13px" text-anchor="middle">Banco Ejemplo</text>
+<text x="310.0" y="169.1" class="t" style="font-size:12px" text-anchor="middle">BCEJZZ2X</text>
+<rect x="195" y="222" width="230" height="52" rx="8" class="caja"/>
+<text x="310.0" y="244.1" class="t t-b" style="font-size:13px" text-anchor="middle">Eurobanco Ejemplo</text>
+<text x="310.0" y="261.1" class="t" style="font-size:12px" text-anchor="middle">Fráncfort · EUEJDEFF</text>
+<rect x="195" y="314" width="230" height="52" rx="8" class="caja"/>
+<text x="310.0" y="336.1" class="t t-b" style="font-size:13px" text-anchor="middle">Banco del Puerto</text>
+<text x="310.0" y="353.1" class="t" style="font-size:12px" text-anchor="middle">Barcelona · PUERESBB</text>
+<rect x="195" y="406" width="230" height="52" rx="8" class="d-casa"/>
+<text x="310.0" y="428.1" class="t t-b" style="font-size:13px" text-anchor="middle">Universidad del Mediterráneo</text>
+<text x="310.0" y="445.1" class="t" style="font-size:12px" text-anchor="middle">recibe en euros</text>
+<line x1="235" y1="92" x2="235" y2="128" class="ln" style="stroke:var(--c-enl);stroke-width:3" marker-end="url(#bk19a-enl)"/>
+<line x1="385" y1="92" x2="385" y2="128" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk19a-apl)"/>
+<text x="225" y="114" class="t" style="font-size:12px;fill:var(--c-enl)" text-anchor="end">descuenta su cuenta</text>
+<text x="395" y="114" class="t" style="font-size:12px;fill:var(--c-apl)">pide en la app</text>
+<line x1="235" y1="184" x2="235" y2="220" class="ln" style="stroke:var(--c-enl);stroke-width:3" marker-end="url(#bk19a-enl)"/>
+<line x1="385" y1="184" x2="385" y2="220" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk19a-apl)"/>
+<text x="225" y="206" class="t" style="font-size:12px;fill:var(--c-enl)" text-anchor="end">baja su cuenta nostro</text>
+<text x="395" y="206" class="t" style="font-size:12px;fill:var(--c-apl)">pacs.008 (antes MT103)</text>
+<line x1="235" y1="276" x2="235" y2="312" class="ln" style="stroke:var(--c-enl);stroke-width:3" marker-end="url(#bk19a-enl)"/>
+<line x1="385" y1="276" x2="385" y2="312" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk19a-apl)"/>
+<text x="225" y="298" class="t" style="font-size:12px;fill:var(--c-enl)" text-anchor="end">sistema de pagos en euros</text>
+<text x="395" y="298" class="t" style="font-size:12px;fill:var(--c-apl)">pacs.008 al banco de la universidad</text>
+<line x1="235" y1="368" x2="235" y2="404" class="ln" style="stroke:var(--c-enl);stroke-width:3" marker-end="url(#bk19a-enl)"/>
+<line x1="385" y1="368" x2="385" y2="404" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk19a-apl)"/>
+<text x="225" y="390" class="t" style="font-size:12px;fill:var(--c-enl)" text-anchor="end">acredita su cuenta</text>
+<text x="395" y="390" class="t" style="font-size:12px;fill:var(--c-apl)">aviso de abono</text>
+</svg></div><figcaption><b>El pago de Patricia: la cadena de bancos.</b> De arriba abajo, los participantes del viaje: Patricia, Banco Ejemplo, el corresponsal Eurobanco Ejemplo en Fráncfort, Banco del Puerto en Barcelona y la universidad. A la izquierda, por dónde va el dinero: en realidad son anotaciones en cuentas. A la derecha, los mensajes que le dicen a cada banco qué anotar.</figcaption></figure><div class="prose"><p>No todos los bancos consiguen corresponsal fácilmente. Cada corresponsal responde ante sus reguladores por lo que pasa por sus cuentas, y revisar a un banco pequeño de un país con riesgo alto puede costar más de lo que deja. Según datos del Comité de Pagos e Infraestructuras de Mercado (<b>CPMI</b>, <i>Committee on Payments and Market Infrastructures</i>) del Banco de Pagos Internacionales, citados por el banco central de Australia, las relaciones de corresponsalía activas en el mundo cayeron cerca de un 30 % entre 2011 y 2022. A ese abandono de clientes por precaución se le llama <b>de-risking</b> (reducción de riesgo por retirada). Para una región, perder corresponsales quiere decir pagos más caros y más lentos, y es una de las razones por las que la prevención de lavado importa tanto a un banco: lo verás en el <a href="24-prevencion-de-lavado.html">capítulo 24</a>.</p></div></section>
+<section><h2>Cuentas nostro y vostro: «nuestra cuenta en su banco» y «su cuenta en nuestro banco»</h2><div class="prose"><p>La relación entre Banco Ejemplo y Eurobanco Ejemplo se apoya en una cuenta. Vista desde Banco Ejemplo, es «<b>nuestra</b> cuenta en euros que está en <b>su</b> banco»: la cuenta <b>nostro</b> (del latín, «nuestro»). Vista desde Eurobanco Ejemplo, es «<b>su</b> cuenta (la de Banco Ejemplo) que está en <b>nuestro</b> banco»: la cuenta <b>vostro</b> (del latín, «vuestro»). Es <b>la misma cuenta</b> mirada desde los dos lados.</p></div><figure class="fig fig-esquema" id="19-diagrama-2"><div class="lienzo"><svg viewBox="0 0 560 300" role="img" aria-label="La misma cuenta vista desde dos libros. En los libros de Banco Ejemplo es un activo, nuestra cuenta en euros en Eurobanco, la cuenta nostro. En los libros de Eurobanco es un pasivo, le debemos a Banco Ejemplo, la cuenta vostro. Un pago de 1 200 euros baja el saldo de las dos a la vez y la conciliación comprueba que coincidan.">
+<defs><marker id="bk19b-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="14" y="20" width="240" height="46" rx="8" class="d-sis"/>
+<text x="134.0" y="47.9" class="t t-b" style="font-size:14px" text-anchor="middle">Libros de Banco Ejemplo</text>
+<rect x="306" y="20" width="240" height="46" rx="8" class="caja"/>
+<text x="426.0" y="47.9" class="t t-b" style="font-size:14px" text-anchor="middle">Libros de Eurobanco Ejemplo</text>
+<rect x="14" y="82" width="240" height="92" rx="8" class="c-enl"/>
+<text x="134.0" y="107.0" class="t t-b" style="font-size:13px" text-anchor="middle">NOSTRO (activo)</text>
+<text x="134.0" y="124.0" class="t" style="font-size:12px" text-anchor="middle">«nuestra cuenta en su banco»</text>
+<text x="134.0" y="141.1" class="t" style="font-size:12px" text-anchor="middle">EUR: saldo antes 50 000</text>
+<text x="134.0" y="158.1" class="t" style="font-size:12px" text-anchor="middle">menos 1 200 = 48 800</text>
+<rect x="306" y="82" width="240" height="92" rx="8" class="c-apl"/>
+<text x="426.0" y="107.0" class="t t-b" style="font-size:13px" text-anchor="middle">VOSTRO (pasivo)</text>
+<text x="426.0" y="124.0" class="t" style="font-size:12px" text-anchor="middle">«su cuenta en nuestro banco»</text>
+<text x="426.0" y="141.1" class="t" style="font-size:12px" text-anchor="middle">le debemos: 50 000</text>
+<text x="426.0" y="158.1" class="t" style="font-size:12px" text-anchor="middle">menos 1 200 = 48 800</text>
+<line x1="256" y1="128" x2="304" y2="128" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk19b-muted)" marker-start="url(#bk19b-muted)"/>
+<text x="280" y="116" class="t t-b" style="font-size:16px" text-anchor="middle">=</text>
+<rect x="70" y="210" width="420" height="66" rx="8" class="caja"/>
+<text x="280.0" y="239.1" class="t t-b" style="font-size:13px" text-anchor="middle">Conciliación de cada mañana</text>
+<text x="280.0" y="256.1" class="t" style="font-size:12px" text-anchor="middle">el extracto camt.053 se compara línea por línea</text>
+<path d="M134 176 C134 200 160 196 176 208" class="ln" style="stroke:var(--muted);stroke-width:2;fill:none" marker-end="url(#bk19b-muted)"/>
+<path d="M426 176 C426 200 400 196 384 208" class="ln" style="stroke:var(--muted);stroke-width:2;fill:none" marker-end="url(#bk19b-muted)"/>
+</svg></div><figcaption><b>Una cuenta, dos miradas.</b> Banco Ejemplo anota en su contabilidad un activo: «mi cuenta en euros en Eurobanco». Eurobanco anota en la suya un pasivo: «le debo estos euros a Banco Ejemplo». Cuando Eurobanco descuenta 1 200 euros de esa cuenta, los dos libros deben cambiar igual; si no coinciden, hay una diferencia que alguien tiene que investigar.</figcaption></figure><div class="prose"><p>Para Banco Ejemplo, la cuenta nostro es un <b>activo</b>: dinero suyo que otro guarda. Para Eurobanco Ejemplo, es un <b>pasivo</b>: dinero que le debe a otro banco, como los depósitos de cualquier cliente. La tesorería de Banco Ejemplo, que dirige Nieves Landaeta, vigila que haya saldo suficiente en cada moneda, porque un pago no puede salir de una cuenta vacía, y que no haya de más, porque ese dinero quieto no gana casi nada.</p><p>Cada mañana, el corresponsal manda el extracto de la cuenta, hoy como un mensaje <code>camt.053</code> (de la familia <code>camt</code>, <i>cash management</i>, gestión de efectivo), y el área de operaciones lo compara línea por línea con lo que Banco Ejemplo cree que salió. Eso es la <b>conciliación</b> (<i>reconciliation</i>). El pago de Patricia, con su referencia propia, debe aparecer en ambos libros por el mismo monto. El detalle de cómo se asientan estas cuentas está en <a href="05-contabilidad-y-regulacion.html">Contabilidad y regulación</a>.</p></div></section>
+<section><h2>SWIFT: la red de mensajería, el BIC y el IBAN (SWIFT mueve mensajes, no dinero)</h2><div class="prose"><p>Cuando se habla de «mandar plata por SWIFT» se confunden dos cosas. <b>SWIFT</b> (<i>Society for Worldwide Interbank Financial Telecommunication</i>, sociedad para las telecomunicaciones financieras interbancarias mundiales) es una cooperativa con sede en Bélgica, fundada en 1973, que opera una <b>red de mensajería</b> segura entre más de 11 000 instituciones. SWIFT <b>no tiene cuentas</b> de tus bancos ni guarda tu dinero: lleva el mensaje que dice «anota esto». El dinero se mueve cuando los bancos cambian los saldos de las cuentas nostro y vostro, o a través de un sistema de pagos como los de los bancos centrales.</p></div><div class="analogia"><b>Imagínalo así</b><p>SWIFT es el servicio de mensajería certificada entre bancos, no el camión que lleva la plata. Entrega un sobre firmado y sellado, con la garantía de que nadie lo cambió en el camino. Lo que hay dentro es una instrucción.</p></div><div class="prose"><p>Para que el mensaje llegue, hay que identificar al banco y a la cuenta. Dos códigos hacen ese trabajo:</p><ul><li>El <b>BIC</b> (<i>Business Identifier Code</i>, código identificador de entidad), de la norma ISO 9362, identifica al banco. Tiene 8 u 11 caracteres: cuatro de la entidad, dos del país, dos de la ubicación y, opcionalmente, tres de la sucursal. El de Banco Ejemplo, <code>BCEJZZ2X</code>, es ficticio, como el código de país <code>ZZ</code>.</li><li>El <b>IBAN</b> (<i>International Bank Account Number</i>, número internacional de cuenta bancaria), de la norma ISO 13616, identifica la cuenta. Empieza con el país, sigue con dos <b>dígitos de control</b> y termina con el banco, la sucursal y la cuenta. La longitud depende del país; en España son 24 caracteres. Algunos países, como Estados Unidos, no lo usan.</li></ul></div><figure class="fig fig-esquema" id="19-diagrama-3"><div class="lienzo"><svg viewBox="0 0 600 300" role="img" aria-label="Anatomía del IBAN de la universidad, ES85 0999 0001 7000 1234 5678: ES es el país, 85 los dígitos de control, 0999 el banco, 0001 la sucursal, 70 el control nacional y 0012345678 la cuenta. Debajo, el BIC BCEJZZ2X: BCEJ la entidad, ZZ el país y 2X la ubicación.">
+<defs></defs>
+<text x="10" y="24" class="t t-b" style="font-size:13px">IBAN de España (24 caracteres)</text>
+<rect x="12" y="38" width="58" height="44" rx="8" class="c-red"/>
+<text x="41.0" y="65.6" class="t t-b" style="font-size:16px" text-anchor="middle">ES</text>
+<text x="41.0" y="100" class="t" style="font-size:12px" text-anchor="middle">país</text>
+<rect x="76" y="38" width="58" height="44" rx="8" class="c-fis"/>
+<text x="105.0" y="65.6" class="t t-b" style="font-size:16px" text-anchor="middle">85</text>
+<text x="105.0" y="100" class="t" style="font-size:12px" text-anchor="middle">control</text>
+<rect x="140" y="38" width="86" height="44" rx="8" class="c-enl"/>
+<text x="183.0" y="65.6" class="t t-b" style="font-size:16px" text-anchor="middle">0999</text>
+<text x="183.0" y="100" class="t" style="font-size:12px" text-anchor="middle">banco</text>
+<rect x="232" y="38" width="86" height="44" rx="8" class="c-apl"/>
+<text x="275.0" y="65.6" class="t t-b" style="font-size:16px" text-anchor="middle">0001</text>
+<text x="275.0" y="100" class="t" style="font-size:12px" text-anchor="middle">sucursal</text>
+<rect x="324" y="38" width="66" height="44" rx="8" class="c-tra"/>
+<text x="357.0" y="65.6" class="t t-b" style="font-size:16px" text-anchor="middle">70</text>
+<text x="357.0" y="100" class="t" style="font-size:12px" text-anchor="middle">ctrl. nac.</text>
+<rect x="396" y="38" width="180" height="44" rx="8" class="d-sis"/>
+<text x="486.0" y="65.6" class="t t-b" style="font-size:16px" text-anchor="middle">0012345678</text>
+<text x="486.0" y="100" class="t" style="font-size:12px" text-anchor="middle">cuenta</text>
+<text x="10" y="142" class="t t-m" style="font-size:12px">Prueba del módulo 97: mover «ES85» al final y cambiar letras por números;</text>
+<text x="10" y="159" class="t t-m" style="font-size:12px">el resto de dividir entre 97 debe ser 1.</text>
+<text x="10" y="196" class="t t-b" style="font-size:13px">BIC (ISO 9362), 8 u 11 caracteres</text>
+<rect x="12" y="208" width="110" height="44" rx="8" class="c-enl"/>
+<text x="67.0" y="235.6" class="t t-b" style="font-size:16px" text-anchor="middle">BCEJ</text>
+<text x="67.0" y="270" class="t" style="font-size:12px" text-anchor="middle">entidad</text>
+<rect x="128" y="208" width="70" height="44" rx="8" class="c-red"/>
+<text x="163.0" y="235.6" class="t t-b" style="font-size:16px" text-anchor="middle">ZZ</text>
+<text x="163.0" y="270" class="t" style="font-size:12px" text-anchor="middle">país</text>
+<rect x="204" y="208" width="80" height="44" rx="8" class="c-fis"/>
+<text x="244.0" y="235.6" class="t t-b" style="font-size:16px" text-anchor="middle">2X</text>
+<text x="244.0" y="270" class="t" style="font-size:12px" text-anchor="middle">ubicación</text>
+<rect x="290" y="208" width="130" height="44" rx="8" class="caja"/>
+<text x="355.0" y="235.6" class="t t-b" style="font-size:16px" text-anchor="middle">(XXX)</text>
+<text x="355.0" y="270" class="t" style="font-size:12px" text-anchor="middle">sucursal, opcional</text>
+<text x="10" y="292" class="t t-m" style="font-size:11px">Banco Ejemplo y su código de país ZZ son ficticios.</text>
+</svg></div><figcaption><b>Anatomía del IBAN de la universidad y del BIC de Banco Ejemplo.</b> El IBAN se lee por bloques: <code>ES</code> es el país, <code>85</code> los dígitos de control, <code>0999</code> el banco, <code>0001</code> la sucursal, <code>70</code> el control nacional y el resto la cuenta. El BIC: <code>BCEJ</code> es la entidad, <code>ZZ</code> el país (ficticio) y <code>2X</code> la ubicación.</figcaption></figure><div class="prose"><p>Los dígitos de control no son adorno: permiten detectar un número mal copiado antes de enviar el dinero. El método es el <b>módulo 97</b>: se pasan los cuatro primeros caracteres al final, se cambia cada letra por un número (A = 10, B = 11, hasta Z = 35) y el número larguísimo que resulta, dividido entre 97, debe dejar <b>resto 1</b>. Si Patricia cambia un solo dígito, el resto deja de ser 1 y la app puede avisarle en el acto. Eso no prueba que la cuenta exista ni que sea de la universidad: solo que el número está bien formado.</p></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Valida los dígitos de control de un IBAN</h3></div><p>Vas a comprobar con Python el módulo 97 de un IBAN de ejemplo muy conocido y ver que un solo dígito cambiado lo delata. No necesitas instalar nada más que Python. Crea un archivo <code>iban.py</code> con este contenido:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">def resto(iban):</span>
+<span class="ln">    s = iban.replace(" ", "").upper()</span>
+<span class="ln">    s = s[4:] + s[:4]</span>
+<span class="ln">    numero = "".join(str(int(c, 36)) for c in s)</span>
+<span class="ln">    return int(numero) % 97</span>
+<span class="ln"></span>
+<span class="ln">for iban in ["GB82 WEST 1234 5698 7654 32",</span>
+<span class="ln">             "GB82 WEST 1234 5698 7654 33",</span>
+<span class="ln">             "ES85 0999 0001 7000 1234 5678",</span>
+<span class="ln">             "ES85 0999 0001 7000 1234 5687"]:</span>
+<span class="ln">    print(iban, "-&gt;", resto(iban), "OK" if resto(iban) == 1 else "MAL")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python iban.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 iban.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> el primer IBAN es el ejemplo británico que se publica en muchas guías y da resto 1; el segundo solo cambió el último dígito y falla. El tercero es el de la universidad ficticia y el cuarto intercambió dos dígitos: también falla. Así una app descarta un número mal escrito <b>antes</b> de que salga el pago.</p></div></section>
+<section><h2>Los mensajes: MT103 y MT202 COV, y sus equivalentes MX (pacs.008 y pacs.009)</h2><div class="prose"><p>Los mensajes tienen formatos. Durante décadas se usaron los <b>MT</b> (<i>Message Type</i>, tipo de mensaje) de SWIFT, de texto con etiquetas numéricas. El más conocido es el <b>MT103</b>, «pago de un cliente»: lleva quién paga, a quién, cuánto, en qué fecha valor, por qué bancos y quién paga las comisiones.</p><p>Los formatos nuevos, llamados <b>MX</b>, pertenecen a la norma <b>ISO 20022</b>, un lenguaje común para mensajes financieros escrito en <b>XML</b> (<i>Extensible Markup Language</i>, lenguaje de marcado extensible). El equivalente del MT103 es el <code>pacs.008</code>. La sigla <code>pacs</code> viene de <i>payments clearing and settlement</i> (compensación y liquidación de pagos).</p><p>Hay dos maneras de pagar a través de corresponsales:</p><ul><li><b>Método en serie</b> (<i>serial method</i>): el mensaje pasa de banco en banco, con el dinero. Banco Ejemplo le manda un <code>pacs.008</code> al corresponsal, el corresponsal le manda otro al banco de la universidad. Cada uno ve el pago completo.</li><li><b>Método de cobertura</b> (<i>cover method</i>): Banco Ejemplo le avisa <b>directamente</b> al banco de la universidad qué pago viene (el <code>pacs.008</code>, antes MT103) y, por separado, mueve la plata entre bancos con una <b>transferencia entre instituciones</b>, la cobertura, que en los MT era el <b>MT202 COV</b> y en MX es el <code>pacs.009 COV</code>.</li></ul></div><figure class="fig fig-flujo" id="19-diagrama-4"><div class="lienzo"><svg viewBox="0 0 620 400" role="img" aria-label="Dos formas de pagar por corresponsales. Método en serie: un pacs.008 va de Banco Ejemplo a Eurobanco y otro de Eurobanco a Banco del Puerto, y el pago viaja con el mensaje. Método de cobertura: Banco Ejemplo manda directo a Banco del Puerto el pacs.008 con los datos del cliente y, aparte, la cobertura pacs.009 COV va por Eurobanco a Banco del Puerto.">
+<defs><marker id="bk19d-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk19d-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<text x="10" y="22" class="t t-b" style="font-size:14px">Método en serie (serial)</text>
+<rect x="20" y="62" width="150" height="46" rx="8" class="d-sis"/>
+<text x="95.0" y="89.5" class="t t-b" style="font-size:13px" text-anchor="middle">Banco Ejemplo</text>
+<rect x="235" y="62" width="150" height="46" rx="8" class="caja"/>
+<text x="310.0" y="89.5" class="t t-b" style="font-size:13px" text-anchor="middle">Eurobanco</text>
+<rect x="450" y="62" width="150" height="46" rx="8" class="caja"/>
+<text x="525.0" y="89.5" class="t t-b" style="font-size:13px" text-anchor="middle">Banco del Puerto</text>
+<line x1="172" y1="85" x2="233" y2="85" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk19d-apl)"/>
+<line x1="387" y1="85" x2="448" y2="85" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk19d-apl)"/>
+<text x="203" y="128" class="t" style="font-size:12px;fill:var(--c-apl)" text-anchor="middle">pacs.008</text>
+<text x="418" y="128" class="t" style="font-size:12px;fill:var(--c-apl)" text-anchor="middle">pacs.008</text>
+<text x="310" y="150" class="t t-m" style="font-size:12px" text-anchor="middle">un mensaje, salto por salto</text>
+<text x="10" y="206" class="t t-b" style="font-size:14px">Método de cobertura (cover)</text>
+<rect x="20" y="246" width="150" height="46" rx="8" class="d-sis"/>
+<text x="95.0" y="273.6" class="t t-b" style="font-size:13px" text-anchor="middle">Banco Ejemplo</text>
+<rect x="235" y="246" width="150" height="46" rx="8" class="caja"/>
+<text x="310.0" y="273.6" class="t t-b" style="font-size:13px" text-anchor="middle">Eurobanco</text>
+<rect x="450" y="246" width="150" height="46" rx="8" class="caja"/>
+<text x="525.0" y="273.6" class="t t-b" style="font-size:13px" text-anchor="middle">Banco del Puerto</text>
+<path d="M95 244 C95 208 525 208 525 244" class="ln" style="stroke:var(--c-apl);stroke-width:2;fill:none" marker-end="url(#bk19d-apl)"/>
+<text x="310" y="234" class="t" style="font-size:12px;fill:var(--c-apl)" text-anchor="middle">pacs.008: aviso directo, con datos del cliente</text>
+<line x1="172" y1="278" x2="233" y2="278" class="ln" style="stroke:var(--c-enl);stroke-width:3" marker-end="url(#bk19d-enl)"/>
+<line x1="387" y1="278" x2="448" y2="278" class="ln" style="stroke:var(--c-enl);stroke-width:3" marker-end="url(#bk19d-enl)"/>
+<text x="203" y="316" class="t" style="font-size:12px;fill:var(--c-enl)" text-anchor="middle">pacs.009 COV</text>
+<text x="418" y="316" class="t" style="font-size:12px;fill:var(--c-enl)" text-anchor="middle">el dinero</text>
+<text x="310" y="350" class="t t-m" style="font-size:12px" text-anchor="middle">la plata va aparte y copia quién paga y quién cobra</text>
+<text x="310" y="384" class="t" style="font-size:12px" text-anchor="middle">El banco de la universidad casa el aviso con la cobertura por el UETR.</text>
+</svg></div><figcaption><b>En serie o con cobertura.</b> Arriba, el método en serie: un solo mensaje que viaja junto con el pago, salto por salto. Abajo, el método de cobertura: el aviso al banco de la universidad va directo y la plata se mueve aparte, por la cadena de corresponsales, con una cobertura que copia los datos del cliente. Es más rápido avisar, pero hay que casar dos mensajes.</figcaption></figure><div class="prose"><p>El «COV» del final es importante y nace de una lección de cumplimiento. Antes existía una cobertura, el MT202 a secas, que no decía quién era el cliente que había detrás: el corresponsal movía millones sin saber de quién eran ni para quién. En 2009 el Comité de Basilea publicó lineamientos de transparencia para los pagos de cobertura y SWIFT creó el <b>MT202 COV</b>, que obliga a llevar los datos del ordenante y del beneficiario. Así el corresponsal puede revisarlos contra las listas de sanciones.</p></div></section>
+<section><h2>La migración a ISO 20022: datos estructurados, direcciones completas y qué ganan cumplimiento y conciliación</h2><div class="prose"><p>La comunidad de SWIFT migró los pagos entre instituciones de MT a MX. Hubo un período de <b>coexistencia</b> en el que convivían los dos, que terminó el <b>22 de noviembre de 2025</b>: desde entonces las instrucciones de pago entre instituciones viajan en formato ISO 20022, según las reglas llamadas <b>CBPR+</b> (<i>Cross-Border Payments and Reporting Plus</i>, pagos e informes transfronterizos), que afinan la norma para SWIFT.</p><p>¿Qué gana el banco? El MT103 guardaba muchas cosas como <b>texto libre</b> en líneas cortas: nombre y dirección mezclados en cuatro líneas de 35 caracteres, sin tildes ni eñes. Para una computadora, «Calle 10 Barcelona» podía ser una calle, una ciudad o parte del nombre. En el <code>pacs.008</code> cada dato tiene su casilla: el nombre en una, la calle en otra, el código postal en otra, la ciudad y el país en las suyas. Con eso:</p><ul><li>el área de cumplimiento puede filtrar <b>nombre contra nombre y país contra país</b>, con menos falsas alarmas;</li><li>la conciliación cuadra sola más pagos, porque la referencia viaja completa;</li><li>el banco receptor procesa sin que una persona tenga que interpretar.</li></ul><p>Un detalle vivo: el plan original de CBPR+ era retirar en noviembre de 2026 las direcciones <b>no estructuradas</b> (texto libre). SWIFT revisó ese calendario, así que la fecha vigente se consulta en swift.com antes de planear un proyecto. En cualquier caso, conviene enviar ya las direcciones en sus casillas.</p></div><div class="lab" id="19-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Del MT103 al pacs.008: el mismo pago en dos idiomas</h3></div><p class="hint">Escribe el nombre y la dirección del beneficiario y mira cómo quedan en el formato viejo y en el nuevo. Toca cualquier fila para resaltar el mismo dato en los dos mensajes. Prueba con una universidad de nombre largo o con tildes.</p><style>
+[id="19-lab-2"] .bk19b-campos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+[id="19-lab-2"] .bk19b-campos label{display:grid;gap:3px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="19-lab-2"] .bk19b-campos input{font:500 .9rem var(--f-body);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-width:0;width:100%}
+[id="19-lab-2"] .bk19b-dos{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));gap:12px}
+[id="19-lab-2"] .bk19b-msg{border:1px solid var(--line);border-radius:8px;background:var(--paper);padding:8px;font:500 .78rem/1.55 var(--f-mono);min-width:0}
+[id="19-lab-2"] .bk19b-msg h4{margin:0 0 6px;font:700 .85rem var(--f-display)}
+[id="19-lab-2"] .bk19b-l{display:block;width:100%;text-align:left;border:0;background:none;font:inherit;padding:1px 4px;border-radius:4px;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--ink);cursor:pointer}
+[id="19-lab-2"] .bk19b-l.on{background:var(--accent-soft);outline:1.5px solid var(--accent)}
+</style>
+<div class="bk19b-campos">
+  <label>Nombre del beneficiario<input id="bk19b-nom" value="Universidad del Mediterráneo" maxlength="120"></label>
+  <label>Calle y número<input id="bk19b-cal" value="Carrer de la Universitat 10" maxlength="100"></label>
+  <label>Código postal<input id="bk19b-cp" value="08007" maxlength="16"></label>
+  <label>Ciudad<input id="bk19b-ciu" value="Barcelona" maxlength="35"></label>
+</div>
+<div class="bk19b-dos">
+  <div class="bk19b-msg"><h4>MT103 (formato anterior)</h4><div id="bk19b-mt"></div></div>
+  <div class="bk19b-msg"><h4>pacs.008 (ISO 20022)</h4><div id="bk19b-mx"></div></div>
+</div>
+<div class="readout texto" id="bk19b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Valida un pacs.008 contra el esquema público y luego rómpelo</h3></div><p>La norma ISO 20022 publica, para cada mensaje, un <b>esquema XSD</b> (<i>XML Schema Definition</i>, definición de esquema XML): el molde que dice qué casillas son obligatorias y qué valores admiten. Necesitas Python y una carpeta nueva.</p><ol class="steps"><li><span>Entra con el navegador a <a href="https://www.iso20022.org/" target="_blank" rel="noopener">iso20022.org</a>, busca en el catálogo de mensajes <code>pacs.008</code> y descarga el esquema XSD de la versión <code>pacs.008.001.08</code> (la que usa CBPR+). Las versiones anteriores están en el archivo de mensajes. Guárdalo en la carpeta como <code>pacs.008.001.08.xsd</code>.</span></li><li><span>Instala la biblioteca en un entorno virtual:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python -m venv venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>venv\Scripts\python -m pip install xmlschema</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m venv venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>venv/bin/python -m pip install xmlschema</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="3" style="counter-reset:st 2"><li><span>Crea <code>pago.xml</code> con este mensaje de ejemplo, con datos ficticios:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="ln">&lt;Document xmlns="urn:iso:std:iso:20022:tech:xsd:pacs.008.001.08"&gt;</span>
+<span class="ln">  &lt;FIToFICstmrCdtTrf&gt;</span>
+<span class="ln">    &lt;GrpHdr&gt;</span>
+<span class="ln">      &lt;MsgId&gt;BCEJ-20270503-0017&lt;/MsgId&gt;</span>
+<span class="ln">      &lt;CreDtTm&gt;2027-05-03T16:40:00-04:00&lt;/CreDtTm&gt;</span>
+<span class="ln">      &lt;NbOfTxs&gt;1&lt;/NbOfTxs&gt;</span>
+<span class="ln">      &lt;SttlmInf&gt;&lt;SttlmMtd&gt;INDA&lt;/SttlmMtd&gt;&lt;/SttlmInf&gt;</span>
+<span class="ln">    &lt;/GrpHdr&gt;</span>
+<span class="ln">    &lt;CdtTrfTxInf&gt;</span>
+<span class="ln">      &lt;PmtId&gt;</span>
+<span class="ln">        &lt;InstrId&gt;BCEJ-TR-000017&lt;/InstrId&gt;</span>
+<span class="ln">        &lt;EndToEndId&gt;MATRICULA-2027-ROJAS&lt;/EndToEndId&gt;</span>
+<span class="ln">        &lt;UETR&gt;8d3f6c1a-2b47-4e9a-9c55-7a1f0b6d2e83&lt;/UETR&gt;</span>
+<span class="ln">      &lt;/PmtId&gt;</span>
+<span class="ln">      &lt;IntrBkSttlmAmt Ccy="EUR"&gt;1200.00&lt;/IntrBkSttlmAmt&gt;</span>
+<span class="ln">      &lt;IntrBkSttlmDt&gt;2027-05-04&lt;/IntrBkSttlmDt&gt;</span>
+<span class="ln">      &lt;ChrgBr&gt;DEBT&lt;/ChrgBr&gt;</span>
+<span class="ln">      &lt;InstgAgt&gt;&lt;FinInstnId&gt;&lt;BICFI&gt;BCEJZZ2X&lt;/BICFI&gt;&lt;/FinInstnId&gt;&lt;/InstgAgt&gt;</span>
+<span class="ln">      &lt;InstdAgt&gt;&lt;FinInstnId&gt;&lt;BICFI&gt;EUEJDEFF&lt;/BICFI&gt;&lt;/FinInstnId&gt;&lt;/InstdAgt&gt;</span>
+<span class="ln">      &lt;Dbtr&gt;</span>
+<span class="ln">        &lt;Nm&gt;Patricia Rojas&lt;/Nm&gt;</span>
+<span class="ln">        &lt;PstlAdr&gt;&lt;TwnNm&gt;Ciudad Ejemplo&lt;/TwnNm&gt;&lt;Ctry&gt;ZZ&lt;/Ctry&gt;&lt;/PstlAdr&gt;</span>
+<span class="ln">      &lt;/Dbtr&gt;</span>
+<span class="ln">      &lt;DbtrAcct&gt;&lt;Id&gt;&lt;Othr&gt;&lt;Id&gt;21-0045871-3&lt;/Id&gt;&lt;/Othr&gt;&lt;/Id&gt;&lt;/DbtrAcct&gt;</span>
+<span class="ln">      &lt;DbtrAgt&gt;&lt;FinInstnId&gt;&lt;BICFI&gt;BCEJZZ2X&lt;/BICFI&gt;&lt;/FinInstnId&gt;&lt;/DbtrAgt&gt;</span>
+<span class="ln">      &lt;CdtrAgt&gt;&lt;FinInstnId&gt;&lt;BICFI&gt;PUERESBB&lt;/BICFI&gt;&lt;/FinInstnId&gt;&lt;/CdtrAgt&gt;</span>
+<span class="ln">      &lt;Cdtr&gt;</span>
+<span class="ln">        &lt;Nm&gt;Universidad del Mediterráneo&lt;/Nm&gt;</span>
+<span class="ln">        &lt;PstlAdr&gt;&lt;StrtNm&gt;Carrer de la Universitat&lt;/StrtNm&gt;&lt;BldgNb&gt;10&lt;/BldgNb&gt;&lt;PstCd&gt;08007&lt;/PstCd&gt;&lt;TwnNm&gt;Barcelona&lt;/TwnNm&gt;&lt;Ctry&gt;ES&lt;/Ctry&gt;&lt;/PstlAdr&gt;</span>
+<span class="ln">      &lt;/Cdtr&gt;</span>
+<span class="ln">      &lt;CdtrAcct&gt;&lt;Id&gt;&lt;IBAN&gt;ES8509990001700012345678&lt;/IBAN&gt;&lt;/Id&gt;&lt;/CdtrAcct&gt;</span>
+<span class="ln">      &lt;RmtInf&gt;&lt;Ustrd&gt;Curso de farmacia clinica, factura UM-2027-0412&lt;/Ustrd&gt;&lt;/RmtInf&gt;</span>
+<span class="ln">    &lt;/CdtTrfTxInf&gt;</span>
+<span class="ln">  &lt;/FIToFICstmrCdtTrf&gt;</span>
+<span class="ln">&lt;/Document&gt;</span></code></pre><button type="button" class="ver-todo" aria-expanded="false">Ver las 36 líneas</button><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="4" style="counter-reset:st 3"><li><span>Crea <code>validar.py</code>:</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import sys</span>
+<span class="ln">import xmlschema</span>
+<span class="ln"></span>
+<span class="ln">esquema = xmlschema.XMLSchema("pacs.008.001.08.xsd")</span>
+<span class="ln">errores = list(esquema.iter_errors(sys.argv[1]))</span>
+<span class="ln">if not errores:</span>
+<span class="ln">    print("VALIDO:", sys.argv[1])</span>
+<span class="ln">for e in errores[:5]:</span>
+<span class="ln">    print("ERROR en", e.path)</span>
+<span class="ln">    print("  ", e.reason)</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps" start="5" style="counter-reset:st 4"><li><span>Valida el mensaje:</span></li></ol><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>venv\Scripts\python validar.py pago.xml</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>venv/bin/python validar.py pago.xml</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps" start="6" style="counter-reset:st 5"><li><span>Ahora rómpelo de cuatro formas, una por vez, guardando y volviendo a validar: borra la línea <code>&lt;NbOfTxs&gt;</code>, cambia <code>Ccy="EUR"</code> por <code>Ccy="Euros"</code>, escribe la fecha como <code>04/05/2027</code> y cambia <code>DEBT</code> por <code>OUR</code>.</span></li></ol><p><b>Qué observar:</b> el mensaje original dice <code>VALIDO</code>. Al romperlo, el validador dice <b>qué casilla</b> falla y por qué: falta un elemento obligatorio en el encabezado, la moneda no tiene tres letras, la fecha no está en formato año-mes-día y <code>OUR</code> no existe en ISO 20022 (allí se escribe <code>DEBT</code>, <code>CRED</code>, <code>SHAR</code> o <code>SLEV</code>). El esquema no sabe si el dinero existe ni si el IBAN es el de la universidad: solo comprueba la forma.</p></div></section>
+<section><h2>SWIFT gpi: rastrear el pago como un paquete y saber quién cobró cuánto</h2><div class="prose"><p>Antes, después de enviar un pago internacional, nadie sabía dónde estaba. <b>SWIFT gpi</b> (<i>global payments innovation</i>, innovación global en pagos), lanzado en 2017, cambió eso con dos piezas. La primera es el <b>UETR</b> (<i>Unique End-to-end Transaction Reference</i>, referencia única de la transacción de punta a punta): un identificador de 36 caracteres, como <code>8d3f6c1a-2b47-4e9a-9c55-7a1f0b6d2e83</code>, que nace con el pago y que cada banco copia en los mensajes siguientes. Desde noviembre de 2018 es obligatorio en los MT103 y MT202, sea o no el banco miembro de gpi. La segunda es un <b>rastreador</b> (<i>tracker</i>) central donde los bancos miembros anotan el estado: recibido, en proceso, rechazado, acreditado, y cuánto descontaron.</p></div><figure class="fig fig-flujo" id="19-diagrama-5"><div class="lienzo"><svg viewBox="0 0 600 310" role="img" aria-label="Rastreo del pago con el identificador UETR. Banco Ejemplo, Eurobanco y Banco del Puerto reportan al rastreador la hora y lo que descontó cada uno; Banco Ejemplo consulta el estado. Horas de ejemplo: enviado el martes 9:00, en el corresponsal 11:00, acreditado 14:00.">
+<defs><marker id="bk19e-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk19e-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<rect x="150" y="16" width="300" height="56" rx="8" class="c-apl"/>
+<text x="300.0" y="40.0" class="t t-b" style="font-size:13px" text-anchor="middle">Rastreador gpi</text>
+<text x="300.0" y="57.0" class="t" style="font-size:12px" text-anchor="middle">UETR 8d3f6c1a-…-7a1f0b6d2e83</text>
+<rect x="14" y="190" width="170" height="66" rx="8" class="caja"/>
+<text x="99.0" y="210.6" class="t t-b" style="font-size:13px" text-anchor="middle">Banco Ejemplo</text>
+<text x="99.0" y="227.6" class="t" style="font-size:12px" text-anchor="middle">enviado</text>
+<text x="99.0" y="244.6" class="t" style="font-size:12px" text-anchor="middle">mar 9:00</text>
+<line x1="99" y1="188" x2="200" y2="76" class="ln ln-d" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk19e-apl)"/>
+<rect x="215" y="190" width="170" height="66" rx="8" class="caja"/>
+<text x="300.0" y="210.6" class="t t-b" style="font-size:13px" text-anchor="middle">Eurobanco</text>
+<text x="300.0" y="227.6" class="t" style="font-size:12px" text-anchor="middle">en proceso</text>
+<text x="300.0" y="244.6" class="t" style="font-size:12px" text-anchor="middle">mar 11:00</text>
+<line x1="300" y1="188" x2="300" y2="76" class="ln ln-d" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk19e-apl)"/>
+<rect x="416" y="190" width="170" height="66" rx="8" class="caja"/>
+<text x="501.0" y="210.6" class="t t-b" style="font-size:13px" text-anchor="middle">Banco del Puerto</text>
+<text x="501.0" y="227.6" class="t" style="font-size:12px" text-anchor="middle">acreditado</text>
+<text x="501.0" y="244.6" class="t" style="font-size:12px" text-anchor="middle">mar 14:00</text>
+<line x1="501" y1="188" x2="400" y2="76" class="ln ln-d" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk19e-apl)"/>
+<line x1="186" y1="223" x2="212" y2="223" class="ln" style="stroke:var(--c-enl);stroke-width:3" marker-end="url(#bk19e-enl)"/>
+<line x1="387" y1="223" x2="413" y2="223" class="ln" style="stroke:var(--c-enl);stroke-width:3" marker-end="url(#bk19e-enl)"/>
+<text x="300" y="292" class="t t-m" style="font-size:12px" text-anchor="middle">Quien envía ve en qué eslabón está y cuánto se descontó.</text>
+</svg></div><figcaption><b>El rastreo con UETR.</b> Cada banco que recibe el pago informa al rastreador, con el mismo identificador, la hora y lo que descontó. Banco Ejemplo consulta ahí y le puede decir a Patricia en qué eslabón está. Los tiempos son de ejemplo.</figcaption></figure><div class="prose"><p>Para Patricia, esto se ve en la app como el seguimiento de un paquete: «enviado», «en el corresponsal», «acreditado». Para el área de operaciones de Banco Ejemplo, es la diferencia entre escribir correos a tres bancos o ver la respuesta en una pantalla.</p></div></section>
+<section><h2>El cambio de divisas: la tasa, el margen y quién la aplica (las divisas como instrumento están en Inversiones)</h2><div class="prose"><p>Patricia tiene dólares y la universidad quiere euros. Alguien tiene que cambiar. Lo normal es que lo haga <b>Banco Ejemplo</b> antes de enviar (puede hacerlo también el corresponsal o el banco receptor, según cómo se pida). La tasa que se anuncia en las noticias es la <b>tasa media</b> (<i>mid-market rate</i>): el punto entre lo que se paga por comprar y por vender esa moneda entre grandes bancos. A un cliente se le aplica una tasa de venta un poco peor. La diferencia es el <b>margen cambiario</b> (<i>FX markup</i>), y es un ingreso del banco aunque no aparezca como «comisión».</p><p>En este ejemplo, con datos simulados: la tasa media es <b>1,1000 dólares por euro</b> y Banco Ejemplo vende a <b>1,1220</b>, un margen del 2 %. Los 1 200 euros le cuestan a Patricia <code>1 200 × 1,1220 = 1 346,40</code> dólares. A la tasa media habrían sido 1 320,00: los 26,40 de diferencia son el margen, y no figuran en ninguna línea llamada «cargo». Siempre conviene comparar lo que sale de la cuenta con lo que llega al otro lado.</p><p>El mercado de divisas (quién cotiza, cómo se cubre el riesgo, qué es un contrato a plazo) está en el curso <a href="https://aaramirez.github.io/inversiones/temario.html" target="_blank" rel="noopener">Inversiones</a>; aquí solo necesitas saber <b>quién aplica la tasa y cuándo</b>, porque la tasa de la tarde puede no ser la de la mañana siguiente.</p></div></section>
+<section><h2>Por qué tarda y cuánto cuesta: horarios, controles de sanciones, comisiones OUR, SHA y BEN, y el reclamo de la plata que no llegó</h2><div class="prose"><p>Cuatro cosas alargan un pago internacional:</p><ul><li><b>Los horarios de corte</b> (<i>cut-off times</i>): cada banco deja de procesar pagos del día a cierta hora. Patricia envió a las 16:40 de un lunes, después del corte de Banco Ejemplo: su pago sale el martes.</li><li><b>Las zonas horarias y los fines de semana</b>: cuando abre Fráncfort, aquí todavía es de madrugada, y los sistemas de liquidación de algunas monedas no operan los sábados.</li><li><b>Los controles de sanciones</b>: cada banco de la cadena revisa nombres, países y bancos contra listas. Un nombre parecido al de una persona sancionada detiene el pago hasta que un analista lo revise. Verás cómo se ajustan esos filtros en el <a href="24-prevencion-de-lavado.html">capítulo 24</a>.</li><li><b>Los datos incompletos</b>: un IBAN mal formado o un nombre que no coincide obligan a preguntar y a esperar.</li></ul><p>Y quién paga las comisiones se decide al enviar, con una de tres opciones. En los MT es el campo <code>71A</code>; en ISO 20022, el elemento <code>ChrgBr</code>:</p><div class="tbl"><table><thead><tr><th>Opción</th><th>Quién paga</th><th>Qué recibe la universidad</th><th>En ISO 20022</th></tr></thead><tbody><tr><td><b>OUR</b></td><td>Quien envía paga todo</td><td>El monto completo</td><td><code>DEBT</code></td></tr><tr><td><b>SHA</b> (<i>shared</i>, compartido)</td><td>Quien envía paga a su banco; los demás descuentan del monto</td><td>Menos que lo enviado</td><td><code>SHAR</code></td></tr><tr><td><b>BEN</b> (<i>beneficiary</i>, beneficiario)</td><td>Todas las comisiones salen del monto</td><td>Bastante menos</td><td><code>CRED</code></td></tr></tbody></table></div><p>La universidad exige recibir <b>los 1 200 euros</b>: si llegan 1 175, la matrícula queda con saldo pendiente. Antes de decidir, arma la cadena y mira lo que descuenta cada banco.</p></div><div class="lab" id="19-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La cadena de corresponsales</h3></div><p class="hint">Elige la ruta del pago, quién paga las comisiones y cuándo se envía. Mira cuánto sale de la cuenta de Patricia, cuánto descuenta cada banco, cuánto llega y cuándo. Todos los montos son simulados.</p><style>
+[id="19-lab-1"] .bk19a-cadena{display:grid;gap:6px}
+[id="19-lab-1"] .bk19a-banco{border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 12px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font:500 .88rem var(--f-display)}
+[id="19-lab-1"] .bk19a-banco small{color:var(--muted);font:400 .8rem var(--f-body)}
+[id="19-lab-1"] .bk19a-banco b.bk19a-m{font-family:var(--f-mono);text-align:right}
+[id="19-lab-1"] .bk19a-desc{color:var(--warm)}
+[id="19-lab-1"] .bk19a-flecha{text-align:center;color:var(--muted);line-height:1}
+[id="19-lab-1"] .bk19a-barra{display:flex;height:26px;border-radius:6px;overflow:hidden;border:1px solid var(--line)}
+[id="19-lab-1"] .bk19a-barra i{display:block;height:100%}
+</style>
+<div class="opciones">
+  <label>Ruta del pago<select id="bk19a-ruta">
+    <option value="1">Banco Ejemplo, Eurobanco, Banco del Puerto</option>
+    <option value="2">Con un intermediario más en Londres</option>
+  </select></label>
+  <label>Quién paga las comisiones<select id="bk19a-cargo">
+    <option value="OUR">OUR: Patricia paga todo</option>
+    <option value="SHA">SHA: compartido</option>
+    <option value="BEN">BEN: la universidad paga todo</option>
+  </select></label>
+  <label>Cuándo se envía<select id="bk19a-hora">
+    <option value="lun10">Lunes a las 10:00</option>
+    <option value="lun1640" selected>Lunes a las 16:40</option>
+    <option value="vie1640">Viernes a las 16:40</option>
+  </select></label>
+  <label>Control de sanciones<select id="bk19a-san">
+    <option value="no">Sin coincidencias</option>
+    <option value="si">Coincidencia dudosa: revisión manual</option>
+  </select></label>
+</div>
+<div class="ctls">
+  <label class="ctl">Monto en euros<output id="bk19a-monto-o"></output><input type="range" id="bk19a-monto" min="100" max="5000" step="100" value="1200"></label>
+</div>
+<div class="bk19a-cadena" id="bk19a-cadena" aria-live="polite"></div>
+<div class="readout texto" id="bk19a-out" aria-live="polite"></div></div><div class="prose"><p>¿Y si el dinero no llega? La universidad escribe que no lo ve. El área de operaciones de Banco Ejemplo busca el UETR en el rastreador. Puede encontrar tres situaciones: está detenido en un control (se responde lo que falte), llegó pero con un descuento que la universidad no esperaba, o fue devuelto por una cuenta mal escrita, con el dinero menos gastos. Para pedir una corrección o una devolución existen mensajes de investigación, que en ISO 20022 son de la misma familia <code>camt</code>, como el <code>camt.056</code> de solicitud de cancelación. Cuanto antes se reclame, más probable es recuperar la plata.</p></div><div class="caso"><b>Un caso real</b><p>En febrero de 2016, atacantes que habían entrado a los sistemas del banco central de Bangladés enviaron instrucciones por SWIFT a la Reserva Federal de Nueva York, donde el banco central tenía su cuenta en dólares: una vostro, vista desde Nueva York. Varias órdenes se ejecutaron y 81 millones de dólares terminaron en cuentas de Filipinas; otras se frenaron, en parte porque una tenía un error de escritura. SWIFT no fue vulnerada como red: el problema estaba en los equipos del banco que originaba los mensajes. De ahí nació el programa de controles obligatorios <b>SWIFT CSP</b> (<i>Customer Security Programme</i>, programa de seguridad de clientes), que se estudia en el <a href="22-estandares-de-seguridad.html">capítulo 22</a>. La lección: un mensaje auténtico no significa una orden legítima.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en atención y un cliente pregunta «¿ya llegó mi transferencia?», pide la referencia, busca el UETR y distingue tres cosas: si salió del banco, en qué eslabón está y cuánto se descontó. Si trabajas en ventas, explica antes de enviar la diferencia entre tasa media, margen y comisión: la mayoría de los reclamos vienen de que el cliente esperaba que llegara el monto exacto y eligió SHA sin saberlo.</p></div><div class="prose"><p><b>Lo que te llevas:</b> un pago internacional es una cadena de cuentas entre bancos y de mensajes entre ellos: cada eslabón agrega tiempo, costo y un control.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre una cuenta nostro y una vostro?</summary><p>Es la misma cuenta vista desde los dos lados: para el banco que tiene dinero allí es nostro («nuestra cuenta en su banco»); para el que la lleva es vostro («su cuenta en nuestro banco»).</p></details><details><summary>¿SWIFT mueve dinero?</summary><p>No. Mueve mensajes seguros entre instituciones. El dinero se mueve cuando los bancos cambian los saldos de las cuentas o liquidan por un sistema de pagos.</p></details><details><summary>¿Para qué sirven los dígitos de control del IBAN?</summary><p>Para detectar un número mal copiado antes de enviar, con la prueba del módulo 97. No prueban que la cuenta exista ni de quién es.</p></details><details><summary>¿Por qué se creó el MT202 COV?</summary><p>Porque el MT202 de cobertura no decía quién era el cliente detrás del pago. La versión COV obliga a llevar al ordenante y al beneficiario para que los corresponsales puedan controlarlos.</p></details><details><summary>Patricia elige SHA para pagar una factura de 1 200 euros. ¿Qué puede salir mal?</summary><p>Que los corresponsales descuenten sus comisiones del monto y la universidad reciba menos de 1 200; quedaría un saldo pendiente.</p></details><details><summary>¿Qué es el UETR?</summary><p>Un identificador único del pago que nace al enviarlo y que cada banco copia, para rastrearlo de punta a punta.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un sistema de liquidación en moneda extranjera como CLS y qué riesgo evita?<small>Pista: busca «CLS settlement Herstatt risk».</small></li><li>¿En qué horario opera T2, el sistema en el que los bancos liquidan sus pagos en euros?<small>Pista: busca «T2 operating hours».</small></li><li>¿Qué países no usan IBAN y qué identificador usan en su lugar?<small>Pista: busca «routing number ABA» y «SWIFT IBAN registry».</small></li><li>¿Por qué el XML es más pesado que un MT y qué costo de proceso implica para un banco?<small>Pista: busca «XML schema validation performance payments».</small></li><li>¿Qué norma de protección de datos aplica cuando los datos del ordenante cruzan fronteras?<small>Pista: busca «transferencias internacionales de datos personales» en tu país.</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.bis.org/publ/bcbs154.htm" target="_blank" rel="noopener">BIS: transparencia en los pagos de cobertura (el origen del MT202 COV, en inglés) <small>norma</small></a><a class="vid" href="https://www.bis.org/cpmi/paysysinfo/corr_bank_data.htm" target="_blank" rel="noopener">CPMI: datos de la banca corresponsal (en inglés) <small>referencia</small></a><a class="vid" href="https://www.rba.gov.au/publications/bulletin/2023/jun/correspondent-banking-in-the-south-pacific.html" target="_blank" rel="noopener">Banco de la Reserva de Australia: la corresponsalía en el Pacífico Sur (en inglés) <small>lectura</small></a><a class="vid" href="https://www.fsb.org/work-of-the-fsb/financial-innovation-and-structural-change/cross-border-payments/g20-targets-for-enhancing-cross-border-payments-2/" target="_blank" rel="noopener">FSB: metas del G20 para los pagos transfronterizos (en inglés) <small>referencia</small></a><a class="vid" href="https://www.iban.com/structure" target="_blank" rel="noopener">IBAN: estructura por país (en inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const x=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  // juego de caracteres X de SWIFT: sin tildes ni eñes
+  const limpia=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^A-Za-z0-9\/\-?:().,'+ ]/g,'.');
+  let sel='cre';
+  function draw(){
+    const nom=$('#bk19b-nom').value,cal=$('#bk19b-cal').value,cp=$('#bk19b-cp').value,ciu=$('#bk19b-ciu').value;
+    const texto=limpia(nom)+'|'+limpia(cal)+'|'+limpia(cp+' '+ciu)+'|ES';
+    const lineas=[];
+    for(const parte of texto.split('|')){for(let i=0;i<parte.length;i+=35)lineas.push(parte.slice(i,i+35));}
+    const dentro=lineas.slice(0,4),fuera=lineas.slice(4);
+    const MT=[
+      ['id',':20:BCEJTR000017'],
+      ['uetr','{121:8d3f6c1a-2b47-4e9a-9c55-7a1f0b6d2e83}'],
+      ['val',':32A:270504EUR1200,'],
+      ['ord',':50K:/21-0045871-3\nPATRICIA ROJAS'],
+      ['ag',':57A:PUERESBB'],
+      ['cre',':59:/ES8509990001700012345678\n'+dentro.join('\n')],
+      ['ref',':70:CURSO FARMACIA, FACTURA UM-2027-0412'],
+      ['cargo',':71A:OUR']];
+    const MX=[
+      ['id','<EndToEndId>MATRICULA-2027-ROJAS</EndToEndId>'],
+      ['uetr','<UETR>8d3f6c1a-2b47-4e9a-9c55-7a1f0b6d2e83</UETR>'],
+      ['val','<IntrBkSttlmAmt Ccy="EUR">1200.00</IntrBkSttlmAmt>\n<IntrBkSttlmDt>2027-05-04</IntrBkSttlmDt>'],
+      ['ord','<Dbtr><Nm>Patricia Rojas</Nm></Dbtr>\n<DbtrAcct>…21-0045871-3…</DbtrAcct>'],
+      ['ag','<CdtrAgt><BICFI>PUERESBB</BICFI></CdtrAgt>'],
+      ['cre','<Cdtr>\n  <Nm>'+nom+'</Nm>\n  <PstlAdr>\n    <StrtNm>'+cal+'</StrtNm>\n    <PstCd>'+cp+'</PstCd>\n    <TwnNm>'+ciu+'</TwnNm>\n    <Ctry>ES</Ctry>\n  </PstlAdr>\n</Cdtr>\n<CdtrAcct>…ES8509990001700012345678…</CdtrAcct>'],
+      ['ref','<RmtInf><Ustrd>Curso de farmacia, factura UM-2027-0412</Ustrd></RmtInf>'],
+      ['cargo','<ChrgBr>DEBT</ChrgBr>']];
+    const pinta=(el,l)=>{el.innerHTML=l.map(([k,t])=>'<button type="button" class="bk19b-l'+(k===sel?' on':'')+'" data-k="'+k+'">'+x(t)+'</button>').join('');};
+    pinta($('#bk19b-mt'),MT);
+    pinta($('#bk19b-mx'),MX);
+    const q={id:'La referencia propia del banco que envía; en pacs.008 además viaja la referencia del cliente (EndToEndId) sin cambios hasta el final.',
+      uetr:'El identificador único del pago. En el MT iba en la cabecera (campo 121); en pacs.008 es un elemento más.',
+      val:'Fecha valor y monto liquidado entre bancos.',
+      ord:'Quien paga. En ISO 20022 el nombre, la cuenta y la dirección tienen casillas separadas.',
+      ag:'El banco del beneficiario, por su BIC.',
+      cre:'Quien cobra. En el MT, nombre y dirección comparten cuatro líneas de 35 caracteres sin tildes; en ISO 20022 cada dato tiene su casilla y un sistema puede filtrarlo y validarlo.',
+      ref:'El motivo del pago.',
+      cargo:'Quién paga las comisiones: OUR en el MT, DEBT en ISO 20022.'};
+    let aviso='';
+    const cambia=limpia(nom+cal+ciu)!==nom+cal+ciu;
+    if(fuera.length)aviso+='<span class="warn">En el MT103 se pierde «'+x(fuera.join(' '))+'»: no cabe en cuatro líneas de 35.</span>';
+    if(cambia)aviso+='<span class="warn">El MT103 no admite tildes ni eñes: el texto llega transformado.</span>';
+    if(!fuera.length&&!cambia)aviso+='<span class="ok">Todo cabe y no cambia, pero sigue siendo texto sin casillas.</span>';
+    $('#bk19b-out').innerHTML='<span><b>Dato elegido:</b> '+q[sel]+'</span>'+aviso;
+  }
+  ['#bk19b-nom','#bk19b-cal','#bk19b-cp','#bk19b-ciu'].forEach(s=>$(s).addEventListener('input',draw));
+  ['#bk19b-mt','#bk19b-mx'].forEach(s=>$(s).addEventListener('click',e=>{const b=e.target.closest('button');if(b){sel=b.dataset.k;draw();}}));
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$,bindOut}=window.Lab;
+  const MID=1.10,TASA=1.122,ENVIO=25,RECARGO=30;
+  const fm=(n,m)=>n.toLocaleString('es',{minimumFractionDigits:2,maximumFractionDigits:2})+' '+m;
+  const BANCOS={
+    eu:{n:'Eurobanco Ejemplo (Fráncfort)',f:15},
+    lon:{n:'Intermediario Ejemplo (Londres)',f:12},
+    pu:{n:'Banco del Puerto (Barcelona)',f:10}};
+  const DIAS=['lunes','martes','miércoles','jueves','viernes'];
+  function llegada(hora,n,san){
+    let dia=hora==='vie1640'?4:0, h=hora==='lun10'?10:16+40/60;
+    let semana=0;
+    function sig(){dia++;if(dia>4){dia=0;semana++;}}
+    if(h>=16){sig();h=9;}
+    let trabajo=1+n*2+(san?16:0);
+    while(trabajo>0){const libre=17-h;if(trabajo<=libre){h+=trabajo;trabajo=0;}else{trabajo-=libre;sig();h=9;}}
+    const hh=Math.floor(h),mm=Math.round((h-hh)*60);
+    return DIAS[dia]+(semana?' de la semana siguiente':'')+' hacia las '+hh+':'+String(mm).padStart(2,'0');
+  }
+  function draw(){
+    const monto=+$('#bk19a-monto').value,ruta=$('#bk19a-ruta').value,cargo=$('#bk19a-cargo').value,hora=$('#bk19a-hora').value,san=$('#bk19a-san').value==='si';
+    const inter=ruta==='2'?['eu','lon','pu']:['eu','pu'];
+    const costoBase=monto*TASA;
+    let debe=costoBase, sale=monto, pasos=[];
+    let com=ENVIO;
+    if(cargo==='OUR'){debe+=ENVIO+RECARGO;}
+    else if(cargo==='SHA'){debe+=ENVIO;}
+    else{sale-=ENVIO/TASA;}
+    pasos.push({n:'Banco Ejemplo',d:cargo==='BEN'?'Descuenta su comisión de '+fm(ENVIO/TASA,'EUR')+' (25 USD) del monto':(cargo==='OUR'?'Cobra aparte 25 USD y 30 USD de cargo OUR':'Cobra aparte su comisión de 25 USD'),sale,desc:cargo==='BEN'?ENVIO/TASA:0});
+    for(const k of inter){
+      const b=BANCOS[k];const d=cargo==='OUR'?0:b.f;sale-=d;
+      pasos.push({n:b.n,d:d?'Descuenta '+fm(d,'EUR'):'Cobra por fuera (lo pagó Patricia)',sale,desc:d});
+    }
+    const c=$('#bk19a-cadena');
+    let h='<div class="bk19a-banco"><span>Sale de la cuenta de Patricia<br><small>conversión a 1,1220 USD por euro: '+fm(costoBase,'USD')+'</small></span><b class="bk19a-m">'+fm(debe,'USD')+'</b></div>';
+    for(const p of pasos){
+      h+='<div class="bk19a-flecha">▼</div><div class="bk19a-banco"><span>'+p.n+'<br><small class="'+(p.desc?'bk19a-desc':'')+'">'+p.d+'</small></span><b class="bk19a-m">'+fm(Math.max(0,p.sale),'EUR')+'</b></div>';
+    }
+    h+='<div class="bk19a-flecha">▼</div><div class="bk19a-banco"><span>Recibe la universidad</span><b class="bk19a-m">'+fm(Math.max(0,sale),'EUR')+'</b></div>';
+    c.innerHTML=h;
+    const falta=monto-Math.max(0,sale);
+    const margen=costoBase-monto*MID;
+    const total=debe-monto*MID+falta*MID;
+    $('#bk19a-out').innerHTML=
+      (falta>0.005?'<span class="warn">A la universidad le faltan '+fm(falta,'EUR')+' para completar la factura.</span>':'<span class="ok">La universidad recibe el monto completo.</span>')+
+      '<span>Margen cambiario del banco (2 %): <b>'+fm(margen,'USD')+'</b></span>'+
+      '<span>Costo total del pago frente a la tasa media: <b>'+fm(total,'USD')+'</b> ('+(total/(monto*MID)*100).toLocaleString('es',{maximumFractionDigits:1})+' % del monto)</span>'+
+      '<span>Llega el <b>'+llegada(hora,inter.length,san)+'</b>, hora de Banco Ejemplo (simplificada: todos los bancos con el mismo horario, 9:00 a 17:00, de lunes a viernes).</span>'+
+      (san?'<span class="warn">La revisión manual suma unas dos jornadas de trabajo.</span>':'');
+  }
+  bindOut('#bk19a-monto',v=>v.toLocaleString('es')+' EUR');
+  ['#bk19a-ruta','#bk19a-cargo','#bk19a-hora','#bk19a-san','#bk19a-monto'].forEach(s=>$(s).addEventListener('input',draw));
+  draw();
+})();
+</script>
+</body>
+</html>

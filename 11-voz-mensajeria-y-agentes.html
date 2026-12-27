@@ -1,0 +1,398 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Voz, mensajería y agentes · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="voz-mensajeria-y-agentes">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 11 DE 24</span><h1>Voz, mensajería, agentes y omnicanalidad</h1><p class="lede">Domingo, 22:40: a Patricia le roban la cartera. No abre la app, llama. Este capítulo recorre los canales que no son una pantalla con datos: la banca por teléfono, WhatsApp, el corresponsal de la farmacia y los menús de un celular sin internet, y cómo todos pueden contar la misma historia.</p><p class="descargas"><a href="11-voz-mensajeria-y-agentes.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Domingo 18 de abril de 2027, 22:40. Patricia Rojas sale de un restaurante y nota que no tiene la cartera. Dentro iba su tarjeta de crédito terminada en <b>4417</b>. No abre la app ni busca una oficina, que además está cerrada: marca el <b>0800-555-0200</b> de Banco Ejemplo. En segundos la contesta un menú, después una persona llamada <b>Gabriel</b>, y la tarjeta queda bloqueada antes de que nadie pueda usarla por internet a las 22:42.</p><p>La llamada entera, con sus segundos, sus sistemas y su centro de contacto, está contada en <a href="https://aaramirez.github.io/call-center/02-la-llamada-de-punta-a-punta.html" target="_blank" rel="noopener">La llamada de punta a punta</a> del curso de call center. Aquí la miramos desde el banco: qué canales existen además de la app, qué se puede hacer en cada uno y cuánto confiar en quien está del otro lado.</p></div><figure class="fig fig-flujo" id="11-diagrama-1"><div class="lienzo"><svg viewBox="0 0 680 370" role="img" aria-label="Diagrama de secuencia del bloqueo de Patricia con cuatro participantes: Patricia, el IVR, Gabriel y el sistema de tarjetas. Patricia llama, el IVR reconoce el número y pide el documento, le ofrece bloquear la 4417 o hablar con un asesor, ella elige asesor, Gabriel recibe la ficha, ordena el bloqueo y a las 22:42 un intento de compra por internet es rechazado.">
+<defs><marker id="bk11-d1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk11-d1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk11-d1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<rect x="25.0" y="10" width="120" height="46" rx="9" class="d-casa"/>
+<text x="85.0" y="37.0" class="t t-b" text-anchor="middle">Patricia</text>
+<line x1="85.0" y1="56" x2="85.0" y2="360" class="vida"/>
+<rect x="195.0" y="10" width="120" height="46" rx="9" class="c-apl"/>
+<text x="255.0" y="29.0" class="t t-b" text-anchor="middle">IVR</text>
+<text x="255.0" y="45.0" class="t" text-anchor="middle" style="font-size:12px">del banco</text>
+<line x1="255.0" y1="56" x2="255.0" y2="360" class="vida"/>
+<rect x="365.0" y="10" width="120" height="46" rx="9" class="c-enl"/>
+<text x="425.0" y="29.0" class="t t-b" text-anchor="middle">Gabriel</text>
+<text x="425.0" y="45.0" class="t" text-anchor="middle" style="font-size:12px">agente</text>
+<line x1="425.0" y1="56" x2="425.0" y2="360" class="vida"/>
+<rect x="535.0" y="10" width="120" height="46" rx="9" class="c-red"/>
+<text x="595.0" y="29.0" class="t t-b" text-anchor="middle">Sistema</text>
+<text x="595.0" y="45.0" class="t" text-anchor="middle" style="font-size:12px">de tarjetas</text>
+<line x1="595.0" y1="56" x2="595.0" y2="360" class="vida"/>
+<path d="M88.0 85L252.0 85" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk11-d1-apl)"/>
+<text x="170.0" y="79" class="t" text-anchor="middle" style="font-size:12px">① 22:40 llama</text>
+<path d="M252.0 125L88.0 125" class="ln ln-d s-apl" style="stroke-width:2" marker-end="url(#bk11-d1-apl)"/>
+<text x="170.0" y="119" class="t" text-anchor="middle" style="font-size:12px">② pide el documento</text>
+<path d="M252.0 170L88.0 170" class="ln ln-d s-apl" style="stroke-width:2" marker-end="url(#bk11-d1-apl)"/>
+<text x="170.0" y="164" class="t" text-anchor="middle" style="font-size:12px">③ «1 bloquear · 0 asesor»</text>
+<path d="M88.0 205L252.0 205" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk11-d1-apl)"/>
+<text x="170.0" y="199" class="t" text-anchor="middle" style="font-size:12px">marca 0</text>
+<path d="M258.0 245L422.0 245" class="ln s-enl" style="stroke-width:2" marker-end="url(#bk11-d1-enl)"/>
+<text x="340.0" y="239" class="t" text-anchor="middle" style="font-size:12px">④ identidad validada</text>
+<path d="M428.0 285L592.0 285" class="ln s-red" style="stroke-width:2" marker-end="url(#bk11-d1-red)"/>
+<text x="510.0" y="279" class="t" text-anchor="middle" style="font-size:12px">⑤ bloquear 4417</text>
+<path d="M592.0 315L428.0 315" class="ln ln-d s-red" style="stroke-width:2" marker-end="url(#bk11-d1-red)"/>
+<text x="510.0" y="309" class="t" text-anchor="middle" style="font-size:12px">bloqueada</text>
+<text x="587.0" y="340" class="t" text-anchor="end" style="font-size:12px">⑥ 22:42 compra por internet</text>
+<text x="587.0" y="356" class="t t-b" text-anchor="end" style="font-size:12px">rechazada: tarjeta bloqueada</text>
+</svg></div><figcaption><b>El bloqueo de Patricia, visto desde el banco.</b> Cuatro participantes: Patricia, el IVR de Banco Ejemplo, Gabriel y el sistema de tarjetas (el que sabe qué tarjeta está activa). ① Llama y el IVR reconoce su número. ② Le pide el documento. ③ Le ofrece bloquear la tarjeta 4417 o hablar con un asesor; elige el asesor. ④ Gabriel recibe la ficha con la identidad ya validada. ⑤ Ordena el bloqueo al sistema de tarjetas. ⑥ A las 22:42 un intento de compra por internet llega al mismo sistema y se rechaza.</figcaption></figure></section>
+<section><h2>Banca telefónica: el menú de voz, el reconocimiento de voz y el paso a una persona</h2><div class="prose"><p>La <b>banca telefónica</b> (<i>phone banking</i>) es el canal más antiguo de los que funcionan a distancia, y sigue vivo porque no pide nada al cliente salvo un teléfono. Su primera cara es el <b>IVR</b> (<i>Interactive Voice Response</i>, respuesta de voz interactiva): el sistema que contesta, habla y entiende lo que se teclea o se dice. Cómo está hecho, cómo se diseña el árbol y cómo se mide está en el capítulo <a href="https://aaramirez.github.io/call-center/04-ivr.html" target="_blank" rel="noopener">IVR</a> del curso de call center.</p><p>Para el banco, el IVR hace tres cosas:</p><ol class="steps"><li><span><b>Identificar.</b> El número que llama y el documento que se teclea dicen quién dice ser.</span></li><li><span><b>Resolver lo simple.</b> Saldo, últimos movimientos, bloqueo de una tarjeta.</span></li><li><span><b>Entregar lo demás a una persona</b>, con lo que ya averiguó, para que el agente no pregunte de nuevo.</span></li></ol><p>Se puede contestar con <b>tonos</b> (<i>DTMF</i>, <i>Dual-Tone Multi-Frequency</i>, cada tecla es la suma de dos tonos) o con <b>reconocimiento de voz</b> (<i>speech recognition</i>): «diga bloquear tarjeta». El reconocimiento ayuda a quien tiene las manos ocupadas, pero falla con ruido, y la voz sirve también para suplantar, como verás abajo.</p><p>Para un robo, la regla de diseño es clara: <b>la opción urgente no puede estar escondida</b>. Si bloquear una tarjeta está tres niveles abajo del menú «consultas», cada segundo de la cliente es un segundo de quien se llevó la cartera.</p></div><div class="analogia"><b>Imagínalo así</b><p>El menú de voz es el mostrador de la farmacia cuando hay fila. Si quien necesita algo urgente tiene que esperar a que se atiendan diez consultas sobre horarios, algo está mal en la fila: conviene una ventanilla aparte para las urgencias.</p></div><div class="lab" id="11-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Diseña el árbol y cronometra el robo</h3></div><p class="hint">Ordena las opciones del menú, decide qué averigua el sistema antes de preguntar y simula la llamada de Patricia. Antes de simular, apuesta cuántos pasos tarda en quedar bloqueada la tarjeta. Luego acórtalo.</p><style>
+[id="11-lab-1"] .bk11a-menu{display:grid;gap:6px;font:500 .9rem var(--f-display)}
+[id="11-lab-1"] .bk11a-fila{display:grid;grid-template-columns:28px 1fr auto;gap:8px;align-items:center;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:6px 10px}
+[id="11-lab-1"] .bk11a-fila b{font-family:var(--f-mono);color:var(--accent)}
+[id="11-lab-1"] .bk11a-fila button{padding:3px 9px}
+[id="11-lab-1"] .bk11a-chk{display:flex;gap:8px;align-items:flex-start;font:500 .9rem var(--f-display)}
+</style>
+<p class="hint">Menú principal (la tecla es la posición). Ordénalo con las flechas. «Tarjetas» abre un submenú: 1 activar, 2 límites, 3 bloquear por robo.</p>
+<div class="bk11a-menu" id="bk11a-menu"></div>
+<label class="bk11a-chk"><input type="checkbox" id="bk11a-clave" checked> Pedir clave además del documento</label>
+<label class="bk11a-chk"><input type="checkbox" id="bk11a-atajo"> Anunciar en la bienvenida: «robo o pérdida de tarjeta, marque 9»</label>
+<label class="bk11a-chk"><input type="checkbox" id="bk11a-ani"> Reconocer el número que llama y ofrecer directamente bloquear la tarjeta 4417</label>
+<div class="btns"><button type="button" class="primary" id="bk11a-sim">Simular la llamada de Patricia</button></div>
+<div class="readout texto" id="bk11a-out" aria-live="polite"><span>Antes de simular: ¿cuántos pasos crees que tarda en bloquear la tarjeta?</span></div></div></section>
+<section><h2>Autenticar por teléfono: preguntas, códigos, biometría de voz y voces clonadas</h2><div class="prose"><p><b>Identificar</b> es saber quién dice ser el que llama; <b>autenticar</b> (<i>authenticate</i>) es comprobarlo. Por teléfono no se puede mirar el rostro ni el documento, así que se juntan <b>factores</b>:</p><div class="tbl"><table><thead><tr><th>Factor</th><th>Ejemplo por teléfono</th><th>Punto débil</th></tr></thead><tbody><tr><td>Algo que sabes</td><td>clave del teléfono, pregunta sobre un movimiento reciente</td><td>el ladrón con la cartera sabe el documento y la fecha de nacimiento</td></tr><tr><td>Algo que tienes</td><td>código de un solo uso (<i>one-time password</i>, OTP) al celular o aprobación en la app</td><td>si le duplicaron la <b>SIM</b> (<i>Subscriber Identity Module</i>, el chip de la línea), el <b>SMS</b> (<i>Short Message Service</i>, mensaje de texto) llega al ladrón</td></tr><tr><td>Algo que eres</td><td><b>biometría de voz</b> (<i>voice biometrics</i>): comparar con una huella de voz guardada</td><td>una voz clonada puede engañar</td></tr></tbody></table></div><p>La <b>voz clonada</b> (<i>voice cloning</i>) es una imitación hecha con inteligencia artificial a partir de pocos segundos de audio. El informe del <b>IC3</b> (<i>Internet Crime Complaint Center</i>, centro de denuncias de delitos por Internet) del <b>FBI</b> (<i>Federal Bureau of Investigation</i>, la policía federal de Estados Unidos) citado en el capítulo anterior ya menciona su uso para pedir transferencias. Los proveedores añaden <b>detección de vida</b> (<i>liveness detection</i>) para descubrir voces sintéticas, pero es una carrera: ningún banco debería dar una operación de alto riesgo solo porque la voz suena bien.</p><p>Por eso la regla es <b>autenticación proporcional al riesgo</b>: bloquear una tarjeta pide poco, porque protege al cliente aunque la pida otro; cambiar el celular registrado pide mucho. El domingo, a las 23:05, alguien llama haciéndose pasar por Patricia para cambiar el celular: el flujo exige aprobar en la app, que está en el teléfono de ella, y ahí se queda. El detalle está en <a href="https://aaramirez.github.io/call-center/13-seguridad-cumplimiento-y-continuidad.html" target="_blank" rel="noopener">Seguridad, cumplimiento y continuidad</a>.</p></div></section>
+<section><h2>Mensajería y asistentes: WhatsApp como canal</h2><div class="prose"><p>El lunes, Patricia escribe al banco por <b>WhatsApp</b> para preguntar por la tarjeta nueva. Una app de mensajes es un canal cómodo: el número de teléfono ya está verificado por la plataforma, la conversación queda escrita y se puede contestar cuando haya tiempo.</p><p>Qué conviene y qué no:</p><div class="tbl"><table><thead><tr><th>Se puede</th><th>No conviene o no se puede</th></tr></thead><tbody><tr><td>avisar de movimientos y envíos, con plantillas aprobadas</td><td>pedir el número completo de la tarjeta, de la cuenta o del documento: la política de WhatsApp Business lo prohíbe</td></tr><tr><td>preguntar horarios, estado de un pedido, oficinas</td><td>aprobar pagos de alto monto solo con el chat</td></tr><tr><td>consultar saldo tras verificar al cliente</td><td>dar consejos o condiciones que el banco no puede sostener</td></tr></tbody></table></div><p>El <b>asistente</b> automático (<i>chatbot</i>) atiende la primera parte y, cuando no puede, pasa la conversación a una persona con el resumen. Construirlo es tema de <a href="https://aaramirez.github.io/chatbots-empresariales/temario.html" target="_blank" rel="noopener">Chatbots empresariales</a>, y cómo reparte un centro de contacto los mensajes junto a las llamadas está en <a href="https://aaramirez.github.io/call-center/10-omnicanalidad.html" target="_blank" rel="noopener">Omnicanalidad</a>.</p><p>Para el banco hay además un riesgo que no es del canal sino de la imagen: <b>la suplantación</b>. Alguien escribe desde un número que parece del banco y pide el código recién recibido. La regla para el cliente es la misma en todos los canales: el banco nunca te pide que le leas un código.</p></div></section>
+<section><h2>Corresponsales no bancarios: el banco en la farmacia o la bodega</h2><div class="prose"><p>Patricia trabaja en una sucursal de <b>Farmacias Ejemplo</b>, y esa sucursal es, además de farmacia, un <b>corresponsal no bancario</b> (<i>banking agent</i> o <i>correspondent</i>): un comercio que, por contrato con el banco, recibe depósitos, entrega efectivo y cobra servicios. El cliente no entra a una oficina: entra a la farmacia.</p><p>El comercio usa un <b>terminal del agente</b> (<i>agent terminal</i>), que puede ser un punto de venta, una tableta o una app, conectado al banco. La operación se ve como dos movimientos espejo:</p><ul><li><b>Depósito</b> (<i>cash-in</i>): el cliente entrega billetes y el banco le abona. El mismo monto se <b>debita</b> de la cuenta del comercio: el comercio se quedó con el efectivo y «compra» ese dinero electrónico.</li><li><b>Retiro</b> (<i>cash-out</i>): el comercio entrega billetes de su caja y el banco le <b>abona</b> a su cuenta; al cliente se le debita.</li></ul></div><figure class="fig fig-flujo" id="11-diagrama-2"><div class="lienzo"><svg viewBox="0 0 700 320" role="img" aria-label="Depósito y retiro en un corresponsal. Depósito: el cliente entrega 100 en billetes a la farmacia, el banco abona 100 al cliente y debita 100 de la cuenta del corresponsal. Retiro: el cliente recibe 100 en billetes, el banco debita su cuenta y abona 100 a la farmacia.">
+<defs><marker id="bk11-d2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk11-d2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<text x="10" y="24" class="t t-b" text-anchor="start">Depósito (cash-in)</text>
+<rect x="10" y="50" width="110" height="60" rx="9" class="d-casa"/>
+<text x="65.0" y="84.0" class="t t-b" text-anchor="middle">Cliente</text>
+<rect x="275" y="50" width="150" height="60" rx="9" class="c-enl"/>
+<text x="350.0" y="76.0" class="t t-b" text-anchor="middle">Farmacia</text>
+<text x="350.0" y="92.0" class="t" text-anchor="middle" style="font-size:12px">terminal del agente</text>
+<rect x="580" y="50" width="110" height="60" rx="9" class="c-red"/>
+<text x="635.0" y="76.0" class="t t-b" text-anchor="middle">Banco</text>
+<text x="635.0" y="92.0" class="t" text-anchor="middle" style="font-size:12px">core</text>
+<path d="M124 80L270 80" class="ln s-fis" style="stroke-width:2" marker-end="url(#bk11-d2-fis)"/>
+<text x="197" y="72" class="t" text-anchor="middle" style="font-size:12px">entrega 100 en billetes</text>
+<path d="M429 80L576 80" class="ln s-red" style="stroke-width:2" marker-end="url(#bk11-d2-red)" marker-start="url(#bk11-d2-red)"/>
+<text x="502" y="72" class="t" text-anchor="middle" style="font-size:12px">aviso y respuesta</text>
+<text x="635" y="130" class="t" text-anchor="middle" style="font-size:12px">abona 100 al cliente</text>
+<text x="350" y="130" class="t t-b" text-anchor="middle">cupo −100 · caja +100</text>
+<text x="10" y="179" class="t t-b" text-anchor="start">Retiro (cash-out)</text>
+<rect x="10" y="205" width="110" height="60" rx="9" class="d-casa"/>
+<text x="65.0" y="239.0" class="t t-b" text-anchor="middle">Cliente</text>
+<rect x="275" y="205" width="150" height="60" rx="9" class="c-enl"/>
+<text x="350.0" y="231.0" class="t t-b" text-anchor="middle">Farmacia</text>
+<text x="350.0" y="247.0" class="t" text-anchor="middle" style="font-size:12px">terminal del agente</text>
+<rect x="580" y="205" width="110" height="60" rx="9" class="c-red"/>
+<text x="635.0" y="231.0" class="t t-b" text-anchor="middle">Banco</text>
+<text x="635.0" y="247.0" class="t" text-anchor="middle" style="font-size:12px">core</text>
+<path d="M270 235L124 235" class="ln s-fis" style="stroke-width:2" marker-end="url(#bk11-d2-fis)"/>
+<text x="197" y="227" class="t" text-anchor="middle" style="font-size:12px">recibe 100 en billetes</text>
+<path d="M429 235L576 235" class="ln s-red" style="stroke-width:2" marker-end="url(#bk11-d2-red)" marker-start="url(#bk11-d2-red)"/>
+<text x="502" y="227" class="t" text-anchor="middle" style="font-size:12px">aviso y respuesta</text>
+<text x="635" y="285" class="t" text-anchor="middle" style="font-size:12px">debita 100 al cliente</text>
+<text x="350" y="285" class="t t-b" text-anchor="middle">cupo +100 · caja −100</text>
+</svg></div><figcaption><b>Depósito y retiro en un corresponsal.</b> Dos filas. En el depósito, el cliente entrega 100 en billetes a la farmacia, el terminal avisa al banco, el banco abona 100 al cliente y debita 100 de la cuenta del corresponsal. En el retiro ocurre lo contrario: el cliente recibe 100 en billetes, el banco debita su cuenta y abona 100 a la farmacia. En las dos, el efectivo de la caja y el saldo del corresponsal se mueven en direcciones opuestas.</figcaption></figure><div class="prose"><p>De aquí salen los dos límites que manejan el canal:</p><ul><li><b>Cupo</b> o <b>saldo del corresponsal</b> (<i>float</i>): con cuánto dinero electrónico puede recibir depósitos. Si se le agota, no puede aceptar más, aunque la caja esté llena.</li><li><b>Efectivo en caja:</b> cuánto puede entregar. Si se le agota, no puede pagar retiros aunque su cuenta esté llena.</li></ul><p>A esto se suman límites por operación y por día, comisiones para el comercio, seguro y monitoreo de fraude: un corresponsal que hace decenas de depósitos justo por debajo del umbral de reporte merece una mirada de <a href="24-prevencion-de-lavado.html">prevención de lavado</a>. Para mucha gente en zonas sin oficina, este es <b>el banco</b>.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>La liquidez de un corresponsal en una hoja de cálculo</h3></div><p>En una hoja de cálculo en línea, calcula cuándo se queda sin cupo la farmacia un sábado. Empieza con un cupo (saldo en el banco) de 600 y una caja con 500 en billetes. Las operaciones del día, en orden: depósito 300, depósito 250, retiro 100, depósito 200, retiro 400, depósito 150, retiro 200.</p><ol class="steps"><li><span>Crea las columnas A a E: operación, monto, cupo, caja y aceptada. En la fila 2 pon el cupo inicial (600) y la caja inicial (500); las operaciones van desde la fila 3.</span></li><li><span>En la celda E3 escribe <code>=SI(A3="depósito";C2&gt;=B3;D2&gt;=B3)</code>: un depósito necesita cupo y un retiro, billetes.</span></li><li><span>En C3 escribe <code>=SI(E3;SI(A3="depósito";C2-B3;C2+B3);C2)</code> y en D3, <code>=SI(E3;SI(A3="depósito";D2+B3;D2-B3);D2)</code>. Cópialas hacia abajo.</span></li><li><span>Cambia el orden de las operaciones y vuelve a mirar.</span></li></ol><p><b>Qué observar:</b> con el orden dado, el depósito de 200 se rechaza porque el cupo solo llega a 150, aunque en la caja hay 950 en billetes. El mismo conjunto de operaciones puede pasar entero o fallar según el orden. Por eso el banco ofrece recargar el cupo desde la cuenta del comercio durante el día.</p></div></section>
+<section><h2>USSD y SMS donde no hay datos: los menús de <code>*123#</code></h2><div class="prose"><p>No todos tienen un teléfono con internet. El <b>USSD</b> (<i>Unstructured Supplementary Service Data</i>, datos suplementarios no estructurados) es la función de la red móvil que permite marcar <code>*123#</code> y conversar con un menú de texto, incluso en el celular más sencillo. No es un SMS: es una <b>sesión</b> que se abre, se responde y se cierra en el momento; si tardas demasiado, el operador la corta. Cada pantalla admite como máximo 182 caracteres.</p><p>El SMS es distinto: se guarda y se reenvía, sirve para avisos y códigos, y no es un diálogo en vivo.</p></div><figure class="fig fig-flujo" id="11-diagrama-3"><div class="lienzo"><svg viewBox="0 0 700 400" role="img" aria-label="Diagrama de secuencia de una consulta de saldo por USSD: celular, red del operador, pasarela USSD y banco. Marca *123#, se abre una sesión, el menú llega a la pantalla, el cliente elige saldo y teclea el PIN, el banco responde y la sesión se cierra.">
+<defs><marker id="bk11-d3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk11-d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk11-d3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk11-d3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="27.5" y="10" width="120" height="46" rx="9" class="d-casa"/>
+<text x="87.5" y="29.0" class="t t-b" text-anchor="middle">Celular</text>
+<text x="87.5" y="45.0" class="t" text-anchor="middle" style="font-size:12px">básico</text>
+<line x1="87.5" y1="56" x2="87.5" y2="390" class="vida"/>
+<rect x="202.5" y="10" width="120" height="46" rx="9" class="d-oper"/>
+<text x="262.5" y="29.0" class="t t-b" text-anchor="middle">Red</text>
+<text x="262.5" y="45.0" class="t" text-anchor="middle" style="font-size:12px">del operador</text>
+<line x1="262.5" y1="56" x2="262.5" y2="390" class="vida"/>
+<rect x="377.5" y="10" width="120" height="46" rx="9" class="c-tra"/>
+<text x="437.5" y="29.0" class="t t-b" text-anchor="middle">Pasarela</text>
+<text x="437.5" y="45.0" class="t" text-anchor="middle" style="font-size:12px">USSD</text>
+<line x1="437.5" y1="56" x2="437.5" y2="390" class="vida"/>
+<rect x="552.5" y="10" width="120" height="46" rx="9" class="c-red"/>
+<text x="612.5" y="37.0" class="t t-b" text-anchor="middle">Banco</text>
+<line x1="612.5" y1="56" x2="612.5" y2="390" class="vida"/>
+<path d="M90.5 85L259.5 85" class="ln s-enl" style="stroke-width:2" marker-end="url(#bk11-d3-enl)"/>
+<text x="175.0" y="79" class="t" text-anchor="middle" style="font-size:12px">① *123#</text>
+<path d="M265.5 85L434.5 85" class="ln s-red" style="stroke-width:2" marker-end="url(#bk11-d3-red)"/>
+<text x="350.0" y="79" class="t" text-anchor="middle" style="font-size:12px">abre sesión</text>
+<path d="M440.5 120L609.5 120" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk11-d3-tra)"/>
+<text x="525.0" y="114" class="t" text-anchor="middle" style="font-size:12px">② pide el menú</text>
+<path d="M609.5 150L440.5 150" class="ln ln-d s-tra" style="stroke-width:2" marker-end="url(#bk11-d3-tra)"/>
+<text x="525.0" y="144" class="t" text-anchor="middle" style="font-size:12px">menú</text>
+<path d="M434.5 190L90.5 190" class="ln ln-d s-red" style="stroke-width:2" marker-end="url(#bk11-d3-red)"/>
+<text x="262.5" y="184" class="t" text-anchor="middle" style="font-size:12px">③ «1 Saldo · 2 Enviar · 3 Salir»</text>
+<path d="M90.5 225L434.5 225" class="ln s-enl" style="stroke-width:2" marker-end="url(#bk11-d3-enl)"/>
+<text x="262.5" y="219" class="t" text-anchor="middle" style="font-size:12px">④ 1, luego el PIN</text>
+<path d="M440.5 255L609.5 255" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk11-d3-tra)"/>
+<text x="525.0" y="249" class="t" text-anchor="middle" style="font-size:12px">PIN y consulta</text>
+<path d="M609.5 290L440.5 290" class="ln ln-d s-tra" style="stroke-width:2" marker-end="url(#bk11-d3-tra)"/>
+<text x="525.0" y="284" class="t" text-anchor="middle" style="font-size:12px">⑤ saldo</text>
+<path d="M434.5 325L90.5 325" class="ln ln-d s-red" style="stroke-width:2" marker-end="url(#bk11-d3-red)"/>
+<text x="262.5" y="319" class="t" text-anchor="middle" style="font-size:12px">su saldo es 240,00</text>
+<path d="M259.5 360L90.5 360" class="ln ln-d" style="stroke-width:2" marker-end="url(#bk11-d3-m)"/>
+<text x="175.0" y="354" class="t" text-anchor="middle" style="font-size:12px">⑥ fin de la sesión</text>
+</svg></div><figcaption><b>Una consulta de saldo por USSD.</b> Cuatro participantes: el celular, la red del operador, la pasarela USSD y el banco. ① El cliente marca <code>*123#</code>. ② La red abre una sesión y la pasarela pide el menú al banco. ③ El menú vuelve a la pantalla. ④ El cliente elige «1. Saldo» y teclea su <b>PIN</b> (<i>Personal Identification Number</i>, número de identificación personal). ⑤ El banco comprueba el PIN y contesta el saldo. ⑥ La sesión se cierra. Todo ocurre por la señalización de la red móvil, no por internet.</figcaption></figure><div class="prose"><p>Sobre USSD se construyeron muchas <b>billeteras móviles</b> (<i>mobile money</i>): el número del teléfono es la cuenta y una red de agentes convierte billetes en saldo. La asociación de operadores <b>GSMA</b> contó <b>2 300 millones</b> de cuentas registradas de dinero móvil en 2025, sobre todo en África subsahariana y Asia.</p></div><div class="lab" id="11-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Un menú <code>*123#</code> en un celular básico</h3></div><p class="hint">Marca el código, consulta el saldo o envía dinero y mira qué viaja por la red del operador en cada paso. Antes de enviar tu PIN, apuesta quién lo puede leer en el camino.</p><style>
+[id="11-lab-2"] .bk11b-wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+[id="11-lab-2"] .bk11b-tel{width:min(100%,240px);border:2px solid var(--ink);border-radius:18px;padding:12px;background:var(--card);display:grid;gap:8px}
+[id="11-lab-2"] .bk11b-pant{min-height:150px;background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:10px;font:500 .84rem/1.45 var(--f-mono);white-space:pre-wrap;overflow-wrap:anywhere}
+[id="11-lab-2"] .bk11b-tel input{width:100%;box-sizing:border-box;font:600 1rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink)}
+[id="11-lab-2"] .bk11b-log{flex:1 1 280px;min-width:0}
+</style>
+<p class="hint">Cliente con un celular básico. PIN de prueba: 1234. Saldo de ejemplo: 240,00.</p>
+<div class="bk11b-wrap">
+  <div class="bk11b-tel">
+    <div class="bk11b-pant" id="bk11b-p" aria-live="polite">Marca *123# para empezar.</div>
+    <input id="bk11b-in" inputmode="numeric" autocomplete="off" aria-label="Respuesta que escribes en el celular">
+    <div class="btns"><button type="button" class="primary" id="bk11b-ok">Enviar</button><button type="button" id="bk11b-marcar">Marcar *123#</button><button type="button" id="bk11b-espera">Dejar pasar 3 minutos</button><button type="button" id="bk11b-fin">Colgar</button></div>
+  </div>
+  <div class="bk11b-log readout texto" id="bk11b-log" aria-live="polite"><span>Lo que viaja por la red del operador aparecerá aquí.</span></div>
+</div></div><div class="prose"><p>Sus límites: la seguridad depende de la red móvil y del PIN; el texto no viaja cifrado de extremo a extremo entre el celular y el banco; y quien duplica la SIM puede quedarse con la línea. Por eso se combinan PIN, montos límite y monitoreo. Los operadores y sus redes están en <a href="https://aaramirez.github.io/telco/" target="_blank" rel="noopener">Cómo funciona un telco</a>.</p></div></section>
+<section><h2>Omnicanalidad: empezar en un canal y terminar en otro sin repetir nada</h2><div class="prose"><p><b>Multicanal</b> (<i>multichannel</i>) es estar en muchos canales; <b>omnicanal</b> (<i>omnichannel</i>) es que todos sean puertas a <b>una misma historia del cliente</b>. El lunes de Patricia lo muestra: a las 8:15 escribe por WhatsApp y pide que la tarjeta nueva llegue a su oficina; a las 12:30 confirma por el chat web; a las 18:00 llama para pagar una factura, y Gabriel ve todo lo anterior y le ofrece activar una tarjeta virtual en la app. Si cada canal fuera un mundo aparte, contaría la historia tres veces.</p><p>Para que funcione hacen falta, del lado del banco:</p><ul><li>un <b>identificador único del cliente</b> (el del maestro de clientes, ver <a href="03-clientes-y-cuentas.html">Clientes y cuentas</a>);</li><li>un <b>caso</b> con número, estado y compromisos que todos los canales lean y escriban;</li><li>una bandeja para el agente con la historia completa y un sistema que reparta los contactos.</li></ul></div><figure class="fig fig-arquitectura" id="11-diagrama-4"><div class="lienzo"><svg viewBox="0 0 700 370" role="img" aria-label="Arquitectura: seis puertas (oficina, corresponsal, app, teléfono, mensajería y USSD) entran a una capa de canales, que usa los mismos servicios del banco: identidad, casos y cuentas, con una sola historia del cliente.">
+<defs><marker id="bk11-d4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk11-d4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<rect x="10" y="10" width="150" height="46" rx="9" class="d-casa"/>
+<text x="85.0" y="37.0" class="t t-b" text-anchor="middle">Oficina</text>
+<path d="M164 33L268 185" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk11-d4-apl)"/>
+<rect x="10" y="68" width="150" height="46" rx="9" class="d-casa"/>
+<text x="85.0" y="95.0" class="t t-b" text-anchor="middle">Corresponsal</text>
+<path d="M164 91L268 185" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk11-d4-apl)"/>
+<rect x="10" y="126" width="150" height="46" rx="9" class="d-casa"/>
+<text x="85.0" y="153.0" class="t t-b" text-anchor="middle">App</text>
+<path d="M164 149L268 185" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk11-d4-apl)"/>
+<rect x="10" y="184" width="150" height="46" rx="9" class="d-casa"/>
+<text x="85.0" y="211.0" class="t t-b" text-anchor="middle">Teléfono (IVR)</text>
+<path d="M164 207L268 185" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk11-d4-apl)"/>
+<rect x="10" y="242" width="150" height="46" rx="9" class="d-casa"/>
+<text x="85.0" y="269.0" class="t t-b" text-anchor="middle">Mensajería</text>
+<path d="M164 265L268 185" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk11-d4-apl)"/>
+<rect x="10" y="300" width="150" height="46" rx="9" class="d-casa"/>
+<text x="85.0" y="327.0" class="t t-b" text-anchor="middle">USSD</text>
+<path d="M164 323L268 185" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk11-d4-apl)"/>
+<rect x="272" y="120" width="140" height="130" rx="9" class="c-apl"/>
+<text x="342.0" y="165.0" class="t t-b" text-anchor="middle">Capa de</text>
+<text x="342.0" y="181.0" class="t" text-anchor="middle" style="font-size:12px">canales</text>
+<text x="342.0" y="197.0" class="t" text-anchor="middle" style="font-size:12px">misma historia</text>
+<text x="342.0" y="213.0" class="t" text-anchor="middle" style="font-size:12px">del cliente</text>
+<rect x="500" y="70" width="190" height="62" rx="9" class="c-red"/>
+<text x="595.0" y="97.0" class="t t-b" text-anchor="middle">Identidad</text>
+<text x="595.0" y="113.0" class="t" text-anchor="middle" style="font-size:12px">maestro de clientes</text>
+<path d="M416 185L496 101" class="ln s-red" style="stroke-width:2" marker-end="url(#bk11-d4-red)" marker-start="url(#bk11-d4-red)"/>
+<rect x="500" y="160" width="190" height="62" rx="9" class="c-red"/>
+<text x="595.0" y="187.0" class="t t-b" text-anchor="middle">Casos</text>
+<text x="595.0" y="203.0" class="t" text-anchor="middle" style="font-size:12px">estado y compromisos</text>
+<path d="M416 185L496 191" class="ln s-red" style="stroke-width:2" marker-end="url(#bk11-d4-red)" marker-start="url(#bk11-d4-red)"/>
+<rect x="500" y="250" width="190" height="62" rx="9" class="c-red"/>
+<text x="595.0" y="277.0" class="t t-b" text-anchor="middle">Cuentas</text>
+<text x="595.0" y="293.0" class="t" text-anchor="middle" style="font-size:12px">core y tarjetas</text>
+<path d="M416 185L496 281" class="ln s-red" style="stroke-width:2" marker-end="url(#bk11-d4-red)" marker-start="url(#bk11-d4-red)"/>
+</svg></div><figcaption><b>Todos los canales, una sola historia.</b> A la izquierda, las puertas: oficina, corresponsal, app, teléfono, mensajería y USSD. A la derecha, los mismos servicios del banco: identidad, casos y cuentas. En el medio, la capa de canales. Lo que el cliente hace en una puerta queda disponible en las demás.</figcaption></figure></section>
+<section><h2>Qué operación conviene en cada canal: costo, riesgo y alcance</h2><div class="prose"><p>No todos los canales sirven para todo. Se decide con tres preguntas: <b>cuánto cuesta</b> atender la operación allí, <b>cuánto se puede confiar</b> en que sea el cliente y <b>quién tiene acceso</b>. Un canal barato pero poco seguro no sirve para una operación riesgosa, y uno seguro pero lejano no sirve para quien no llega.</p><div class="tbl"><table><thead><tr><th>Operación</th><th>Canal que suele convenir</th><th>Por qué</th></tr></thead><tbody><tr><td>Ver saldo</td><td>app, IVR, USSD</td><td>bajo riesgo, muy frecuente</td></tr><tr><td>Bloquear tarjeta</td><td>app e IVR con opción de agente</td><td>urgente; protege al cliente</td></tr><tr><td>Depositar efectivo</td><td>corresponsal, cajero, oficina</td><td>hay billetes de por medio</td></tr><tr><td>Cambiar el celular registrado</td><td>oficina o app con biometría</td><td>alto riesgo, el teléfono no basta</td></tr><tr><td>Reclamar un cargo</td><td>chat o llamada con caso</td><td>conversación y registro</td></tr></tbody></table></div><p>El <a href="14-cajeros-automaticos.html">cajero automático</a> tiene su capítulo en la parte 4.</p></div><figure class="fig fig-comparacion" id="11-diagrama-5"><div class="lienzo"><svg viewBox="0 0 700 300" role="img" aria-label="Cinco canales comparados con barras de 1 a 5 en costo por operación, confianza en la identidad y alcance: oficina 5, 5, 2; corresponsal 3, 4, 4; app 1, 4, 3; IVR 2, 2, 4; USSD 2, 2, 5.">
+<defs></defs>
+<text x="180" y="22" class="t t-b" text-anchor="middle">Costo por operación</text>
+<text x="360" y="22" class="t t-b" text-anchor="middle">Confianza en identidad</text>
+<text x="560" y="22" class="t t-b" text-anchor="middle">Alcance</text>
+
+<text x="10" y="60" class="t t-b" text-anchor="start">Oficina</text>
+<rect x="110" y="42" width="140" height="28" rx="6" class="caja"/>
+<rect x="110" y="42" width="140" height="28" rx="6" class="c-apl"/>
+<text x="260" y="61" class="t t-b" text-anchor="start">5</text>
+<rect x="300" y="42" width="140" height="28" rx="6" class="caja"/>
+<rect x="300" y="42" width="140" height="28" rx="6" class="c-enl"/>
+<text x="450" y="61" class="t t-b" text-anchor="start">5</text>
+<rect x="490" y="42" width="140" height="28" rx="6" class="caja"/>
+<rect x="490" y="42" width="56" height="28" rx="6" class="c-red"/>
+<text x="640" y="61" class="t t-b" text-anchor="start">2</text>
+<text x="10" y="108" class="t t-b" text-anchor="start">Corresponsal</text>
+<rect x="110" y="90" width="140" height="28" rx="6" class="caja"/>
+<rect x="110" y="90" width="84" height="28" rx="6" class="c-apl"/>
+<text x="260" y="109" class="t t-b" text-anchor="start">3</text>
+<rect x="300" y="90" width="140" height="28" rx="6" class="caja"/>
+<rect x="300" y="90" width="112" height="28" rx="6" class="c-enl"/>
+<text x="450" y="109" class="t t-b" text-anchor="start">4</text>
+<rect x="490" y="90" width="140" height="28" rx="6" class="caja"/>
+<rect x="490" y="90" width="112" height="28" rx="6" class="c-red"/>
+<text x="640" y="109" class="t t-b" text-anchor="start">4</text>
+<text x="10" y="156" class="t t-b" text-anchor="start">App</text>
+<rect x="110" y="138" width="140" height="28" rx="6" class="caja"/>
+<rect x="110" y="138" width="28" height="28" rx="6" class="c-apl"/>
+<text x="260" y="157" class="t t-b" text-anchor="start">1</text>
+<rect x="300" y="138" width="140" height="28" rx="6" class="caja"/>
+<rect x="300" y="138" width="112" height="28" rx="6" class="c-enl"/>
+<text x="450" y="157" class="t t-b" text-anchor="start">4</text>
+<rect x="490" y="138" width="140" height="28" rx="6" class="caja"/>
+<rect x="490" y="138" width="84" height="28" rx="6" class="c-red"/>
+<text x="640" y="157" class="t t-b" text-anchor="start">3</text>
+<text x="10" y="204" class="t t-b" text-anchor="start">IVR</text>
+<rect x="110" y="186" width="140" height="28" rx="6" class="caja"/>
+<rect x="110" y="186" width="56" height="28" rx="6" class="c-apl"/>
+<text x="260" y="205" class="t t-b" text-anchor="start">2</text>
+<rect x="300" y="186" width="140" height="28" rx="6" class="caja"/>
+<rect x="300" y="186" width="56" height="28" rx="6" class="c-enl"/>
+<text x="450" y="205" class="t t-b" text-anchor="start">2</text>
+<rect x="490" y="186" width="140" height="28" rx="6" class="caja"/>
+<rect x="490" y="186" width="112" height="28" rx="6" class="c-red"/>
+<text x="640" y="205" class="t t-b" text-anchor="start">4</text>
+<text x="10" y="252" class="t t-b" text-anchor="start">USSD</text>
+<rect x="110" y="234" width="140" height="28" rx="6" class="caja"/>
+<rect x="110" y="234" width="56" height="28" rx="6" class="c-apl"/>
+<text x="260" y="253" class="t t-b" text-anchor="start">2</text>
+<rect x="300" y="234" width="140" height="28" rx="6" class="caja"/>
+<rect x="300" y="234" width="56" height="28" rx="6" class="c-enl"/>
+<text x="450" y="253" class="t t-b" text-anchor="start">2</text>
+<rect x="490" y="234" width="140" height="28" rx="6" class="caja"/>
+<rect x="490" y="234" width="140" height="28" rx="6" class="c-red"/>
+<text x="640" y="253" class="t t-b" text-anchor="start">5</text>
+<text x="350" y="292" class="t t-m" text-anchor="middle">Valores ilustrativos del curso, de 1 (bajo) a 5 (alto).</text>
+</svg></div><figcaption><b>Cinco canales en tres ejes.</b> Cada fila es un canal y las columnas son costo por operación, confianza en la identidad y alcance, con una barra relativa de 1 a 5. Valores ilustrativos del curso, no de un banco real: la oficina cuesta más y confía más; el IVR es barato pero con identidad más débil; el USSD llega a celulares sin datos.</figcaption></figure><div class="lab" id="11-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mezcla de canales: costo y fraude esperado</h3></div><p class="hint">Reparte las operaciones de un mes entre cinco canales y mira cuánto cuesta y cuánto fraude se espera. Antes de mover, apuesta qué pasa con el costo y con el fraude si pasas clientes de la oficina a la app. Los valores son de ejemplo.</p><style>
+[id="11-lab-3"] .bk11c-bar{display:flex;height:30px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+[id="11-lab-3"] .bk11c-bar i{display:block;height:100%}
+[id="11-lab-3"] .bk11c-scroll{overflow-x:auto}
+[id="11-lab-3"] table{min-width:460px;width:100%;font:500 .82rem var(--f-display)}
+</style>
+<p class="hint">100 000 operaciones en un mes. Los pesos se ajustan a 100 % automáticamente.</p>
+<div class="ctls" id="bk11c-ctls"></div>
+<div class="bk11c-bar" id="bk11c-bar" aria-hidden="true"></div>
+<div class="bk11c-scroll" id="bk11c-tabla"></div>
+<div class="readout texto" id="bk11c-out" aria-live="polite"></div>
+<p class="hint">Costos por operación de oficina (4,00), app (0,05) e IVR (0,30) como en el capítulo 9; los de corresponsal (1,00) y mensajería (0,60) son supuestos, igual que las tasas y pérdidas de fraude. Cada banco mide los suyos.</p></div><div class="caso"><b>Un caso real</b><p>Un banco de la región abrió los corresponsales para descongestionar sus oficinas y midió solo cuántas operaciones salían de ellas. En las primeras semanas, varios comercios dejaron de aceptar depósitos a media tarde porque se les agotaba el cupo, y los clientes volvían a las oficinas. La solución no fue comprar más terminales: fue un aviso automático de cupo bajo y una recarga programada desde la cuenta del comercio antes de la hora punta.</p></div><div class="ml"><b>En la práctica</b><p>Antes de lanzar una operación en un canal nuevo, pregúntate quién la pide, con qué factor se comprueba su identidad, qué pasa si la línea se corta a la mitad (¿se repite el pago?) y dónde queda registrada para que el siguiente canal la vea. Lo último es lo que se suele olvidar.</p></div><div class="prose"><p><b>Lo que te llevas:</b> cada operación en el canal más barato que sea seguro para ella, con la misma identidad y la misma historia del cliente en todos.</p><p>La omnicanalidad a fondo está en <a href="https://aaramirez.github.io/banca-digital/temario.html" target="_blank" rel="noopener">Banca digital y omnicanal</a>, y el centro de contacto, en <a href="https://aaramirez.github.io/call-center/temario.html" target="_blank" rel="noopener">Cómo funciona un call center</a>: de este capítulo te llevas qué puede hacer cada canal y cuánto confiar en él; allá encontrarás cómo se diseñan y se operan.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué bloquear una tarjeta por teléfono pide menos pruebas que cambiar el celular registrado?</summary><p>Bloquear protege al cliente aunque lo pida un impostor, que no gana dinero con eso. Cambiar el celular le daría al impostor el control de la confirmación de identidad.</p></details><details><summary>¿Qué pasa en la cuenta de un corresponsal cuando recibe un depósito en efectivo?</summary><p>Se debita el monto de su cuenta (baja su cupo) y sube el efectivo en su caja; al cliente se le abona.</p></details><details><summary>¿En qué se diferencia USSD de SMS?</summary><p>USSD es una sesión en vivo, de ida y vuelta, que se abre y se cierra; SMS es un mensaje que se guarda y se reenvía.</p></details><details><summary>¿Por qué la biometría de voz no basta para una operación de alto riesgo?</summary><p>Porque una voz clonada con inteligencia artificial puede imitar a la persona; se combina con otro factor, como aprobar en la app.</p></details><details><summary>¿Qué tres cosas necesita un banco para que el cliente no repita su historia al cambiar de canal?</summary><p>Un identificador único del cliente, un caso común con su estado y compromisos, y una bandeja del agente con la historia completa.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es STIR/SHAKEN y qué parte del problema del número falso resuelve?<small>Pista: busca «STIR SHAKEN caller ID».</small></li><li>¿Cómo funciona SIM Toolkit y en qué se diferencia de un menú USSD?<small>Pista: busca «SIM application toolkit mobile banking».</small></li><li>¿Qué límites pone tu país a las operaciones de un corresponsal no bancario?<small>Pista: busca la norma del supervisor sobre corresponsales o agentes bancarios.</small></li><li>¿Qué pasa en las redes 4G y 5G con USSD, que nació para la telefonía de circuitos?<small>Pista: busca «USSD over IMS».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.3gpp.org/dynareport/22090.htm" target="_blank" rel="noopener">3GPP TS 22.090: USSD, requisitos del servicio (inglés) <small>norma</small></a><a class="vid" href="https://business.whatsapp.com/policy" target="_blank" rel="noopener">Política de mensajería para empresas de WhatsApp (inglés) <small>referencia</small></a><a class="vid" href="https://www.gsma.com/newsroom/press-release/mobile-money-accounted-for-2-trillion-in-transactions-in-2025-doubling-since-2021-as-active-accounts-continue-to-grow/" target="_blank" rel="noopener">Dinero móvil en 2025, nota de prensa de la GSMA (inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/call-center/02-la-llamada-de-punta-a-punta.html" target="_blank" rel="noopener">La llamada de punta a punta, de Cómo funciona un call center <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/call-center/10-omnicanalidad.html" target="_blank" rel="noopener">Omnicanalidad: chat, correo, WhatsApp y la misma historia <small>lectura</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let M=['Saldo y movimientos','Transferencias','Préstamos','Otras consultas','Tarjetas','Hablar con un asesor'];
+  function pinta(){
+    $('#bk11a-menu').innerHTML=M.map((t,i)=>'<div class="bk11a-fila"><b>'+(i+1)+'</b><span>'+t+'</span><span><button type="button" data-i="'+i+'" data-d="-1" aria-label="Subir '+t+'"'+(i===0?' disabled':'')+'>▲</button> <button type="button" data-i="'+i+'" data-d="1" aria-label="Bajar '+t+'"'+(i===M.length-1?' disabled':'')+'>▼</button></span></div>').join('');
+  }
+  function limpia(){$('#bk11a-out').innerHTML='<span>Cambiaste el menú: simula de nuevo.</span>';}
+  $('#bk11a-menu').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const i=+b.dataset.i,j=i+ +b.dataset.d;[M[i],M[j]]=[M[j],M[i]];pinta();limpia();});
+  ['#bk11a-clave','#bk11a-atajo','#bk11a-ani'].forEach(s=>$(s).addEventListener('change',limpia));
+  $('#bk11a-sim').addEventListener('click',()=>{
+    const clave=$('#bk11a-clave').checked,atajo=$('#bk11a-atajo').checked,ani=$('#bk11a-ani').checked;
+    const P=[];
+    P.push(['Bienvenida y aviso de grabación',5,0]);
+    const doc=()=>P.push(['Teclea su documento (identificación)',12,1]);
+    if(ani){
+      doc();
+      P.push(['«¿Quiere bloquear la tarjeta terminada en 4417? Marque 1»',7,0]);
+      P.push(['Marca 1',2,1]);
+    } else if(atajo){
+      P.push(['«Robo o pérdida de tarjeta, marque 9»',4,0]);
+      P.push(['Marca 9',2,1]);doc();
+      P.push(['Confirma el bloqueo de la 4417, marca 1',5,1]);
+    } else {
+      doc();
+      if(clave)P.push(['Teclea su clave telefónica (con la cartera robada, quizá no la recuerde)',9,1]);
+      const pos=M.indexOf('Tarjetas')+1;
+      P.push(['Escucha el menú principal hasta «Tarjetas» ('+pos+' opciones)',3*pos,0]);
+      P.push(['Marca '+pos,2,1]);
+      P.push(['Escucha el submenú hasta «bloquear por robo»',9,0]);
+      P.push(['Marca 3',2,1]);
+      P.push(['Confirma el bloqueo, marca 1',5,1]);
+    }
+    P.push(['Tarjeta bloqueada',2,0]);
+    let t=0,n=0,h='';
+    P.forEach(p=>{t+=p[1];n+=p[2];h+='<span>'+String(t).padStart(3,' ')+' s · '+p[0]+'</span>';});
+    const nota=(ani||atajo)?'El camino corto evita escuchar el menú. Sigue pidiendo el documento: bloquear protege, pero conviene saber quién pide.':'Cada opción que hay antes de «Tarjetas» cuesta unos 3 segundos, y cada nivel, una tecla.';
+    $('#bk11a-out').innerHTML='<span class="big">'+n+' pasos y unos '+t+' s hasta bloquear</span>'+h+'<span>'+nota+'</span>';
+  });
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let st='idle',dest='',monto=0,fallos=0,saldo=240,n=0;
+  const log=[];
+  const din=x=>x.toFixed(2).replace('.',',');
+  function manda(dir,op,txt){n++;log.push('<span><b>'+n+'. '+dir+'</b> · '+op+' · «'+txt+'»</span>');$('#bk11b-log').innerHTML=log.join('');}
+  function pantalla(t){$('#bk11b-p').textContent=t;}
+  function menu(){st='menu';const t='Banco Ejemplo\n1. Saldo\n2. Enviar dinero\n3. Salir';pantalla(t);manda('Banco → celular','pantalla (unstructuredSS-Request)','1. Saldo 2. Enviar dinero 3. Salir');}
+  function cerrar(t,motivo){st='idle';pantalla(t);manda('Banco → celular','fin de sesión',motivo||t.replace(/\n/g,' '));}
+  function marcar(){
+    log.length=0;n=0;
+    if(fallos>=3){pantalla('Servicio bloqueado por tres PIN errados.');$('#bk11b-log').innerHTML='<span>El banco ya no acepta más intentos. Pulsa «Colgar» para reiniciar el ejemplo.</span>';return;}
+    manda('Celular → red','inicio de sesión (processUnstructuredSS-Request)','*123#');menu();
+  }
+  function enviar(){
+    const v=$('#bk11b-in').value.trim();$('#bk11b-in').value='';
+    if(st==='idle'){if(v==='*123#')marcar();else pantalla('Sin sesión. Marca *123#.');return;}
+    manda('Celular → red','respuesta del usuario',v||'(vacío)');
+    if(st==='menu'){
+      if(v==='1'){st='pin1';pantalla('Ingrese su PIN');manda('Banco → celular','pantalla','Ingrese su PIN');}
+      else if(v==='2'){st='dest';pantalla('Número del destinatario');manda('Banco → celular','pantalla','Número del destinatario');}
+      else if(v==='3')cerrar('Gracias. Sesión terminada.');
+      else menu();
+    } else if(st==='dest'){
+      if(!/^\d{7,12}$/.test(v)){pantalla('Número no válido (7 a 12 dígitos)');manda('Banco → celular','pantalla','Número no válido');return;}
+      dest=v;st='monto';pantalla('Monto a enviar');manda('Banco → celular','pantalla','Monto a enviar');
+    } else if(st==='monto'){
+      monto=parseFloat(v.replace(',','.'));
+      if(!(monto>0)||monto>saldo){pantalla('Monto no válido o sin saldo');manda('Banco → celular','pantalla','Monto no válido');return;}
+      st='pin2';pantalla('Enviar '+din(monto)+' a '+dest+'\nIngrese su PIN');manda('Banco → celular','pantalla','Confirme con su PIN');
+    } else if(st==='pin1'||st==='pin2'){
+      if(v!=='1234'){fallos++;if(fallos>=3){cerrar('Tres PIN errados: servicio bloqueado.','bloqueo');return;}pantalla('PIN incorrecto. Intente de nuevo');manda('Banco → celular','pantalla','PIN incorrecto');return;}
+      fallos=0;
+      if(st==='pin1')cerrar('Su saldo es '+din(saldo));
+      else{saldo-=monto;cerrar('Enviado '+din(monto)+' a '+dest+'.\nSaldo: '+din(saldo));}
+      $('#bk11b-log').insertAdjacentHTML('beforeend','<span class="warn">El PIN viajó como texto dentro de la señalización del operador: no hay cifrado de extremo a extremo entre el celular y el banco.</span>');
+    }
+  }
+  $('#bk11b-marcar').addEventListener('click',marcar);
+  $('#bk11b-ok').addEventListener('click',enviar);
+  $('#bk11b-in').addEventListener('keydown',e=>{if(e.key==='Enter')enviar();});
+  $('#bk11b-espera').addEventListener('click',()=>{if(st==='idle'){pantalla('No hay sesión abierta.');return;}st='idle';pantalla('Sesión expirada.\nVuelve a marcar.');manda('Red → celular','fin de sesión','tiempo agotado');});
+  $('#bk11b-fin').addEventListener('click',()=>{st='idle';fallos=0;saldo=240;log.length=0;n=0;pantalla('Marca *123# para empezar.');$('#bk11b-log').innerHTML='<span>Lo que viaja por la red del operador aparecerá aquí.</span>';});
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // nombre, costo por operación, casos de fraude por cada 10 000, pérdida por caso, color, peso inicial
+  const C=[['Oficina',4,0.5,300,'var(--c-fis)',20],['Corresponsal',1,1,150,'var(--c-enl)',15],['App',0.05,2,250,'var(--c-red)',45],['IVR',0.3,3,200,'var(--c-apl)',12],['Mensajería',0.6,4,120,'var(--c-tra)',8]];
+  const din=x=>Math.round(x).toLocaleString('es-ES',{useGrouping:true}).replace(/\./g,' ');
+  $('#bk11c-ctls').innerHTML=C.map((c,i)=>'<label class="ctl">'+c[0]+' <output id="bk11c-o'+i+'"></output><input type="range" id="bk11c-r'+i+'" min="0" max="100" step="1" value="'+c[5]+'" aria-label="Peso de '+c[0]+' en las operaciones"></label>').join('');
+  function calc(){
+    const w=C.map((c,i)=>+$('#bk11c-r'+i).value),s=w.reduce((a,b)=>a+b,0);
+    if(!s){$('#bk11c-bar').innerHTML='';$('#bk11c-tabla').innerHTML='';C.forEach((c,i)=>$('#bk11c-o'+i).textContent='0 %');$('#bk11c-out').innerHTML='<span class="warn">Con todos en cero no hay operaciones que repartir.</span>';return;}
+    let ct=0,fr=0,pe=0,filas='',bar='';
+    C.forEach((c,i)=>{
+      const p=w[i]/s,ops=p*100000,costo=ops*c[1],casos=ops*c[2]/10000,perd=casos*c[3];
+      ct+=costo;fr+=casos;pe+=perd;
+      $('#bk11c-o'+i).textContent=Math.round(p*100)+' %';
+      bar+='<i style="width:'+(p*100)+'%;background:'+c[4]+'"></i>';
+      filas+='<tr><td>'+c[0]+'</td><td class="num">'+din(ops)+'</td><td class="num">'+din(costo)+'</td><td class="num">'+casos.toFixed(1).replace('.',',')+'</td><td class="num">'+din(perd)+'</td></tr>';
+    });
+    $('#bk11c-bar').innerHTML=bar;
+    $('#bk11c-tabla').innerHTML='<table><thead><tr><th>Canal</th><th class="num">Operaciones</th><th class="num">Costo</th><th class="num">Fraudes</th><th class="num">Pérdida</th></tr></thead><tbody>'+filas+'</tbody></table>';
+    const pa=w[2]/s;
+    $('#bk11c-out').innerHTML='<span class="big">Costo '+din(ct)+' + pérdida por fraude '+din(pe)+' = '+din(ct+pe)+' USD al mes</span><span>Fraudes esperados: '+fr.toFixed(1).replace('.',',')+'.</span>'+(pa>0.6?'<span class="warn">Ojo: este reparto es de operaciones, no de clientes. Aunque la mayoría pase por la app, 320 mil de los 800 mil clientes no la usan y necesitan que los demás canales sigan abiertos.</span>':'');
+  }
+  C.forEach((c,i)=>$('#bk11c-r'+i).addEventListener('input',calc));
+  calc();
+})();
+</script>
+</body>
+</html>

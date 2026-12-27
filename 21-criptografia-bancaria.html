@@ -1,0 +1,505 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Criptografía bancaria · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="criptografia-bancaria">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 21 DE 24</span><h1>Criptografía aplicada a la banca: HSM, PIN y claves</h1><p class="lede">Cuando Patricia teclea su PIN en el supermercado, ese número viaja por tres empresas sin que ninguna lo vea. Este capítulo muestra dónde vive cada clave, cómo viaja el PIN y cómo la tarjeta demuestra que es auténtica.</p><p class="descargas"><a href="21-criptografia-bancaria.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Sábado 6 de marzo de 2027. Patricia paga <b>86,40</b> dólares en Supermercados La Plaza con su tarjeta de débito <code>4555 0110 5862 2208</code>. Inserta la tarjeta, el aparato pide el <b>PIN</b> (<i>Personal Identification Number</i>, número de identificación personal), la clave corta de la tarjeta; ella teclea cuatro dígitos tapando con la mano y en dos segundos la caja dice «aprobado». En esos dos segundos su PIN pasó por el terminal, por <b>Adquirencia Ejemplo</b> (el adquirente del comercio), por la <b>red internacional de tarjetas</b> (Visa, como ejemplo del mercado) y por <b>Procesadora Ejemplo</b>, que procesa las tarjetas de Banco Ejemplo. Ninguna de las personas que trabajan en esas empresas pudo leerlo. Este capítulo explica cómo.</p><p>Lo que sigue usa la criptografía como caja de herramientas: cifrar, descifrar y sellar con una clave secreta. Por qué eso es seguro y cómo funcionan los algoritmos por dentro está en el curso <a href="https://aaramirez.github.io/criptografia/temario.html" target="_blank" rel="noopener">Criptografía</a>; en particular, los <a href="https://aaramirez.github.io/criptografia/03-cifrados-de-bloque.html" target="_blank" rel="noopener">cifrados de bloque</a> (como <b>AES</b>, <i>Advanced Encryption Standard</i>, estándar de cifrado avanzado, y el antiguo <b>DES</b>, <i>Data Encryption Standard</i>) y los <a href="https://aaramirez.github.io/criptografia/05-hash-y-mac.html" target="_blank" rel="noopener">códigos de autenticación</a>.</p></div></section>
+<section><h2>La analogía de la caja fuerte con dos llaves: control dual y conocimiento dividido</h2><div class="analogia"><b>Imagínalo así</b><p>La bóveda de un banco no la abre una sola persona. Hay dos llaves, dos personas, y ninguna puede sola: para que alguien robe, tienen que ponerse de acuerdo dos. Y si la combinación está escrita en dos mitades guardadas por personas distintas, tampoco basta con que una sola la recuerde.</p></div><div class="prose"><p>En el mundo de las claves eso tiene dos nombres:</p><ul><li><b>Control dual</b> (<i>dual control</i>): para una acción sensible, como cargar una clave en un equipo, se necesitan al menos dos personas que se vigilan entre sí.</li><li><b>Conocimiento dividido</b> (<i>split knowledge</i>): el secreto se parte en <b>componentes</b>, cada uno en manos de una persona, de modo que ninguna puede saber la clave completa.</li></ul><p>El truco para dividir una clave es una operación sencilla: el <b>XOR</b> (o exclusivo, <i>exclusive or</i>), que compara dos bits y da 1 si son distintos. Si la clave es el XOR de tres componentes al azar, con dos de ellos no se sabe absolutamente nada de la clave: cualquier valor del tercero daría una clave distinta, y todos son igual de posibles.</p></div><figure class="fig fig-esquema" id="21-diagrama-1"><div class="lienzo"><svg viewBox="0 0 600 330" role="img" aria-label="Tres custodios guardan cada uno un componente de la clave en un sobre sellado. Los cargan en el módulo de seguridad, que los combina con XOR por dentro. Nadie ve la clave; solo sale un valor de verificación corto.">
+<defs><marker id="bk21a-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk21a-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20" y="14" width="160" height="66" rx="8" class="d-casa"/>
+<text x="100.0" y="34.5" class="t t-b" style="font-size:13px" text-anchor="middle">Custodio 1</text>
+<text x="100.0" y="51.5" class="t" style="font-size:12px" text-anchor="middle">sobre sellado</text>
+<text x="100.0" y="68.5" class="t" style="font-size:12px" text-anchor="middle">componente 1</text>
+<line x1="100" y1="82" x2="240" y2="130" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21a-muted)"/>
+<rect x="220" y="14" width="160" height="66" rx="8" class="d-casa"/>
+<text x="300.0" y="34.5" class="t t-b" style="font-size:13px" text-anchor="middle">Custodio 2</text>
+<text x="300.0" y="51.5" class="t" style="font-size:12px" text-anchor="middle">sobre sellado</text>
+<text x="300.0" y="68.5" class="t" style="font-size:12px" text-anchor="middle">componente 2</text>
+<line x1="300" y1="82" x2="300" y2="130" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21a-muted)"/>
+<rect x="420" y="14" width="160" height="66" rx="8" class="d-casa"/>
+<text x="500.0" y="34.5" class="t t-b" style="font-size:13px" text-anchor="middle">Custodio 3</text>
+<text x="500.0" y="51.5" class="t" style="font-size:12px" text-anchor="middle">sobre sellado</text>
+<text x="500.0" y="68.5" class="t" style="font-size:12px" text-anchor="middle">componente 3</text>
+<line x1="500" y1="82" x2="360" y2="130" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21a-muted)"/>
+<rect x="150" y="134" width="300" height="100" rx="8" class="d-sis"/>
+<text x="300.0" y="170.9" class="t t-b" style="font-size:14px" text-anchor="middle">Módulo de seguridad</text>
+<text x="300.0" y="188.9" class="t" style="font-size:13px" text-anchor="middle">componente 1 XOR 2 XOR 3</text>
+<text x="300.0" y="206.9" class="t" style="font-size:13px" text-anchor="middle">clave completa, nunca sale</text>
+<line x1="300" y1="236" x2="300" y2="268" class="ln" style="stroke:var(--c-enl);stroke-width:3" marker-end="url(#bk21a-enl)"/>
+<rect x="170" y="270" width="260" height="46" rx="8" class="c-enl"/>
+<text x="300.0" y="297.9" class="t t-b" style="font-size:14px" text-anchor="middle">Código de verificación: 08D7B4</text>
+</svg></div><figcaption><b>Control dual y conocimiento dividido.</b> Tres custodios, cada uno con su componente en un sobre sellado. Los tres lo cargan uno por uno en el módulo de seguridad, que los combina por dentro. Nadie ve el resultado: solo aparece un código corto de verificación.</figcaption></figure><div class="prose"><p>A esa reunión se la llama <b>ceremonia de claves</b> (<i>key ceremony</i>): con un guion, testigos, custodios identificados y un acta. Los componentes se guardan en sobres numerados, en cajas fuertes distintas. Para comprobar que la clave quedó bien sin revelarla se usa un <b>valor de verificación de clave</b> (<b>KCV</b>, <i>Key Check Value</i>): los primeros dígitos de lo que resulta al cifrar ceros con esa clave. Dos partes que tienen la misma clave obtienen el mismo KCV.</p></div></section>
+<section><h2>El módulo de seguridad de <i>hardware</i> (HSM): donde las claves nacen, viven y nunca salen en claro</h2><div class="prose"><p>Las claves no se guardan en un servidor común: un administrador podría copiarlas. Se guardan en un <b>HSM</b> (<i>Hardware Security Module</i>, módulo de seguridad de <i>hardware</i>): un aparato dedicado, resistente a la manipulación, que hace las operaciones criptográficas <b>por dentro</b>. El sistema le pide «verifica este PIN» o «traduce este bloque», y recibe una respuesta, no las claves.</p><p>Un HSM de pagos tiene reglas propias:</p><ul><li>Las claves <b>nunca salen en claro</b>. Fuera del aparato solo existen cifradas bajo una clave superior.</li><li>Si alguien abre la caja, cambia la temperatura o intenta perforarla, borra las claves (<b>respuesta a la manipulación</b>, <i>tamper response</i>).</li><li>Sus órdenes están limitadas: un HSM de pagos no tiene un comando «muéstrame el PIN».</li><li>Se certifica contra normas como <b>FIPS 140-3</b> (<i>Federal Information Processing Standard</i>, norma federal de procesamiento de la información de Estados Unidos) o los requisitos <b>PCI PTS HSM</b> (<i>PIN Transaction Security</i>, seguridad de las transacciones con PIN, del Consejo de Normas de Seguridad de la industria de tarjetas, <b>PCI SSC</b>).</li></ul><p>Los HSM de pagos del mercado, como los de Thales o Utimaco, son solo ejemplos. Banco Ejemplo y Procesadora Ejemplo tienen varios, en el sitio principal y en el alterno, porque si el único HSM falla no se puede aprobar ninguna compra.</p></div></section>
+<section><h2>El bloque de PIN: formatos ISO 0 y 4, cifrado en el teclado y traducido en cada salto</h2><div class="prose"><p>El PIN no viaja solo. Se envuelve en un <b>bloque de PIN</b> (<i>PIN block</i>), de formato fijo definido por la norma <b>ISO 9564</b>. El <b>formato 0</b> (el más usado) se arma así, con los datos de la tarjeta de débito de Patricia y un PIN de prueba <code>1234</code>:</p><ol class="steps"><li><span><b>Campo del PIN</b>: un 0 (el formato), la longitud del PIN (4), el PIN y relleno con letras F hasta 16 posiciones: <code>041234FFFFFFFFFF</code>.</span></li><li><span><b>Campo de la tarjeta</b>: cuatro ceros y los <b>12 dígitos del final del número de tarjeta, sin contar el último</b> (el de control): <code>0000501105862220</code>.</span></li><li><span>Se combinan los dos con XOR: <code>041264EEFA79DDDF</code>.</span></li></ol><p>El resultado es el bloque en claro, que <b>solo existe dentro de un aparato seguro</b>. El teclado lo cifra al instante; lo que sale del terminal es un código sin sentido.</p></div><figure class="fig fig-esquema" id="21-diagrama-2"><div class="lienzo"><svg viewBox="0 0 600 330" role="img" aria-label="Cómo se arma el bloque de PIN ISO formato 0 con PIN de prueba 1234 y la tarjeta de débito. El campo del PIN 041234FFFFFFFFFF y el campo de la tarjeta 0000501105862220 se combinan con XOR y dan el bloque 041264EEFA79DDDF, que luego se cifra.">
+<defs><marker id="bk21b-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<text x="10" y="38" class="t t-b" style="font-size:13px">Campo del PIN</text>
+<rect x="190" y="12" width="398" height="40" rx="8" class="c-apl"/>
+<text x="389" y="38" class="t t-mono t-b" style="font-size:17px" text-anchor="middle">0 4 1234 FFFFFFFFFF</text>
+<text x="389" y="66" class="t t-m" style="font-size:11px" text-anchor="middle">formato 0, largo 4, PIN, relleno</text>
+<text x="10" y="110" class="t t-b" style="font-size:13px">Campo de la tarjeta</text>
+<rect x="190" y="84" width="398" height="40" rx="8" class="c-enl"/>
+<text x="389" y="110" class="t t-mono t-b" style="font-size:17px" text-anchor="middle">0000 501105862220</text>
+<text x="389" y="138" class="t t-m" style="font-size:11px" text-anchor="middle">ceros y 12 dígitos del PAN sin el de control</text>
+<text x="360" y="156" class="t t-b" style="font-size:14px" text-anchor="middle">XOR</text>
+<line x1="389" y1="142" x2="389" y2="160" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21b-muted)"/>
+<text x="10" y="190" class="t t-b" style="font-size:13px">Bloque en claro</text>
+<rect x="190" y="164" width="398" height="40" rx="8" class="caja"/>
+<text x="389" y="190" class="t t-mono t-b" style="font-size:17px" text-anchor="middle">041264EEFA79DDDF</text>
+<line x1="389" y1="208" x2="389" y2="234" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21b-muted)"/>
+<text x="400" y="226" class="t t-m" style="font-size:11px">cifrar con la clave</text>
+<text x="10" y="264" class="t t-b" style="font-size:13px">Bloque cifrado</text>
+<rect x="190" y="238" width="398" height="40" rx="8" class="d-sis"/>
+<text x="389" y="264" class="t t-mono t-b" style="font-size:17px" text-anchor="middle">7C3525D118CBD910</text>
+<text x="389" y="304" class="t t-m" style="font-size:11px" text-anchor="middle">con la clave de prueba 0123…3210</text>
+</svg></div><figcaption><b>Cómo se arma el bloque de PIN ISO formato 0.</b> El campo del PIN y el campo de la tarjeta, ambos de 16 dígitos hexadecimales, se combinan con XOR. Incluir el número de la tarjeta hace que el mismo PIN dé un bloque distinto en cada tarjeta.</figcaption></figure><div class="prose"><p>¿Para qué mezclar el número de la tarjeta? Sin él, todas las personas con PIN <code>1234</code> darían el mismo bloque cifrado, y quien comparara capturas sabría quién lo comparte. Con el número, el mismo PIN en la tarjeta de crédito terminada en 4417 da <code>041264EECA967BBE</code>.</p><p>El <b>formato 4</b> es la versión moderna, hecha para <b>AES</b>, que trabaja con bloques de 16 bytes. El campo del PIN lleva un 4, la longitud, el PIN, relleno con letras A y <b>16 dígitos al azar</b>; y se cifra en dos pasos con el campo de la tarjeta mezclado en medio. Así, el mismo PIN en la misma tarjeta da un resultado distinto cada vez. El PCI SSC publica un documento sobre cómo implementarlo; en 2021 suspendió las fechas con las que iba a exigirlo, así que la transición es gradual. El algoritmo más antiguo, <b>TDEA</b> o <b>3DES</b> (DES aplicado tres veces), sigue presente en muchos terminales, pero el NIST (<i>National Institute of Standards and Technology</i>, instituto de normas de Estados Unidos) dejó de permitirlo para cifrar datos nuevos después de 2023.</p><h3>Traducido en cada salto</h3><p>Las empresas de la cadena no comparten todas la misma clave: cada <b>par</b> vecino tiene la suya. El bloque viaja cifrado con la clave del primer tramo; en la siguiente estación, su HSM lo <b>descifra por dentro y lo vuelve a cifrar con la clave del siguiente tramo</b>. Eso es <b>traducción de PIN</b> (<i>PIN translation</i>). El bloque en claro existe solo dentro del HSM.</p></div><figure class="fig fig-flujo" id="21-diagrama-3"><div class="lienzo"><svg viewBox="0 0 620 380" role="img" aria-label="El PIN de la compra salto por salto: el terminal cifra con su clave; el HSM de Adquirencia Ejemplo traduce a la clave con la red internacional; el HSM de la red internacional traduce a la clave con Procesadora Ejemplo; el HSM de Procesadora Ejemplo descifra y verifica. El bloque en claro existe solo dentro de los HSM.">
+<defs><marker id="bk21c-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker></defs>
+<rect x="120" y="14" width="380" height="56" rx="8" class="d-casa"/>
+<text x="310.0" y="38.0" class="t t-b" style="font-size:13px" text-anchor="middle">Terminal en la caja</text>
+<text x="310.0" y="55.0" class="t" style="font-size:12px" text-anchor="middle">cifra con la clave del terminal</text>
+<line x1="310" y1="72" x2="310" y2="104" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#bk21c-apl)"/>
+<text x="320" y="92" class="t" style="font-size:12px;fill:var(--c-apl)">cifrado con la clave del terminal</text>
+<rect x="120" y="106" width="380" height="56" rx="8" class="d-sis"/>
+<text x="310.0" y="130.1" class="t t-b" style="font-size:13px" text-anchor="middle">HSM de Adquirencia Ejemplo</text>
+<text x="310.0" y="147.1" class="t" style="font-size:12px" text-anchor="middle">traduce: clave terminal → zona 1</text>
+<line x1="310" y1="164" x2="310" y2="196" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#bk21c-apl)"/>
+<text x="320" y="184" class="t" style="font-size:12px;fill:var(--c-apl)">cifrado con la clave de zona 1</text>
+<rect x="120" y="198" width="380" height="56" rx="8" class="d-sis"/>
+<text x="310.0" y="222.1" class="t t-b" style="font-size:13px" text-anchor="middle">HSM de la red internacional</text>
+<text x="310.0" y="239.1" class="t" style="font-size:12px" text-anchor="middle">traduce: zona 1 → zona 2</text>
+<line x1="310" y1="256" x2="310" y2="288" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#bk21c-apl)"/>
+<text x="320" y="276" class="t" style="font-size:12px;fill:var(--c-apl)">cifrado con la clave de zona 2</text>
+<rect x="120" y="290" width="380" height="56" rx="8" class="c-enl"/>
+<text x="310.0" y="314.1" class="t t-b" style="font-size:13px" text-anchor="middle">HSM de Procesadora Ejemplo</text>
+<text x="310.0" y="331.1" class="t" style="font-size:12px" text-anchor="middle">descifra y verifica: sí o no</text>
+<text x="60" y="200" class="t t-m" style="font-size:11px" text-anchor="middle">El PIN en claro</text>
+<text x="60" y="216" class="t t-m" style="font-size:11px" text-anchor="middle">solo dentro</text>
+<text x="60" y="232" class="t t-m" style="font-size:11px" text-anchor="middle">de cada HSM</text>
+</svg></div><figcaption><b>El PIN de la compra, salto por salto.</b> El terminal cifra con su clave; en cada estación un HSM traduce a la clave del siguiente tramo; al final, el HSM del procesador descifra y verifica, sin mostrar nada.</figcaption></figure><div class="prose"><p>Al final del camino, el HSM de Procesadora Ejemplo <b>verifica</b> el PIN contra un valor de referencia que se calculó cuando se emitió la tarjeta (no se guarda el PIN) y contesta solo sí o no.</p></div><div class="lab" id="21-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>El PIN viaja: arma el bloque y síguelo hasta el emisor</h3></div><p class="hint">Escribe un PIN de prueba y un número de tarjeta, mira cómo se arma el bloque ISO 0 y avanza de salto en salto. Las claves son de prueba, obvias a propósito. No escribas nunca un PIN ni una tarjeta reales.</p><style>
+[id="21-lab-1"] .bk21a-ent{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+[id="21-lab-1"] .bk21a-ent label{display:grid;gap:3px;font:600 .82rem var(--f-display);color:var(--muted)}
+[id="21-lab-1"] .bk21a-ent input,[id="21-lab-1"] .bk21a-ent select{font:500 .95rem var(--f-mono);padding:6px 8px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);width:100%;min-width:0}
+[id="21-lab-1"] .bk21a-bloque{font:500 .82rem var(--f-mono);border:1px solid var(--line);border-radius:8px;background:var(--card);padding:8px 10px;overflow-wrap:anywhere}
+[id="21-lab-1"] .bk21a-est{display:grid;gap:6px}
+[id="21-lab-1"] .bk21a-s{border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);display:grid;gap:3px;opacity:.45}
+[id="21-lab-1"] .bk21a-s.on{opacity:1;background:var(--card);border-color:var(--accent)}
+[id="21-lab-1"] .bk21a-s b{font:700 .9rem var(--f-display)}
+[id="21-lab-1"] .bk21a-s span{font:500 .8rem var(--f-mono);overflow-wrap:anywhere}
+[id="21-lab-1"] .bk21a-hsm{border:1.5px dashed var(--good);border-radius:6px;padding:4px 8px}
+[id="21-lab-1"] .bk21a-chk{display:flex;gap:8px;align-items:center;font:500 .88rem var(--f-display)}
+</style>
+<div class="bk21a-ent">
+  <label>PIN de prueba (4 a 6 dígitos)<input id="bk21a-pin" inputmode="numeric" maxlength="6" value="1234"></label>
+  <label>Número de tarjeta de prueba<input id="bk21a-tar" inputmode="numeric" maxlength="23" value="4555 0110 5862 2208" list="bk21a-lista"></label>
+  <datalist id="bk21a-lista"><option value="4555 0110 5862 2208">Débito de Patricia</option><option value="4555 0113 5698 4417">Crédito de Patricia</option></datalist>
+</div>
+<div class="bk21a-bloque" id="bk21a-arm" aria-live="polite"></div>
+<label class="bk21a-chk"><input type="checkbox" id="bk21a-mal"> La red internacional usa una clave equivocada</label>
+<div class="btns">
+  <button type="button" id="bk21a-sig" class="primary">Siguiente salto ▶</button>
+  <button type="button" id="bk21a-rei">Volver al teclado</button>
+</div>
+<div class="bk21a-est" id="bk21a-est"></div>
+<div class="readout texto" id="bk21a-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Arma y cifra un bloque de PIN formato 0 con Python</h3></div><p>Vas a construir el bloque de PIN de una tarjeta de prueba y cifrarlo con una clave de prueba usando la biblioteca de código abierto <code>cryptography</code>. Usa solo estos datos ficticios.</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>python -m venv venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>venv\Scripts\python -m pip install cryptography</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m venv venv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>venv/bin/python -m pip install cryptography</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Crea <code>pin.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">from cryptography.hazmat.decrepit.ciphers.algorithms import TripleDES</span>
+<span class="ln">from cryptography.hazmat.primitives.ciphers import Cipher, modes</span>
+<span class="ln"></span>
+<span class="ln">CLAVE = bytes.fromhex("0123456789ABCDEFFEDCBA9876543210")  # clave de prueba</span>
+<span class="ln"></span>
+<span class="ln">def bloque(pin, tarjeta):</span>
+<span class="ln">    campo_pin = ("0" + format(len(pin), "X") + pin).ljust(16, "F")</span>
+<span class="ln">    campo_tarjeta = "0000" + tarjeta[:-1][-12:]</span>
+<span class="ln">    a, b = bytes.fromhex(campo_pin), bytes.fromhex(campo_tarjeta)</span>
+<span class="ln">    return bytes(x ^ y for x, y in zip(a, b))</span>
+<span class="ln"></span>
+<span class="ln">def cifrar(datos):</span>
+<span class="ln">    c = Cipher(TripleDES(CLAVE + CLAVE[:8]), modes.ECB()).encryptor()</span>
+<span class="ln">    return c.update(datos).hex().upper()</span>
+<span class="ln"></span>
+<span class="ln">for tarjeta in ["4555011058622208", "4555011356984417"]:</span>
+<span class="ln">    b = bloque("1234", tarjeta)</span>
+<span class="ln">    print(tarjeta, "claro", b.hex().upper(), "cifrado", cifrar(b))</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>venv\Scripts\python pin.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>venv/bin/python pin.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> el PIN es el mismo (<code>1234</code>) y la clave también, pero cada tarjeta da un bloque en claro y un cifrado distintos. Por eso quien robe una base de bloques cifrados no puede adivinar quiénes comparten PIN. Cambia el PIN por <code>4321</code> y compara. El modo usado aquí (cifrar un solo bloque de 8 bytes) es el que usan estos formatos; no lo uses para cifrar datos largos. Las claves escritas en el código son solo para la práctica: en un sistema real viven en un HSM.</p></div></section>
+<section><h2>La jerarquía de claves: clave maestra, claves de zona, de terminal y de trabajo</h2><div class="prose"><p>Un banco maneja miles de claves. Si cada una fuera secreto aparte, sería inmanejable, así que se organizan en <b>jerarquía</b>: unas protegen a otras.</p><div class="tbl"><table><thead><tr><th>Clave</th><th>Sigla habitual</th><th>Para qué sirve</th></tr></thead><tbody><tr><td>Clave maestra local</td><td><b>LMK</b> (<i>Local Master Key</i>)</td><td>Vive solo en el HSM; cifra todas las demás que se guardan fuera de él</td></tr><tr><td>Clave maestra de zona</td><td><b>ZMK</b> (<i>Zone Master Key</i>)</td><td>Protege el intercambio de claves entre dos organizaciones; se carga por componentes en una ceremonia</td></tr><tr><td>Clave de PIN de zona</td><td><b>ZPK</b> (<i>Zone PIN Key</i>)</td><td>Cifra los bloques de PIN entre dos estaciones</td></tr><tr><td>Clave maestra de terminal</td><td><b>TMK</b> (<i>Terminal Master Key</i>)</td><td>Protege las claves que se envían a un terminal o cajero</td></tr><tr><td>Clave de derivación base</td><td><b>BDK</b> (<i>Base Derivation Key</i>)</td><td>De ella salen las claves de los terminales con DUKPT</td></tr><tr><td>Claves maestras del emisor</td><td><b>IMK</b> (<i>Issuer Master Keys</i>)</td><td>De ellas salen las claves de cada tarjeta con chip</td></tr></tbody></table></div><p>Las de zona de PIN y las de cada sesión son <b>claves de trabajo</b> (<i>working keys</i>): las que cifran los datos del día.</p></div><figure class="fig fig-arquitectura" id="21-diagrama-4"><div class="lienzo"><svg viewBox="0 0 600 340" role="img" aria-label="Jerarquía de claves. La clave maestra local vive en el HSM y protege las claves de zona, que llevan PIN entre organizaciones; las claves de terminal y de derivación para terminales; y las claves maestras del emisor para las tarjetas.">
+<defs><marker id="bk21d-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="170" y="10" width="260" height="58" rx="8" class="d-sis"/>
+<text x="300.0" y="35.0" class="t t-b" style="font-size:13px" text-anchor="middle">LMK: clave maestra local</text>
+<text x="300.0" y="52.0" class="t" style="font-size:12px" text-anchor="middle">solo dentro del HSM</text>
+<rect x="8" y="130" width="188" height="58" rx="8" class="c-enl"/>
+<text x="102.0" y="155.1" class="t t-b" style="font-size:13px" text-anchor="middle">Zona</text>
+<text x="102.0" y="172.1" class="t" style="font-size:12px" text-anchor="middle">ZMK y ZPK</text>
+<line x1="300" y1="70" x2="102" y2="128" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21d-muted)"/>
+<rect x="206" y="130" width="188" height="58" rx="8" class="c-apl"/>
+<text x="300.0" y="155.1" class="t t-b" style="font-size:13px" text-anchor="middle">Terminales</text>
+<text x="300.0" y="172.1" class="t" style="font-size:12px" text-anchor="middle">TMK y BDK</text>
+<line x1="300" y1="70" x2="300" y2="128" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21d-muted)"/>
+<rect x="404" y="130" width="188" height="58" rx="8" class="c-red"/>
+<text x="498.0" y="155.1" class="t t-b" style="font-size:13px" text-anchor="middle">Tarjetas</text>
+<text x="498.0" y="172.1" class="t" style="font-size:12px" text-anchor="middle">IMK del emisor</text>
+<line x1="300" y1="70" x2="498" y2="128" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21d-muted)"/>
+<rect x="8" y="240" width="188" height="60" rx="8" class="caja"/>
+<text x="102.0" y="266.2" class="t t-b" style="font-size:12px" text-anchor="middle">Entre organizaciones</text>
+<text x="102.0" y="282.2" class="t" style="font-size:11px" text-anchor="middle">red internacional ↔ procesador</text>
+<line x1="102" y1="190" x2="102" y2="238" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21d-muted)"/>
+<rect x="206" y="240" width="188" height="60" rx="8" class="caja"/>
+<text x="300.0" y="266.2" class="t t-b" style="font-size:12px" text-anchor="middle">Hacia cada aparato</text>
+<text x="300.0" y="282.2" class="t" style="font-size:11px" text-anchor="middle">terminales y cajeros</text>
+<line x1="300" y1="190" x2="300" y2="238" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21d-muted)"/>
+<rect x="404" y="240" width="188" height="60" rx="8" class="caja"/>
+<text x="498.0" y="266.2" class="t t-b" style="font-size:12px" text-anchor="middle">Hacia cada tarjeta</text>
+<text x="498.0" y="282.2" class="t" style="font-size:11px" text-anchor="middle">una clave por chip</text>
+<line x1="498" y1="190" x2="498" y2="238" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21d-muted)"/>
+<text x="300" y="330" class="t t-m" style="font-size:12px" text-anchor="middle">Cada clave tiene un solo uso y se rota.</text>
+</svg></div><figcaption><b>La jerarquía.</b> Arriba, la clave maestra que solo existe dentro del HSM. Abajo, las claves que protege: las de zona para hablar con otros, las de terminal y de derivación, y las del emisor para las tarjetas. Cada una tiene un solo uso.</figcaption></figure><div class="prose"><p>Dos reglas que no se negocian: <b>una clave, un propósito</b> (la que cifra PIN no cifra datos ni firma) y las claves <b>rotan</b> (se cambian) según un calendario o cuando hay sospecha. Cuando Banco Ejemplo se conecta con un tercero, ambos acuerdan una ZMK en una ceremonia: eso pasó, por ejemplo, cuando la red internacional y Procesadora Ejemplo abrieron su canal.</p></div><div class="lab" id="21-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La ceremonia de claves</h3></div><p class="hint">Tres custodios cargan sus componentes de prueba en un HSM simulado. Carga uno por uno, comprueba el valor de verificación y luego quita a un custodio.</p><style>
+[id="21-lab-3"] .bk21c-cust{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:10px}
+[id="21-lab-3"] .bk21c-c{border:1px solid var(--line);border-radius:8px;padding:10px;background:var(--card);display:grid;gap:6px}
+[id="21-lab-3"] .bk21c-c.on{border-color:var(--good);box-shadow:0 0 0 1px var(--good)}
+[id="21-lab-3"] .bk21c-c.fuera{opacity:.45}
+[id="21-lab-3"] .bk21c-c h4{margin:0;font:700 .9rem var(--f-display)}
+[id="21-lab-3"] .bk21c-sobre{font:500 .78rem var(--f-mono);overflow-wrap:anywhere;color:var(--muted)}
+[id="21-lab-3"] .bk21c-hsm{border:2px solid var(--line);border-radius:10px;padding:12px;display:grid;gap:8px;background:var(--paper)}
+[id="21-lab-3"] .bk21c-ranuras{display:flex;gap:8px;flex-wrap:wrap}
+[id="21-lab-3"] .bk21c-ranuras i{font:600 .8rem var(--f-mono);font-style:normal;border:1px dashed var(--line);border-radius:6px;padding:6px 10px}
+[id="21-lab-3"] .bk21c-ranuras i.llena{border-style:solid;border-color:var(--good);color:var(--good)}
+[id="21-lab-3"] .bk21c-chk{display:flex;gap:8px;align-items:center;font:500 .88rem var(--f-display)}
+</style>
+<label class="bk21c-chk"><input type="checkbox" id="bk21c-falta"> El custodio 3 no llegó a la ceremonia</label>
+<div class="bk21c-cust" id="bk21c-cust"></div>
+<div class="bk21c-hsm"><b>Módulo de seguridad (simulado)</b><div class="bk21c-ranuras" id="bk21c-ran"></div>
+<div class="btns"><button type="button" id="bk21c-formar" class="primary">Formar la clave</button><button type="button" id="bk21c-dos">¿Y si se forma con lo que hay?</button><button type="button" id="bk21c-rei">Vaciar el módulo</button></div></div>
+<div class="readout texto" id="bk21c-out" aria-live="polite"></div></div></section>
+<section><h2>DUKPT: una clave distinta para cada transacción del terminal</h2><div class="prose"><p>Si el terminal del supermercado cifrara todos los PIN con la misma clave, robarla abriría todas las compras pasadas y futuras. <b>DUKPT</b> (<i>Derived Unique Key Per Transaction</i>, clave única derivada por transacción), de la norma <b>ANSI X9.24</b> (<i>American National Standards Institute</i>, instituto de normas de Estados Unidos), lo evita:</p><ul><li>En una ceremonia segura, a cada terminal se le inyecta una <b>clave inicial</b> (<b>IPEK</b>, <i>Initial PIN Encryption Key</i>) derivada de la <b>BDK</b> y de un número propio del terminal. La BDK nunca llega al terminal.</li><li>El terminal calcula a partir de ella una clave nueva por cada operación y destruye las que ya usó.</li><li>Junto al bloque cifrado envía el <b>KSN</b> (<i>Key Serial Number</i>, número de serie de la clave): dice qué terminal es y qué número de operación lleva.</li><li>El HSM del adquirente, que tiene la BDK, repite la derivación a partir del KSN y llega a la misma clave.</li></ul></div><figure class="fig fig-flujo" id="21-diagrama-5"><div class="lienzo"><svg viewBox="0 0 620 340" role="img" aria-label="DUKPT: de la clave de derivación base y el número del terminal sale la clave inicial, que se inyecta al terminal; de ella se deriva una clave por operación según el contador del KSN. El HSM del adquirente repite la derivación con la BDK y el KSN recibido y llega a la misma clave.">
+<defs><marker id="bk21e-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk21e-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="14" y="14" width="200" height="56" rx="8" class="d-sis"/>
+<text x="114.0" y="38.0" class="t t-b" style="font-size:13px" text-anchor="middle">BDK</text>
+<text x="114.0" y="55.0" class="t" style="font-size:12px" text-anchor="middle">solo en el HSM</text>
+<rect x="14" y="120" width="200" height="56" rx="8" class="c-apl"/>
+<text x="114.0" y="144.1" class="t t-b" style="font-size:13px" text-anchor="middle">Clave inicial (IPEK)</text>
+<text x="114.0" y="161.1" class="t" style="font-size:12px" text-anchor="middle">una por terminal</text>
+<line x1="114" y1="72" x2="114" y2="118" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21e-muted)"/>
+<text x="122" y="100" class="t t-m" style="font-size:11px">+ número del terminal</text>
+<rect x="262" y="120" width="156" height="56" rx="8" class="caja"/>
+<text x="340.0" y="144.1" class="t t-b" style="font-size:13px" text-anchor="middle">Terminal</text>
+<text x="340.0" y="161.1" class="t" style="font-size:12px" text-anchor="middle">destruye lo usado</text>
+<line x1="216" y1="148" x2="260" y2="148" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21e-muted)"/>
+<rect x="262" y="206" width="156" height="34" rx="8" class="caja"/>
+<text x="340.0" y="227.2" class="t t-b" style="font-size:12px" text-anchor="middle">clave de la compra 1</text>
+<line x1="340" y1="178" x2="340" y2="205" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21e-muted)"/>
+<rect x="262" y="250" width="156" height="34" rx="8" class="caja"/>
+<text x="340.0" y="271.2" class="t t-b" style="font-size:12px" text-anchor="middle">clave de la compra 2</text>
+<line x1="340" y1="241" x2="340" y2="249" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21e-muted)"/>
+<rect x="262" y="294" width="156" height="34" rx="8" class="caja"/>
+<text x="340.0" y="315.2" class="t t-b" style="font-size:12px" text-anchor="middle">clave de la compra 3</text>
+<line x1="340" y1="285" x2="340" y2="293" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21e-muted)"/>
+<rect x="456" y="120" width="156" height="150" rx="8" class="d-sis"/>
+<text x="534.0" y="165.6" class="t t-b" style="font-size:13px" text-anchor="middle">HSM del</text>
+<text x="534.0" y="182.6" class="t" style="font-size:12px" text-anchor="middle">adquirente</text>
+<text x="534.0" y="199.6" class="t" style="font-size:12px" text-anchor="middle">recibe KSN y bloque</text>
+<text x="534.0" y="216.6" class="t" style="font-size:12px" text-anchor="middle">con la BDK repite</text>
+<text x="534.0" y="233.6" class="t" style="font-size:12px" text-anchor="middle">la derivación</text>
+<line x1="420" y1="223" x2="454" y2="223" class="ln" style="stroke:var(--c-apl);stroke-width:3" marker-end="url(#bk21e-apl)"/>
+<text x="437" y="212" class="t t-b" style="font-size:12px;fill:var(--c-apl)" text-anchor="middle">KSN</text>
+</svg></div><figcaption><b>Cómo nace cada clave.</b> De la clave de derivación base y el identificador del terminal sale la clave inicial; de ella, una clave por operación según el contador. El HSM del adquirente repite el camino con el KSN que viaja en cada mensaje.</figcaption></figure><div class="prose"><p>Hay una versión para TDEA y otra para AES (ANSI X9.24-3). Con la versión clásica un terminal alcanza para más de un millón de operaciones; cuando se acaban, se le inyecta una clave nueva.</p></div><div class="lab" id="21-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>DUKPT: una clave por compra, y qué pasa si roban una</h3></div><p class="hint">Haz compras en el terminal y mira cómo cambian el KSN, la clave y el bloque cifrado. Después elige qué le robarías al sistema y prueba qué operaciones puede abrir el ladrón.</p><style>
+[id="21-lab-2"] .bk21b-t{overflow-x:auto}
+[id="21-lab-2"] table{border-collapse:collapse;width:100%;font:500 .76rem var(--f-mono);min-width:520px}
+[id="21-lab-2"] td,[id="21-lab-2"] th{padding:4px 6px;text-align:left}
+[id="21-lab-2"] tr.bk21b-abre td{background:var(--warm-soft);color:var(--warm);font-weight:700}
+[id="21-lab-2"] .bk21b-sel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+[id="21-lab-2"] .bk21b-sel label{display:grid;gap:3px;font:600 .82rem var(--f-display);color:var(--muted)}
+</style>
+<div class="btns">
+  <button type="button" id="bk21b-comprar" class="primary">Hacer una compra</button>
+  <button type="button" id="bk21b-diez">Completar 10 compras</button>
+  <button type="button" id="bk21b-rei">Reiniciar</button>
+</div>
+<div class="bk21b-t"><table><thead><tr><th>Compra</th><th>KSN</th><th>Clave de la operación</th><th>PIN cifrado</th><th id="bk21b-th">¿La abre?</th></tr></thead><tbody id="bk21b-body"></tbody></table></div>
+<div class="bk21b-sel">
+  <label>¿Qué le robas al sistema?<select id="bk21b-robo">
+    <option value="op">La clave de una compra</option>
+    <option value="ipek">La clave inicial del terminal de la caja</option>
+    <option value="bdk">La clave de derivación base (BDK)</option>
+    <option value="fija">La clave fija de un sistema sin DUKPT</option>
+  </select></label>
+  <label>¿De qué compra?<select id="bk21b-cual"></select></label>
+</div>
+<div class="btns"><button type="button" id="bk21b-abrir">Intentar abrir</button></div>
+<div class="readout texto" id="bk21b-out" aria-live="polite"></div></div></section>
+<section><h2>Bloques de clave TR-31: la clave viaja con su uso escrito y sellado</h2><div class="prose"><p>Cifrar una clave no basta. Si una clave de PIN cifrada se hace pasar por una clave para datos, un sistema descuidado podría usarla para descifrar lo que no debe. La solución es el <b>bloque de clave</b> (<i>key block</i>), conocido por el informe técnico <b>TR-31</b> y hoy normalizado como <b>ANSI X9.143</b>: la clave cifrada viaja con una <b>cabecera en texto legible</b> que dice para qué sirve, y todo (cabecera y clave) queda <b>sellado</b> con un código de autenticación. Cambiar una letra de la cabecera rompe el sello.</p><p>Una cabecera de ejemplo para una clave de PIN AES de 128 bits es <code>D0112P0AE00E0000</code>:</p><div class="tbl"><table><thead><tr><th>Posiciones</th><th>Valor</th><th>Significado</th></tr></thead><tbody><tr><td>1</td><td><code>D</code></td><td>Versión del bloque: protegido con AES</td></tr><tr><td>2 a 5</td><td><code>0112</code></td><td>Longitud total: 112 caracteres</td></tr><tr><td>6 y 7</td><td><code>P0</code></td><td>Uso: cifrado de PIN</td></tr><tr><td>8</td><td><code>A</code></td><td>Algoritmo: AES</td></tr><tr><td>9</td><td><code>E</code></td><td>Modo: solo cifrar</td></tr><tr><td>10 y 11</td><td><code>00</code></td><td>Versión de la clave</td></tr><tr><td>12</td><td><code>E</code></td><td>Exportabilidad: puede exportarse bajo otra clave</td></tr><tr><td>13 y 14</td><td><code>00</code></td><td>Sin bloques opcionales</td></tr><tr><td>15 y 16</td><td><code>00</code></td><td>Reservado</td></tr></tbody></table></div><p>Después de la cabecera van 64 caracteres de clave cifrada (con su longitud y relleno) y 32 del sello. El PCI SSC fijó la obligación de usar bloques de clave por fases: conexiones internas desde junio de 2019, conexiones con las redes desde enero de 2023 y comercios, terminales y cajeros desde enero de 2025.</p></div></section>
+<section><h2>Criptogramas EMV ARQC y ARPC: la tarjeta prueba que es ella y el emisor le contesta</h2><div class="prose"><p>El chip de la tarjeta <b>EMV</b> (por las empresas que crearon la norma: Europay, Mastercard y Visa) tiene una clave propia, derivada de la clave maestra del emisor. Nadie puede copiarla desde fuera. En cada compra, el chip la usa para calcular un <b>criptograma</b>: un código que solo se puede obtener con esa clave y esos datos.</p><ol class="steps"><li><span>El terminal le entrega al chip los datos de la compra: importe, moneda, país, fecha, un número al azar y los resultados de sus propios controles.</span></li><li><span>El chip suma su <b>contador de transacciones</b> (<b>ATC</b>, <i>Application Transaction Counter</i>) y calcula el <b>ARQC</b> (<i>Authorisation Request Cryptogram</i>, criptograma de petición de autorización).</span></li><li><span>El ARQC viaja en el mensaje de autorización (el campo 55 de <a href="13-iso-8583.html">ISO 8583</a>, etiqueta 9F26).</span></li><li><span>El HSM del emisor (o de su procesador) calcula el mismo código y lo compara. Si coincide, la tarjeta es auténtica y los datos no fueron alterados.</span></li><li><span>El emisor contesta con el <b>ARPC</b> (<i>Authorisation Response Cryptogram</i>, criptograma de respuesta), calculado a partir del ARQC y de su código de respuesta. El chip lo comprueba y sabe que habla con su emisor de verdad.</span></li></ol></div><figure class="fig fig-flujo" id="21-diagrama-6"><div class="lienzo"><svg viewBox="0 0 620 360" role="img" aria-label="Diálogo del criptograma EMV. El terminal entrega importe y número al azar a la tarjeta; la tarjeta calcula el ARQC con su contador; el ARQC viaja en el campo 55 al emisor; su HSM lo verifica y responde con el ARPC, que la tarjeta comprueba.">
+<defs><marker id="bk21f-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk21f-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk21f-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20" y="10" width="150" height="44" rx="8" class="d-casa"/>
+<text x="95.0" y="36.5" class="t t-b" style="font-size:13px" text-anchor="middle">Tarjeta (chip)</text>
+<line x1="95" y1="54" x2="95" y2="345" class="vida"/>
+<rect x="235" y="10" width="150" height="44" rx="8" class="caja"/>
+<text x="310.0" y="36.5" class="t t-b" style="font-size:13px" text-anchor="middle">Terminal y red</text>
+<line x1="310" y1="54" x2="310" y2="345" class="vida"/>
+<rect x="450" y="10" width="150" height="44" rx="8" class="d-sis"/>
+<text x="525.0" y="36.5" class="t t-b" style="font-size:13px" text-anchor="middle">Emisor (HSM)</text>
+<line x1="525" y1="54" x2="525" y2="345" class="vida"/>
+<line x1="310" y1="94" x2="95" y2="94" class="ln" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk21f-muted)"/>
+<text x="202.5" y="87" class="t" style="font-size:12px;fill:var(--muted)" text-anchor="middle">importe, moneda, número al azar</text>
+<text x="95" y="124" class="t t-b" style="font-size:12px" text-anchor="middle">calcula ARQC</text>
+<text x="95" y="140" class="t" style="font-size:11px" text-anchor="middle">con su ATC</text>
+<line x1="95" y1="176" x2="310" y2="176" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk21f-apl)"/>
+<text x="202.5" y="169" class="t" style="font-size:12px;fill:var(--c-apl)" text-anchor="middle">ARQC (etiqueta 9F26)</text>
+<line x1="310" y1="204" x2="525" y2="204" class="ln" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk21f-apl)"/>
+<text x="417.5" y="197" class="t" style="font-size:12px;fill:var(--c-apl)" text-anchor="middle">mensaje de autorización, campo 55</text>
+<text x="525" y="234" class="t t-b" style="font-size:12px" text-anchor="middle">verifica ARQC</text>
+<text x="525" y="250" class="t" style="font-size:11px" text-anchor="middle">calcula ARPC</text>
+<line x1="525" y1="280" x2="310" y2="280" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#bk21f-enl)"/>
+<text x="417.5" y="273" class="t" style="font-size:12px;fill:var(--c-enl)" text-anchor="middle">respuesta y ARPC</text>
+<line x1="310" y1="308" x2="95" y2="308" class="ln" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#bk21f-enl)"/>
+<text x="202.5" y="301" class="t" style="font-size:12px;fill:var(--c-enl)" text-anchor="middle">ARPC</text>
+<text x="95" y="336" class="t t-b" style="font-size:12px" text-anchor="middle">comprueba ARPC</text>
+</svg></div><figcaption><b>El diálogo del criptograma.</b> La tarjeta firma la compra con el ARQC, el emisor la verifica y devuelve el ARPC. El importe va dentro: si alguien lo cambia en el camino, el código deja de coincidir.</figcaption></figure><div class="prose"><p>Como el contador sube en cada compra, repetir un mensaje viejo no sirve: el emisor lo nota. Por eso clonar la banda magnética de una tarjeta era fácil y falsificar su chip no lo es. El flujo de la compra en el terminal se sigue en <a href="15-puntos-de-venta.html">Puntos de venta</a>.</p></div></section>
+<section><h2>Tokenización y cifrado punto a punto (P2PE): que el número de la tarjeta no exista donde no hace falta</h2><div class="prose"><p>La mejor forma de proteger un número de tarjeta (<b>PAN</b>, <i>Primary Account Number</i>, número principal de cuenta) es no tenerlo. Hay dos caminos, que se complementan:</p><ul><li><b>Tokenización</b> (<i>tokenisation</i>): se cambia el PAN por un número sustituto, el <b>token</b>, que solo tiene valor en un contexto concreto (un comercio, un teléfono, un tipo de operación). Cuando Patricia guarda la 4417 en la billetera del teléfono, el aparato recibe un token, no su número. Si lo roban, no sirve en otro lado. <b>EMVCo</b> (la organización que mantiene las normas EMV) publica el marco técnico de la tokenización de pagos.</li><li><b>Cifrado punto a punto</b> (<b>P2PE</b>, <i>Point-to-Point Encryption</i>): el terminal cifra los datos de la tarjeta apenas los lee y solo un HSM en el otro extremo los puede abrir. Entre medio, la caja, el servidor del comercio y la red solo ven ruido. El PCI SSC tiene una norma para certificar soluciones P2PE.</li></ul><p>Ambas reducen el <b>alcance</b> de las auditorías, como verás en <a href="22-estandares-de-seguridad.html">Estándares de seguridad</a>: un sistema que nunca ve el PAN tiene menos que demostrar.</p></div><div class="caso"><b>Un caso real</b><p>Un adquirente de la región revisó su plataforma y encontró una clave de PIN de zona con el mismo valor en el ambiente de pruebas y en el de producción, porque alguien la copió «para que todo funcionara». No hubo robo, pero el hallazgo obligó a rotar claves con todas las redes conectadas. La lección: las claves de prueba deben ser obvias y distintas de las reales, y nadie debe poder ver el valor de una clave de producción.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en atención, nunca pidas el PIN a un cliente, ni él debe decírtelo: ningún sistema legítimo lo necesita. Si trabajas en tecnología, pregunta de cada integración dónde se cifra, dónde se descifra, quién custodia la clave y qué hace si falla el HSM. Si trabajas en riesgo, pide el acta de las ceremonias y el calendario de rotación.</p></div><div class="prose"><p><b>Lo que te llevas:</b> las claves se guardan en <i>hardware</i>, se reparten entre personas y se usan solo para lo que dicen: el PIN nunca anda en claro.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre control dual y conocimiento dividido?</summary><p>El control dual exige que actúen al menos dos personas; el conocimiento dividido reparte el secreto en partes para que ninguna lo conozca entero.</p></details><details><summary>¿Por qué el bloque de PIN formato 0 usa el número de la tarjeta?</summary><p>Para que el mismo PIN dé bloques distintos en tarjetas distintas y no se pueda saber quién comparte PIN.</p></details><details><summary>¿Qué es la traducción de PIN?</summary><p>Descifrar el bloque con la clave de un tramo y volver a cifrarlo con la del siguiente, dentro del HSM, sin que salga en claro.</p></details><details><summary>Si roban la clave de una transacción cifrada con DUKPT, ¿qué pueden abrir?</summary><p>No abre las operaciones anteriores ni las de otros terminales. En la versión clásica, de algunas claves cuelgan las de ciertas compras posteriores del mismo terminal, así que se trata como un incidente.</p></details><details><summary>¿Qué aporta un bloque de clave TR-31?</summary><p>Que la clave viaja con su uso escrito y sellado, así no puede usarse para otra cosa sin que se note.</p></details><details><summary>¿Para qué sirve el ARQC?</summary><p>Para que el emisor compruebe que la tarjeta es auténtica y que los datos de la compra no cambiaron.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué significan los niveles de FIPS 140-3 y qué cambia entre ellos?<small>Pista: busca «FIPS 140-3 security levels».</small></li><li>¿Qué es un HSM en la nube y en qué se diferencia de uno propio para custodiar claves de pagos?<small>Pista: busca «cloud HSM payment».</small></li><li>¿Qué es la computación cuántica y por qué preocupa a quien guarda claves por muchos años?<small>Pista: busca «post-quantum cryptography NIST».</small></li><li>¿Cómo se protege el PIN en un pago sin contacto con el teléfono?<small>Pista: busca «CDCVM mobile wallet».</small></li><li>¿Qué es un ataque de canal lateral y por qué un terminal de pagos debe resistirlo?<small>Pista: busca «side-channel attack smartcard».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://listings.pcisecuritystandards.org/documents/Implementing_ISO_Format_4_PIN_Blocks_Information_Supplement.pdf" target="_blank" rel="noopener">PCI SSC: cómo implementar bloques de PIN ISO formato 4 (en inglés) <small>norma</small></a><a class="vid" href="https://www.pcisecuritystandards.org/wp-content/uploads/2020/07/Key-Block-Implementation-Revision-Bulletin-FINAL.pdf" target="_blank" rel="noopener">PCI SSC: fechas de los bloques de clave (en inglés) <small>norma</small></a><a class="vid" href="https://csrc.nist.gov/pubs/sp/800/131/a/r2/final" target="_blank" rel="noopener">NIST SP 800-131A Rev. 2: transición de algoritmos y claves (en inglés) <small>norma</small></a><a class="vid" href="https://csrc.nist.gov/pubs/sp/800/57/pt1/r5/final" target="_blank" rel="noopener">NIST SP 800-57: gestión de claves (en inglés) <small>referencia</small></a><a class="vid" href="https://csrc.nist.gov/pubs/fips/140-3/final" target="_blank" rel="noopener">NIST FIPS 140-3: requisitos para módulos criptográficos (en inglés) <small>norma</small></a><a class="vid" href="https://www.emvco.com/emv-technologies/payment-tokenisation/" target="_blank" rel="noopener">EMVCo: tokenización de pagos (en inglés) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // DES y 3DES (solo para datos de prueba): bloques de 8 bytes en BigInt
+  const T=s=>s.split(' ').map(Number);
+  const IP=T('58 50 42 34 26 18 10 2 60 52 44 36 28 20 12 4 62 54 46 38 30 22 14 6 64 56 48 40 32 24 16 8 57 49 41 33 25 17 9 1 59 51 43 35 27 19 11 3 61 53 45 37 29 21 13 5 63 55 47 39 31 23 15 7');
+  const E=T('32 1 2 3 4 5 4 5 6 7 8 9 8 9 10 11 12 13 12 13 14 15 16 17 16 17 18 19 20 21 20 21 22 23 24 25 24 25 26 27 28 29 28 29 30 31 32 1');
+  const P=T('16 7 20 21 29 12 28 17 1 15 23 26 5 18 31 10 2 8 24 14 32 27 3 9 19 13 30 6 22 11 4 25');
+  const PC1=T('57 49 41 33 25 17 9 1 58 50 42 34 26 18 10 2 59 51 43 35 27 19 11 3 60 52 44 36 63 55 47 39 31 23 15 7 62 54 46 38 30 22 14 6 61 53 45 37 29 21 13 5 28 20 12 4');
+  const PC2=T('14 17 11 24 1 5 3 28 15 6 21 10 23 19 12 4 26 8 16 7 27 20 13 2 41 52 31 37 47 55 30 40 51 45 33 48 44 49 39 56 34 53 46 42 50 36 29 32');
+  const SH=[1,1,2,2,2,2,2,2,1,2,2,2,2,2,2,1];
+  const SB=['e4d12fb83a6c5907 0f74e2d1a6cb9538 41e8d62bfc973a50 fc8249175b3ea06d','f18e6b34972dc05a 3d47f28ec01a69b5 0e7ba4d158c6932f d8a13f42b67c05e9','a09e63f51dc7b428 d709346a285ecbf1 d6498f30b12c5ae7 1ad069874fe3b52c','7de3069a1285bc4f d8b56f03472c1ae9 a690cb7df13e5284 3f06a1d8945bc72e','2c417ab6853fd0e9 eb2c47d150fa3986 421bad78f9c5630e b8c71e2d6f09a453','c1af92680d34e75b af427c9561de0b38 9ef528c3704a1db6 432c95fabe17608d','4b2ef08d3c975a61 d0b7491ae35c2f86 14bdc37eaf680592 6bd814a7950fe23c','d2846fb1a93e50c7 1fd8a374c56b0e92 7b419ce206adf358 21e74a8dfc90356b'].map(s=>s.replace(/ /g,''));
+  const FP=IP.map((_,i)=>IP.indexOf(i+1)+1);
+  const perm=(v,n,t)=>{let r=0n;for(const b of t)r=(r<<1n)|((v>>BigInt(n-b))&1n);return r;};
+  function subk(k){let v=perm(k,64,PC1),c=v>>28n,d=v&0xfffffffn;return SH.map(s=>{const S=BigInt(s);c=((c<<S)|(c>>(28n-S)))&0xfffffffn;d=((d<<S)|(d>>(28n-S)))&0xfffffffn;return perm((c<<28n)|d,56,PC2);});}
+  function des(block,key,dec){const ks=subk(key);if(dec)ks.reverse();let v=perm(block,64,IP),L=v>>32n,R=v&0xffffffffn;
+    for(const k of ks){const x=perm(R,32,E)^k;let o=0n;for(let i=0;i<8;i++){const s=Number((x>>BigInt(42-6*i))&63n);const row=((s>>4)&2)|(s&1),col=(s>>1)&15;o=(o<<4n)|BigInt(parseInt(SB[i][row*16+col],16));}
+      const f=perm(o,32,P);const n=L^f;L=R;R=n;}
+    return perm((R<<32n)|L,64,FP);}
+  const hx=(v,n)=>v.toString(16).toUpperCase().padStart(n||16,'0');
+  const big=h=>BigInt('0x'+h);
+  // k: 32 hex (clave de dos mitades, K1 K2 K1)
+  const enc3=(k,b)=>{const a=big(k.slice(0,16)),c=big(k.slice(16,32));return des(des(des(b,a,false),c,true),a,false);};
+  const dec3=(k,b)=>{const a=big(k.slice(0,16)),c=big(k.slice(16,32));return des(des(des(b,a,true),c,false),a,true);};
+  const K0='0123456789ABCDEFFEDCBA9876543210',K1='11111111111111112222222222222222',K2='33333333333333334444444444444444';
+  const MALA='55555555555555556666666666666666';
+  const PIN_REF='1234';
+  let paso=0;
+  const panF=p=>'0000'+p.slice(0,-1).slice(-12);
+  const xor=(a,b)=>big(a)^big(b);
+  const corta=k=>k.slice(0,8)+'…';
+  function draw(){
+    const pin=$('#bk21a-pin').value,pan=$('#bk21a-tar').value.replace(/\s/g,''),mal=$('#bk21a-mal').checked;
+    const arm=$('#bk21a-arm');
+    if(!/^\d{4,6}$/.test(pin)||!/^\d{13,19}$/.test(pan)){arm.innerHTML='<span class="bk21a-aviso">Escribe un PIN de prueba de 4 a 6 dígitos y un número de tarjeta de 13 a 19 dígitos.</span>';$('#bk21a-est').innerHTML='';$('#bk21a-out').textContent='Faltan datos válidos.';$('#bk21a-sig').disabled=true;return;}
+    const fp=('0'+pin.length.toString(16)+pin).padEnd(16,'F').toUpperCase(),ft=panF(pan),claro=xor(fp,ft);
+    arm.innerHTML='campo del PIN&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; '+fp+'<br>XOR campo tarjeta&nbsp; '+ft+'<br>bloque en claro&nbsp;&nbsp;&nbsp; <b>'+hx(claro)+'</b>';
+    const c0=enc3(K0,claro);
+    const dentro1=dec3(K0,c0),c1=enc3(K1,dentro1);
+    const usadaLectura=mal?MALA:K1;
+    const dentro2=dec3(usadaLectura,c1),c2=enc3(K2,dentro2);
+    const fin=dec3(K2,c2);
+    const campo=hx(fin^big(ft));
+    const n=parseInt(campo[1],16);
+    const ok=campo[0]==='0'&&n>=4&&n<=12&&/^\d+F*$/.test(campo.slice(2))&&campo.slice(2,2+n).length===n&&/^\d+$/.test(campo.slice(2,2+n));
+    const leido=ok?campo.slice(2,2+n):null;
+    const pasos=[
+      ['Terminal (Adquirencia Ejemplo, en la caja)','El teclado cifra el bloque con la clave del terminal '+corta(K0),'sale: '+hx(c0),null],
+      ['HSM de Adquirencia Ejemplo','Traduce a la clave de zona con la red internacional, '+corta(K1),'llega: '+hx(c0)+' · sale: '+hx(c1),'dentro del HSM: '+hx(dentro1)],
+      ['HSM de la red internacional','Traduce a la clave de zona con Procesadora Ejemplo, '+corta(K2)+(mal?' (lee con '+corta(MALA)+': error)':''),'llega: '+hx(c1)+' · sale: '+hx(c2),'dentro del HSM: '+hx(dentro2)],
+      ['HSM de Procesadora Ejemplo','Descifra y verifica el PIN; responde solo sí o no','llega: '+hx(c2),'dentro del HSM: '+hx(fin)+' · respuesta: '+(ok&&leido===PIN_REF?'PIN correcto':'PIN incorrecto')]];
+    $('#bk21a-est').innerHTML=pasos.map((p,i)=>'<div class="bk21a-s'+(i<=paso?' on':'')+'"><b>'+p[0]+'</b>'+(i<=paso?'<span>'+p[1]+'</span><span>'+p[2]+'</span>'+(p[3]?'<span class="bk21a-hsm">'+p[3]+'</span>':''):'<span>aún no llega</span>')+'</div>').join('');
+    let msg;
+    if(paso===0)msg='El PIN ya está cifrado. Avanza para ver qué hace cada estación. Lo que aparece en «dentro del HSM» es lo que nadie fuera del aparato puede ver.';
+    else if(paso<3)msg='El número cifrado cambia en cada tramo porque cambia la clave, aunque el PIN es el mismo.';
+    else msg=(ok&&leido===PIN_REF)?'<span class="ok">Aprobado: el PIN coincide con la referencia de la tarjeta de prueba.</span>':'<span class="warn">Rechazado: '+(mal?'una clave equivocada convierte el bloque en basura y el PIN no coincide.':'el PIN no coincide con el de referencia de la tarjeta de prueba (1234).')+'</span>';
+    $('#bk21a-out').innerHTML=msg;
+    $('#bk21a-sig').disabled=paso>=3;
+  }
+  $('#bk21a-sig').addEventListener('click',()=>{if(paso<3){paso++;draw();}});
+  $('#bk21a-rei').addEventListener('click',()=>{paso=0;draw();});
+  ['#bk21a-pin','#bk21a-tar','#bk21a-mal'].forEach(s=>$(s).addEventListener('input',()=>{paso=0;draw();}));
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // DES y 3DES (solo para datos de prueba): bloques de 8 bytes en BigInt
+  const T=s=>s.split(' ').map(Number);
+  const IP=T('58 50 42 34 26 18 10 2 60 52 44 36 28 20 12 4 62 54 46 38 30 22 14 6 64 56 48 40 32 24 16 8 57 49 41 33 25 17 9 1 59 51 43 35 27 19 11 3 61 53 45 37 29 21 13 5 63 55 47 39 31 23 15 7');
+  const E=T('32 1 2 3 4 5 4 5 6 7 8 9 8 9 10 11 12 13 12 13 14 15 16 17 16 17 18 19 20 21 20 21 22 23 24 25 24 25 26 27 28 29 28 29 30 31 32 1');
+  const P=T('16 7 20 21 29 12 28 17 1 15 23 26 5 18 31 10 2 8 24 14 32 27 3 9 19 13 30 6 22 11 4 25');
+  const PC1=T('57 49 41 33 25 17 9 1 58 50 42 34 26 18 10 2 59 51 43 35 27 19 11 3 60 52 44 36 63 55 47 39 31 23 15 7 62 54 46 38 30 22 14 6 61 53 45 37 29 21 13 5 28 20 12 4');
+  const PC2=T('14 17 11 24 1 5 3 28 15 6 21 10 23 19 12 4 26 8 16 7 27 20 13 2 41 52 31 37 47 55 30 40 51 45 33 48 44 49 39 56 34 53 46 42 50 36 29 32');
+  const SH=[1,1,2,2,2,2,2,2,1,2,2,2,2,2,2,1];
+  const SB=['e4d12fb83a6c5907 0f74e2d1a6cb9538 41e8d62bfc973a50 fc8249175b3ea06d','f18e6b34972dc05a 3d47f28ec01a69b5 0e7ba4d158c6932f d8a13f42b67c05e9','a09e63f51dc7b428 d709346a285ecbf1 d6498f30b12c5ae7 1ad069874fe3b52c','7de3069a1285bc4f d8b56f03472c1ae9 a690cb7df13e5284 3f06a1d8945bc72e','2c417ab6853fd0e9 eb2c47d150fa3986 421bad78f9c5630e b8c71e2d6f09a453','c1af92680d34e75b af427c9561de0b38 9ef528c3704a1db6 432c95fabe17608d','4b2ef08d3c975a61 d0b7491ae35c2f86 14bdc37eaf680592 6bd814a7950fe23c','d2846fb1a93e50c7 1fd8a374c56b0e92 7b419ce206adf358 21e74a8dfc90356b'].map(s=>s.replace(/ /g,''));
+  const FP=IP.map((_,i)=>IP.indexOf(i+1)+1);
+  const perm=(v,n,t)=>{let r=0n;for(const b of t)r=(r<<1n)|((v>>BigInt(n-b))&1n);return r;};
+  function subk(k){let v=perm(k,64,PC1),c=v>>28n,d=v&0xfffffffn;return SH.map(s=>{const S=BigInt(s);c=((c<<S)|(c>>(28n-S)))&0xfffffffn;d=((d<<S)|(d>>(28n-S)))&0xfffffffn;return perm((c<<28n)|d,56,PC2);});}
+  function des(block,key,dec){const ks=subk(key);if(dec)ks.reverse();let v=perm(block,64,IP),L=v>>32n,R=v&0xffffffffn;
+    for(const k of ks){const x=perm(R,32,E)^k;let o=0n;for(let i=0;i<8;i++){const s=Number((x>>BigInt(42-6*i))&63n);const row=((s>>4)&2)|(s&1),col=(s>>1)&15;o=(o<<4n)|BigInt(parseInt(SB[i][row*16+col],16));}
+      const f=perm(o,32,P);const n=L^f;L=R;R=n;}
+    return perm((R<<32n)|L,64,FP);}
+  const hx=(v,n)=>v.toString(16).toUpperCase().padStart(n||16,'0');
+  const big=h=>BigInt('0x'+h);
+  // k: 32 hex (clave de dos mitades, K1 K2 K1)
+  const enc3=(k,b)=>{const a=big(k.slice(0,16)),c=big(k.slice(16,32));return des(des(des(b,a,false),c,true),a,false);};
+  const dec3=(k,b)=>{const a=big(k.slice(0,16)),c=big(k.slice(16,32));return des(des(des(b,a,true),c,false),a,true);};
+  const C=['5A3C91E7B2048D6F1E9A47C3D0B85F21','C4F10E82761B39AD884D2056A7E3910B','9FEEDA024DB4792D680BDD0D010FFC3A'];
+  const xor=ks=>ks.reduce((a,k)=>a^big(k),0n);
+  const kcv=v=>hx(enc3(hx(v,32),0n)).slice(0,6);
+  let carga=[false,false,false],visto=[false,false,false],res=null;
+  function draw(){
+    const falta=$('#bk21c-falta').checked;
+    $('#bk21c-cust').innerHTML=C.map((k,i)=>{
+      const fuera=falta&&i===2;
+      return '<div class="bk21c-c'+(carga[i]?' on':'')+(fuera?' fuera':'')+'"><h4>Custodio '+(i+1)+(fuera?' (ausente)':'')+'</h4>'+
+        '<span class="bk21c-sobre">'+(visto[i]?k.replace(/(.{8})/g,'$1 '):'sobre sellado ••••••••')+'</span>'+
+        '<div class="btns"><button type="button" data-v="'+i+'"'+(fuera?' disabled':'')+'>Abrir mi sobre</button><button type="button" data-c="'+i+'"'+(fuera||carga[i]?' disabled':'')+'>Cargar</button></div></div>';}).join('');
+    $('#bk21c-ran').innerHTML=carga.map((c,i)=>'<i class="'+(c?'llena':'')+'">componente '+(i+1)+(c?' cargado':' vacío')+'</i>').join('');
+    const n=carga.filter(Boolean).length;
+    $('#bk21c-dos').disabled=n<1||n>2;
+    let m;
+    if(res==='ok'){m='<span class="ok">Clave formada dentro del módulo. Valor de verificación (KCV): '+kcv(xor(C))+'.</span><span>Coincide con el del acta: la clave quedó bien. Nadie vio la clave: cada custodio conoce solo su componente, y el módulo mostró seis caracteres que no permiten reconstruirla.</span>';}
+    else if(res==='no'){m='<span class="warn">El módulo se niega: exige los 3 componentes y hay '+n+'.</span><span>El control dual no es una costumbre: está dentro del equipo.</span>';}
+    else if(res==='forzado'){const v=xor(C.filter((_,i)=>carga[i]));m='<span class="warn">Con '+n+' de 3 componentes sale otra clave: KCV '+kcv(v)+', no 08D7B4.</span><span>No es «casi la clave»: el componente que falta puede tener 2 elevado a 128 valores, y cada uno da una clave distinta. Por eso el equipo no permite hacerlo.</span>';}
+    else m='<span>Acta de la ceremonia: el KCV esperado de la clave es <b>08D7B4</b>. Componentes cargados: '+n+' de 3.</span>';
+    $('#bk21c-out').innerHTML=m;
+  }
+  $('#bk21c-cust').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+    if(b.dataset.v!==undefined){const i=+b.dataset.v;visto[i]=!visto[i];}
+    else if(b.dataset.c!==undefined){carga[+b.dataset.c]=true;res=null;}
+    draw();});
+  $('#bk21c-formar').addEventListener('click',()=>{res=carga.every(Boolean)?'ok':'no';draw();});
+  $('#bk21c-dos').addEventListener('click',()=>{res='forzado';draw();});
+  $('#bk21c-rei').addEventListener('click',()=>{carga=[false,false,false];visto=[false,false,false];res=null;draw();});
+  $('#bk21c-falta').addEventListener('change',()=>{if($('#bk21c-falta').checked)carga[2]=false;res=null;draw();});
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // DES y 3DES (solo para datos de prueba): bloques de 8 bytes en BigInt
+  const T=s=>s.split(' ').map(Number);
+  const IP=T('58 50 42 34 26 18 10 2 60 52 44 36 28 20 12 4 62 54 46 38 30 22 14 6 64 56 48 40 32 24 16 8 57 49 41 33 25 17 9 1 59 51 43 35 27 19 11 3 61 53 45 37 29 21 13 5 63 55 47 39 31 23 15 7');
+  const E=T('32 1 2 3 4 5 4 5 6 7 8 9 8 9 10 11 12 13 12 13 14 15 16 17 16 17 18 19 20 21 20 21 22 23 24 25 24 25 26 27 28 29 28 29 30 31 32 1');
+  const P=T('16 7 20 21 29 12 28 17 1 15 23 26 5 18 31 10 2 8 24 14 32 27 3 9 19 13 30 6 22 11 4 25');
+  const PC1=T('57 49 41 33 25 17 9 1 58 50 42 34 26 18 10 2 59 51 43 35 27 19 11 3 60 52 44 36 63 55 47 39 31 23 15 7 62 54 46 38 30 22 14 6 61 53 45 37 29 21 13 5 28 20 12 4');
+  const PC2=T('14 17 11 24 1 5 3 28 15 6 21 10 23 19 12 4 26 8 16 7 27 20 13 2 41 52 31 37 47 55 30 40 51 45 33 48 44 49 39 56 34 53 46 42 50 36 29 32');
+  const SH=[1,1,2,2,2,2,2,2,1,2,2,2,2,2,2,1];
+  const SB=['e4d12fb83a6c5907 0f74e2d1a6cb9538 41e8d62bfc973a50 fc8249175b3ea06d','f18e6b34972dc05a 3d47f28ec01a69b5 0e7ba4d158c6932f d8a13f42b67c05e9','a09e63f51dc7b428 d709346a285ecbf1 d6498f30b12c5ae7 1ad069874fe3b52c','7de3069a1285bc4f d8b56f03472c1ae9 a690cb7df13e5284 3f06a1d8945bc72e','2c417ab6853fd0e9 eb2c47d150fa3986 421bad78f9c5630e b8c71e2d6f09a453','c1af92680d34e75b af427c9561de0b38 9ef528c3704a1db6 432c95fabe17608d','4b2ef08d3c975a61 d0b7491ae35c2f86 14bdc37eaf680592 6bd814a7950fe23c','d2846fb1a93e50c7 1fd8a374c56b0e92 7b419ce206adf358 21e74a8dfc90356b'].map(s=>s.replace(/ /g,''));
+  const FP=IP.map((_,i)=>IP.indexOf(i+1)+1);
+  const perm=(v,n,t)=>{let r=0n;for(const b of t)r=(r<<1n)|((v>>BigInt(n-b))&1n);return r;};
+  function subk(k){let v=perm(k,64,PC1),c=v>>28n,d=v&0xfffffffn;return SH.map(s=>{const S=BigInt(s);c=((c<<S)|(c>>(28n-S)))&0xfffffffn;d=((d<<S)|(d>>(28n-S)))&0xfffffffn;return perm((c<<28n)|d,56,PC2);});}
+  function des(block,key,dec){const ks=subk(key);if(dec)ks.reverse();let v=perm(block,64,IP),L=v>>32n,R=v&0xffffffffn;
+    for(const k of ks){const x=perm(R,32,E)^k;let o=0n;for(let i=0;i<8;i++){const s=Number((x>>BigInt(42-6*i))&63n);const row=((s>>4)&2)|(s&1),col=(s>>1)&15;o=(o<<4n)|BigInt(parseInt(SB[i][row*16+col],16));}
+      const f=perm(o,32,P);const n=L^f;L=R;R=n;}
+    return perm((R<<32n)|L,64,FP);}
+  const hx=(v,n)=>v.toString(16).toUpperCase().padStart(n||16,'0');
+  const big=h=>BigInt('0x'+h);
+  // k: 32 hex (clave de dos mitades, K1 K2 K1)
+  const enc3=(k,b)=>{const a=big(k.slice(0,16)),c=big(k.slice(16,32));return des(des(des(b,a,false),c,true),a,false);};
+  const dec3=(k,b)=>{const a=big(k.slice(0,16)),c=big(k.slice(16,32));return des(des(des(b,a,true),c,false),a,true);};
+  const BDK='0123456789ABCDEFFEDCBA9876543210';
+  const MASK=big('C0C0C0C000000000C0C0C0C000000000');
+  const PINVAR=big('00000000000000FF00000000000000FF');
+  const PAN='4555011058622208',PIN='1234';
+  const M64=(1n<<64n)-1n;
+  const bloque=big('041234FFFFFFFFFF')^big('0000501105862220');
+  // KSN de 80 bits: identificador (59 bits) y contador (21 bits)
+  const TERM={A:big('FFFF9876543210E00000'),B:big('FFFF9876543211E00000')};
+  function ipek(bdk,ksn){const b=(ksn>>16n)&0xFFFFFFFFFFFFFFE0n; // 8 primeros bytes del KSN sin el contador
+    return (enc3(bdk,b)<<64n)|enc3(hx(big(bdk)^MASK,32),b);}
+  function nrkg(key,reg){const L=key>>64n,R=key&M64;
+    const half=(L,R)=>des(reg^R,L,false)^R;
+    return (half(L^(MASK>>64n),R^(MASK&M64))<<64n)|half(L,R);}
+  function opKey(ik,ksn){const c=ksn&0x1FFFFFn;let r=(ksn&M64)&~0x1FFFFFn,key=ik,bit=0x100000n;
+    while(bit){if(c&bit){r|=bit;key=nrkg(key,r);}bit>>=1n;}
+    return key^PINVAR;}
+  const k32=k=>hx(k,32);
+  let ops=[],resultado=null;
+  function nueva(t,n){const ksn=TERM[t]+BigInt(n);const k=opKey(ipek(BDK,ksn),ksn);return {t,n,ksn,k,c:enc3(k32(k),bloque)};}
+  function inicial(){ops=[nueva('B',1),nueva('B',2)];resultado=null;}
+  function comprar(){const n=ops.filter(o=>o.t==='A').length+1;if(n<=10)ops.push(nueva('A',n));resultado=null;}
+  const valido=b=>{const f=hx(b^big('0000501105862220'));const n=parseInt(f[1],16);return f[0]==='0'&&n>=4&&n<=12&&/^\d+$/.test(f.slice(2,2+n))&&/^F*$/.test(f.slice(2+n))?f.slice(2,2+n):null;};
+  const nombre=o=>(o.t==='A'?'Caja del supermercado':'Otro comercio')+' n.º '+o.n;
+  // Con la clave de una compra robada (y los KSN, que viajan en claro) el ladrón puede derivar las de las compras
+  // posteriores del mismo terminal cuyo contador empieza igual y solo agrega unos más abajo.
+  function desdeRobada(r,o){
+    const bajo=r.n&-r.n;
+    if(o.t!==r.t||(o.n&~(bajo-1))!==r.n)return r.k;
+    let key=r.k^PINVAR,reg=((o.ksn&M64)&~0x1FFFFFn)|BigInt(r.n);
+    for(let bit=bajo>>1;bit;bit>>=1)if(o.n&bit){reg|=BigInt(bit);key=nrkg(key,reg);}
+    return key^PINVAR;}
+  function intentar(){
+    const robo=$('#bk21b-robo').value,sel=+$('#bk21b-cual').value,objetivo=ops[sel];
+    const res=ops.map(o=>{
+      let cand,cifr=o.c;
+      if(robo==='op')cand=desdeRobada(objetivo,o);
+      else if(robo==='ipek')cand=opKey(ipek(BDK,TERM.A),o.ksn);
+      else if(robo==='bdk')cand=opKey(ipek(BDK,o.ksn),o.ksn);
+      else{cand=big(BDK);cifr=enc3(BDK,bloque);}
+      return valido(dec3(k32(cand),cifr));});
+    resultado={res,robo,objetivo};
+  }
+  function draw(){
+    $('#bk21b-body').innerHTML=ops.map((o,i)=>{
+      const r=resultado?resultado.res[i]:undefined;
+      return '<tr class="'+(r?'bk21b-abre':'')+'"><td>'+nombre(o)+'</td><td>…'+hx(o.ksn,20).slice(-9)+'</td><td>'+k32(o.k).slice(0,12)+'…</td><td>'+hx(o.c)+'</td><td>'+(r===undefined?'—':r?'SÍ: PIN '+r:'no: basura')+'</td></tr>';}).join('');
+    const sel=$('#bk21b-cual'),v=sel.value;
+    sel.innerHTML=ops.map((o,i)=>'<option value="'+i+'">'+nombre(o)+'</option>').join('');
+    if(v!==''&&+v<ops.length)sel.value=v;
+    sel.disabled=$('#bk21b-robo').value!=='op';
+    const nA=ops.filter(o=>o.t==='A').length;
+    $('#bk21b-comprar').disabled=nA>=10;$('#bk21b-diez').disabled=nA>=10;
+    let m;
+    if(!resultado)m='Terminal de la caja: '+nA+' de 10 compras. Cada KSN sube en uno y la clave cambia por completo. Luego elige un robo y pulsa «Intentar abrir».';
+    else{
+      const n=resultado.res.filter(Boolean).length,t=resultado.res.length;
+      const exp={op:'La clave robada no abre las compras anteriores ni las de otros terminales. Pero de algunas cuelgan las de ciertas compras posteriores del mismo terminal (por ejemplo, de la 4 salen la 5, la 6 y la 7; de la 7, ninguna): por eso se trata como un incidente.',
+        ipek:'Con la clave inicial del terminal se derivan todas las claves de ese terminal, pero no las de otros: por eso se destruye tras derivar la primera tanda.',
+        bdk:'Con la BDK se derivan las claves de todos los terminales: es el secreto que más se protege, y vive solo en el HSM del adquirente.',
+        fija:'Con una clave fija para todo, robarla una vez abre todas las compras de todos los terminales.'};
+      m='<span class="'+(n>1?'warn':'ok')+'">Abre '+n+' de '+t+' operaciones.</span><span>'+exp[resultado.robo]+'</span>';
+    }
+    $('#bk21b-out').innerHTML=m;
+  }
+  $('#bk21b-comprar').addEventListener('click',()=>{comprar();draw();});
+  $('#bk21b-diez').addEventListener('click',()=>{while(ops.filter(o=>o.t==='A').length<10)comprar();draw();});
+  $('#bk21b-rei').addEventListener('click',()=>{inicial();draw();});
+  $('#bk21b-abrir').addEventListener('click',()=>{intentar();draw();});
+  $('#bk21b-robo').addEventListener('change',()=>{resultado=null;draw();});
+  $('#bk21b-cual').addEventListener('change',()=>{resultado=null;draw();});
+  inicial();draw();
+})();
+</script>
+</body>
+</html>

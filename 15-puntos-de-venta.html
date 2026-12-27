@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Puntos de venta · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="puntos-de-venta">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 15 DE 24</span><h1>Puntos de venta: terminales y redes</h1><p class="lede">En la caja del supermercado, Patricia mete su tarjeta en un aparato del tamaño de un teléfono. Este capítulo abre ese aparato, escucha lo que se dicen el chip y el terminal, explica por qué la banda se puede copiar y el chip no, y sigue el camino hasta el adquirente.</p><p class="descargas"><a href="15-puntos-de-venta.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Sábado 6 de marzo de 2027, 11:24, caja de Supermercados La Plaza. La cajera teclea <b>86,40</b> y el terminal de <b>Adquirencia Ejemplo</b> pide la tarjeta. Patricia Rojas la inserta por la ranura de abajo, marca su <b>PIN</b> (<i>Personal Identification Number</i>, número de identificación personal: su clave secreta) mientras cubre el teclado con la otra mano y espera. En la pantalla pasa «Leyendo tarjeta», «Ingrese PIN», «Conectando» y «Aprobada».</p><p>En esos dos segundos el terminal y el chip de la tarjeta mantuvieron una conversación de una decena de preguntas y respuestas, y el chip firmó la compra con un número que no se repetirá nunca. El mensaje que salió hacia el banco es el del capítulo <a href="13-iso-8583.html">ISO 8583</a>.</p></div></section>
+<section><h2>El terminal (POS) por dentro: lector, teclado de PIN, módulo seguro y comunicaciones</h2><div class="prose"><p>Un <b>POS</b> (<i>Point of Sale</i>, punto de venta) es la caja donde se cierra una venta; en el habla común, también el aparato que cobra con tarjeta, el <b>terminal de pago</b> (<i>payment terminal</i>). Por fuera parece un teléfono grueso; por dentro es un computador pequeño con mucha desconfianza.</p></div><div class="analogia"><b>Imagínalo así</b><p>Es un notario de bolsillo: recoge la firma de la tarjeta, comprueba que quien la usa es quien dice y manda el acta al banco. Si alguien intenta abrirlo para mirar, destruye sus sellos antes de entregar nada.</p></div><figure class="fig fig-arquitectura" id="15-diagrama-1"><div class="lienzo"><svg viewBox="0 0 560 430" role="img" aria-label="Un terminal de pago en corte. Arriba la antena sin contacto, la pantalla y el teclado de PIN. En el centro el procesador con las aplicaciones y el módulo seguro con las claves, dentro de un recinto que se autodestruye si se abre. Abajo el lector de chip y de banda y los radios de comunicación.">
+<defs><marker id="bk15-1-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="20" y="10" width="520" height="410" rx="14" class="caja" />
+<rect x="40" y="24" width="480" height="48" rx="8" class="c-apl" />
+<text x="280.0" y="52.5" class="t t-b" text-anchor="middle">antena sin contacto (NFC)</text>
+<rect x="40" y="86" width="230" height="62" rx="8" class="c-apl" />
+<text x="155.0" y="113.5" class="t t-b" text-anchor="middle">pantalla</text>
+<text x="155.0" y="129.5" class="t t-s" text-anchor="middle">mensajes y monto</text>
+<rect x="290" y="86" width="230" height="62" rx="8" class="c-apl" />
+<text x="405.0" y="113.5" class="t t-b" text-anchor="middle">teclado de PIN</text>
+<text x="405.0" y="129.5" class="t t-s" text-anchor="middle">se cifra al teclear</text>
+<rect x="40" y="166" width="480" height="130" rx="10" class="c-tra" style="stroke-width:5"/>
+<text x="280" y="188" class="t t-b" text-anchor="middle">recinto seguro: si se abre, borra las claves</text>
+<rect x="60" y="205" width="210" height="70" rx="8" class="caja" />
+<text x="165.0" y="236.5" class="t t-b" text-anchor="middle">procesador</text>
+<text x="165.0" y="252.5" class="t t-s" text-anchor="middle">aplicaciones y kernels</text>
+<rect x="290" y="205" width="210" height="70" rx="8" class="caja" />
+<text x="395.0" y="236.5" class="t t-b" text-anchor="middle">módulo seguro</text>
+<text x="395.0" y="252.5" class="t t-s" text-anchor="middle">claves y cifrado</text>
+<rect x="40" y="310" width="150" height="54" rx="8" class="c-fis" />
+<text x="115.0" y="333.5" class="t t-b" text-anchor="middle">lector chip</text>
+<text x="115.0" y="349.5" class="t t-s" text-anchor="middle">ranura</text>
+<rect x="205" y="310" width="150" height="54" rx="8" class="c-fis" />
+<text x="280.0" y="333.5" class="t t-b" text-anchor="middle">lector banda</text>
+<text x="280.0" y="349.5" class="t t-s" text-anchor="middle">se desliza</text>
+<rect x="370" y="310" width="150" height="54" rx="8" class="c-red" />
+<text x="445.0" y="333.5" class="t t-b" text-anchor="middle">radios</text>
+<text x="445.0" y="349.5" class="t t-s" text-anchor="middle">cable, wifi, móvil</text>
+<line x1="115" y1="310" x2="115" y2="296" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk15-1-mut)"/>
+<line x1="280" y1="310" x2="280" y2="296" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk15-1-mut)"/>
+<line x1="445" y1="310" x2="445" y2="296" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk15-1-mut)"/>
+<text x="280" y="398" class="t t-s t-m" text-anchor="middle">las flechas van hacia el recinto: nada sale sin cifrar</text>
+</svg></div><figcaption><b>El terminal por dentro.</b> Arriba, lo que toca el cliente: la antena sin contacto, la pantalla y el teclado de PIN. En el centro, el procesador con las aplicaciones y el módulo seguro, que guarda las claves. Abajo, el lector de chip y de banda y los radios de comunicación. El recinto seguro, de línea gruesa, se autodestruye si alguien lo abre.</figcaption></figure><div class="prose"><ul><li><b>Lectores</b>: el de <b>chip</b> (ranura), el de <b>banda</b> (la pista magnética que se desliza) y la <b>antena sin contacto</b> (<i>contactless</i>).</li><li><b>Teclado de PIN</b> (<i>PIN pad</i>): físico o en la pantalla. El PIN se cifra apenas se teclea.</li><li><b>Módulo seguro</b>: un circuito protegido que guarda las claves y hace el cifrado. Es el pariente pequeño del <b>HSM</b> (<i>Hardware Security Module</i>, módulo de seguridad de hardware) del banco, que se ve en <a href="21-criptografia-bancaria.html">Criptografía bancaria</a>.</li><li><b>Comunicaciones</b>: cable, wifi o datos móviles (abajo).</li></ul><p>Estos aparatos se certifican con <b>PCI PTS POI</b> (<i>PIN Transaction Security, Point of Interaction</i>, seguridad del punto de interacción), del consejo de seguridad de la industria de tarjetas, el <b>PCI SSC</b> (<i>Payment Card Industry Security Standards Council</i>). Exige, entre otras cosas, que el aparato borre sus claves si alguien lo manipula. Los estándares se ven en <a href="22-estandares-de-seguridad.html">Estándares de seguridad</a>.</p></div></section>
+<section><h2>Chip, banda y sin contacto: por qué la banda se copia y el chip no</h2><div class="prose"><p>La <b>banda magnética</b> (<i>magnetic stripe</i>) es una cinta con datos grabados: número, vencimiento, nombre y un código de verificación. Siempre los mismos. Quien lee la cinta una vez tiene todo y puede grabarlo en otra tarjeta. Es como escribir la contraseña en un papel y mostrarlo cada vez que se paga.</p><p>El <b>chip</b> es un computador diminuto con una clave secreta que <b>nunca sale</b> de él. En cada compra recibe datos nuevos (monto, fecha, un número al azar del terminal y su propio contador) y calcula con su clave un <b>criptograma</b> (<i>cryptogram</i>), una especie de sello que solo él puede producir para esa combinación. El banco, que conoce la clave, lo recalcula y compara.</p></div><figure class="fig fig-comparacion" id="15-diagrama-2"><div class="lienzo"><svg viewBox="0 0 720 340" role="img" aria-label="Comparación. Con banda, la compra del lunes y la del martes entregan exactamente los mismos datos, así que copiarlos basta. Con chip, cada compra produce un criptograma distinto calculado con una clave que no sale de la tarjeta, así que copiar uno no sirve para la siguiente.">
+<defs><marker id="bk15-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk15-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<text x="360" y="22" class="t t-b k-apl" text-anchor="middle">banda magnética</text>
+<rect x="20" y="36" width="150" height="60" rx="8" class="c-apl" />
+<text x="95.0" y="62.5" class="t t-b" text-anchor="middle">tarjeta</text>
+<text x="95.0" y="78.5" class="t t-s" text-anchor="middle">datos grabados</text>
+<rect x="280" y="36" width="190" height="50" rx="8" class="caja" />
+<text x="375.0" y="57.5" class="t t-b" text-anchor="middle">compra 1</text>
+<text x="375.0" y="73.5" class="t t-s" text-anchor="middle">…2208 | 3101 | 123</text>
+<rect x="500" y="36" width="200" height="50" rx="8" class="caja" />
+<text x="600.0" y="57.5" class="t t-b" text-anchor="middle">compra 2</text>
+<text x="600.0" y="73.5" class="t t-s" text-anchor="middle">…2208 | 3101 | 123</text>
+<line x1="170" y1="66" x2="280" y2="61" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk15-2-apl)"/>
+<line x1="470" y1="61" x2="500" y2="61" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk15-2-apl)"/>
+<text x="360" y="122" class="t t-s" text-anchor="middle">iguales: quien copia una vez puede repetirla</text>
+<line x1="20" y1="150" x2="700" y2="150" style="stroke:var(--muted);stroke-width:2"/>
+<text x="360" y="178" class="t t-b k-enl" text-anchor="middle">chip</text>
+<rect x="20" y="196" width="150" height="80" rx="8" class="c-enl" />
+<text x="95.0" y="224.5" class="t t-b" text-anchor="middle">tarjeta</text>
+<text x="95.0" y="240.5" class="t t-s" text-anchor="middle">clave secreta</text>
+<text x="95.0" y="256.5" class="t t-s" text-anchor="middle">dentro</text>
+<rect x="280" y="200" width="190" height="70" rx="8" class="c-tra" />
+<text x="375.0" y="223.5" class="t t-b" text-anchor="middle">compra 1</text>
+<text x="375.0" y="239.5" class="t t-s" text-anchor="middle">ATC 0119</text>
+<text x="375.0" y="255.5" class="t t-s" text-anchor="middle">sello 3A9F…E864</text>
+<rect x="500" y="200" width="200" height="70" rx="8" class="c-tra" />
+<text x="600.0" y="223.5" class="t t-b" text-anchor="middle">compra 2</text>
+<text x="600.0" y="239.5" class="t t-s" text-anchor="middle">ATC 011A</text>
+<text x="600.0" y="255.5" class="t t-s" text-anchor="middle">sello distinto</text>
+<line x1="170" y1="236" x2="280" y2="235" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#bk15-2-enl)"/>
+<line x1="470" y1="235" x2="500" y2="235" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#bk15-2-enl)"/>
+<text x="360" y="308" class="t t-s" text-anchor="middle">distintos: un sello copiado llega con un contador ya usado</text>
+</svg></div><figcaption><b>Qué entrega cada tarjeta.</b> Arriba, la banda entrega los mismos datos en cada compra: copiarlos basta. Abajo, el chip entrega un sello distinto cada vez, calculado con una clave que no sale de la tarjeta: copiar un sello no sirve para la compra siguiente.</figcaption></figure><div class="prose"><p>Los emisores refuerzan la diferencia con un detalle: el código de verificación que va en la banda no es el mismo que el que se guarda en el chip (este último se llama <b>iCVV</b>, <i>integrated circuit Card Verification Value</i>, valor de verificación del chip). Así, los datos que viajan por el chip no sirven para fabricar una banda que el banco acepte. Además, la banda lleva un <b>código de servicio</b> (<i>service code</i>) que anuncia si la tarjeta tiene chip: un terminal que lo lee y ve que sí pide insertarla en vez de deslizarla.</p><p>No todo es perfecto. Si el chip no se puede leer, muchos terminales permiten el <b>repliegue</b> (<i>fallback</i>) a la banda, y los ladrones intentan forzarlo. Los emisores lo vigilan comparando el modo de entrada del mensaje (campo 22) con lo que la tarjeta declara.</p></div></section>
+<section><h2>EMV y el <i>kernel</i>: el diálogo entre la tarjeta y el terminal, verificación del tarjetahabiente (CVM) y decisión en línea o fuera de línea</h2><div class="prose"><p><b>EMV</b> (de <i>Europay, Mastercard y Visa</i>, sus creadores) es el conjunto de especificaciones, hoy de la organización <b>EMVCo</b>, para que cualquier tarjeta con chip funcione en cualquier terminal. Dentro del terminal, la parte que ejecuta ese diálogo se llama <b>kernel</b> (núcleo): el programa certificado que sigue las reglas paso a paso. En sin contacto ha habido un kernel distinto por red de tarjetas, y en 2022 EMVCo publicó uno común, el <b>kernel 8</b> (<i>Book C-8</i>), para que todos puedan usarlo.</p><p>El diálogo de una compra con chip, resumido:</p><ol class="steps"><li><span><b>Selección de la aplicación</b>: el terminal pregunta qué aplicaciones lleva la tarjeta (débito, crédito) y elige una, identificada por su <b>AID</b> (<i>Application Identifier</i>, identificador de la aplicación).</span></li><li><span><b>Lectura de datos</b>: lee número, vencimiento y las capacidades de la tarjeta.</span></li><li><span><b>Autenticación fuera de línea</b> (<i>offline data authentication</i>): con criptografía de clave pública comprueba que la tarjeta no es una copia burda.</span></li><li><span><b>Verificación del tarjetahabiente</b> (<b>CVM</b>, <i>Cardholder Verification Method</i>, método de verificación): ¿es la persona?</span></li><li><span><b>Gestión de riesgo del terminal</b>: mira montos y reglas para decidir si hay que preguntar al banco.</span></li><li><span><b>Criptograma</b>: el chip decide y firma. Pide aprobar sin conexión, rechazar, o <b>ir en línea</b>.</span></li><li><span><b>Respuesta del emisor</b>: si fue en línea, el banco contesta y puede devolver su propia firma para que el chip verifique que habló con el banco de verdad.</span></li></ol></div><figure class="fig fig-flujo" id="15-diagrama-3"><div class="lienzo"><svg viewBox="0 0 720 520" role="img" aria-label="Diálogo EMV entre la tarjeta, el terminal y el emisor. Uno: elegir aplicación. Dos: leer datos. Tres: comprobar la autenticidad de la tarjeta. Cuatro: verificar a la persona con PIN. Cinco: gestión de riesgo del terminal. Seis: la tarjeta genera el criptograma ARQC. Siete: el emisor autoriza y devuelve ARPC. Ocho: la tarjeta genera el certificado TC de aprobación.">
+<defs><marker id="bk15-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk15-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk15-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="35" y="10" width="170" height="40" rx="8" class="c-enl" />
+<text x="120.0" y="34.5" class="t t-b" text-anchor="middle">Tarjeta (chip)</text>
+<line class="vida" x1="120" y1="50" x2="120" y2="510"/>
+<rect x="275" y="10" width="170" height="40" rx="8" class="c-tra" />
+<text x="360.0" y="34.5" class="t t-b" text-anchor="middle">Terminal</text>
+<line class="vida" x1="360" y1="50" x2="360" y2="510"/>
+<rect x="525" y="10" width="170" height="40" rx="8" class="c-apl" />
+<text x="610.0" y="34.5" class="t t-b" text-anchor="middle">Emisor</text>
+<line class="vida" x1="610" y1="50" x2="610" y2="510"/>
+<line x1="356" y1="90" x2="124" y2="90" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk15-3-tra)"/>
+<text x="240.0" y="83" class="t t-s" text-anchor="middle">① ¿qué aplicaciones tienes?</text>
+<line x1="124" y1="118" x2="356" y2="118" style="stroke:var(--c-enl);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk15-3-enl)"/>
+<text x="240.0" y="111" class="t t-s" text-anchor="middle">AID: débito</text>
+<line x1="356" y1="160" x2="124" y2="160" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk15-3-tra)"/>
+<text x="240.0" y="153" class="t t-s" text-anchor="middle">② dame tus datos</text>
+<line x1="124" y1="188" x2="356" y2="188" style="stroke:var(--c-enl);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk15-3-enl)"/>
+<text x="240.0" y="181" class="t t-s" text-anchor="middle">número, vencimiento, capacidades</text>
+<line x1="356" y1="230" x2="124" y2="230" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk15-3-tra)"/>
+<text x="240.0" y="223" class="t t-s" text-anchor="middle">③ prueba que no eres copia</text>
+<line x1="124" y1="258" x2="356" y2="258" style="stroke:var(--c-enl);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk15-3-enl)"/>
+<text x="240.0" y="251" class="t t-s" text-anchor="middle">firma del chip</text>
+<rect x="270" y="274" width="180" height="44" rx="8" class="caja" />
+<text x="360" y="292" class="t t-b" text-anchor="middle">④ PIN (CVM)</text>
+<text x="360" y="309" class="t t-s" text-anchor="middle">⑤ ¿riesgo? ¿en línea?</text>
+<line x1="356" y1="346" x2="124" y2="346" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk15-3-tra)"/>
+<text x="240.0" y="339" class="t t-s" text-anchor="middle">⑥ genera el criptograma</text>
+<line x1="124" y1="374" x2="356" y2="374" style="stroke:var(--c-enl);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk15-3-enl)"/>
+<text x="240.0" y="367" class="t t-s" text-anchor="middle">ARQC: «pregunta al banco»</text>
+<line x1="364" y1="410" x2="606" y2="410" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk15-3-apl)"/>
+<text x="485.0" y="403" class="t t-s" text-anchor="middle">⑦ autoriza (ISO 8583, campo 55)</text>
+<line x1="606" y1="438" x2="364" y2="438" style="stroke:var(--c-apl);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk15-3-apl)"/>
+<text x="485.0" y="431" class="t t-s" text-anchor="middle">00 + ARPC</text>
+<line x1="356" y1="470" x2="124" y2="470" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk15-3-tra)"/>
+<text x="240.0" y="463" class="t t-s" text-anchor="middle">⑧ confirma con ARPC</text>
+<line x1="124" y1="498" x2="356" y2="498" style="stroke:var(--c-enl);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk15-3-enl)"/>
+<text x="240.0" y="491" class="t t-s" text-anchor="middle">TC: aprobada</text>
+</svg></div><figcaption><b>El diálogo EMV.</b> Tres participantes: la tarjeta, el terminal y el emisor. Los pasos numerados bajan en el tiempo: elegir aplicación, leer datos, comprobar la tarjeta, verificar a la persona, pedir el criptograma (ARQC), autorizar en línea y confirmar con el criptograma final.</figcaption></figure><div class="prose"><p>Las siglas del criptograma dicen qué decidió el chip:</p><div class="tbl"><table><thead><tr><th>Sigla</th><th>Nombre</th><th>Significa</th></tr></thead><tbody><tr><td><b>ARQC</b></td><td><i>Authorisation Request Cryptogram</i></td><td>«Pregúntale al banco»</td></tr><tr><td><b>ARPC</b></td><td><i>Authorisation Response Cryptogram</i></td><td>La firma que devuelve el banco</td></tr><tr><td><b>TC</b></td><td><i>Transaction Certificate</i></td><td>Aprobada: el comprobante definitivo</td></tr><tr><td><b>AAC</b></td><td><i>Application Authentication Cryptogram</i></td><td>Rechazada</td></tr></tbody></table></div><p>Los métodos de verificación más usados son <b>PIN en línea</b> (se cifra y viaja al banco), <b>PIN fuera de línea</b> (lo verifica el propio chip), <b>firma</b> (cada vez menos) y <b>sin verificación</b> en montos pequeños. Con el teléfono, la verificación la hace el propio teléfono (huella o cara): se llama <b>CDCVM</b> (<i>Consumer Device CVM</i>). En la compra de Patricia se usó <b>PIN en línea</b>, y por eso su mensaje lleva el bloque de PIN en el campo 52.</p><p>La decisión <b>en línea o fuera de línea</b> importa. En línea, el banco ve cada compra en el momento. Fuera de línea (transporte, aviones), el chip y el terminal deciden solos con límites acumulados, y la compra se informa después; el riesgo lo asumen las reglas de la red. En los mercados de débito con buena conexión, casi todo va en línea.</p></div><div class="lab" id="15-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La compra con chip</h3></div><p class="hint">Elige cómo se presenta la tarjeta (insertar, acercar o deslizar), el monto y el límite sin PIN del ejemplo. Avanza paso a paso y mira qué método de verificación se elige y si el terminal consulta al banco. Antes de cambiar el monto, apuesta: ¿pedirá PIN al acercar la tarjeta?</p><style>
+[id="15-lab-1"] .bk15a-p{display:grid;gap:6px;counter-reset:bk}
+[id="15-lab-1"] .bk15a-p div{display:grid;grid-template-columns:110px 1fr;gap:8px;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--paper);font-size:.9rem}
+[id="15-lab-1"] .bk15a-p b{font:700 .8rem var(--f-mono);color:var(--accent)}
+[id="15-lab-1"] .bk15a-p div.last{border-color:var(--accent);background:var(--accent-soft)}
+@media(max-width:520px){[id="15-lab-1"] .bk15a-p div{grid-template-columns:1fr;gap:2px}}
+</style>
+<div class="ctl"><label for="bk15a-modo">¿Cómo se presenta la tarjeta?</label><select id="bk15a-modo"><option value="ins">Insertar (chip)</option><option value="nfc">Acercar la tarjeta (sin contacto)</option><option value="tel">Acercar el teléfono (billetera)</option><option value="mag">Deslizar la banda</option></select></div>
+<div class="ctl"><label for="bk15a-monto">Monto</label><output id="bk15a-montov"></output><input type="range" id="bk15a-monto" min="1" max="500" step="0.2" value="86.4"></div>
+<div class="ctl"><label for="bk15a-lim">Límite sin PIN del ejemplo (supuesto)</label><output id="bk15a-limv"></output><input type="range" id="bk15a-lim" min="10" max="200" step="10" value="50"></div>
+<div class="ctl"><label for="bk15a-con">Conexión del terminal</label><select id="bk15a-con"><option value="si">En línea</option><option value="no">Sin conexión (límite fuera de línea de ejemplo: 20)</option></select></div>
+<div class="btns"><button type="button" id="bk15a-sig" class="primary">Siguiente paso ▶</button><button type="button" id="bk15a-rei">Volver al inicio</button></div>
+<div class="readout texto" aria-live="polite"><div class="bk15a-p" id="bk15a-p"></div></div></div><div class="prose"><p>El sello de la compra de Patricia viaja en el campo 55 como datos <b>TLV</b> (<i>Tag-Length-Value</i>, etiqueta, longitud, valor). Los principales:</p><div class="tbl"><table><thead><tr><th>Etiqueta</th><th>Dato</th><th>Valor</th></tr></thead><tbody><tr><td><code>9F02</code></td><td>Monto</td><td><code>000000008640</code></td></tr><tr><td><code>5F2A</code></td><td>Moneda</td><td><code>0840</code> (dólar)</td></tr><tr><td><code>9A</code></td><td>Fecha</td><td><code>270306</code></td></tr><tr><td><code>9F36</code></td><td><b>ATC</b> (<i>Application Transaction Counter</i>, contador de compras de la tarjeta)</td><td><code>0119</code>, es decir la 281.ª</td></tr><tr><td><code>9F37</code></td><td>Número impredecible del terminal</td><td><code>7B2E91C4</code></td></tr><tr><td><code>9F27</code></td><td>Tipo de criptograma</td><td><code>80</code>: es un ARQC</td></tr><tr><td><code>9F26</code></td><td>El criptograma</td><td><code>3A9F1C7B52D0E864</code> (ficticio)</td></tr></tbody></table></div><p>El ATC solo sube. Si llega un sello con un contador que ya se usó, el banco sabe que alguien está repitiendo una compra.</p><p>Ahora intenta engañar al banco: copia los datos de una compra con banda y de una con chip.</p></div><div class="lab" id="15-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Clonar la banda</h3></div><p class="hint">Copia los datos de una compra hecha con banda y de una hecha con chip (datos simulados) e intenta usarlos en una compra nueva. Antes de pulsar, decide qué va a aceptar el banco.</p><style>
+[id="15-lab-2"] .bk15b-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}
+[id="15-lab-2"] .bk15b-c{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--paper);display:grid;gap:4px;font:500 .82rem var(--f-mono);word-break:break-all;align-content:start}
+[id="15-lab-2"] .bk15b-c h4{margin:0;font:700 .9rem var(--f-display)}
+</style>
+<div class="ctl"><label for="bk15b-tipo">¿Qué compra copia el ladrón?</label><select id="bk15b-tipo"><option value="banda">Una pagada deslizando la banda</option><option value="chip">Una pagada con el chip</option></select></div>
+<div class="ctl"><label for="bk15b-int">¿Qué intenta después?</label><select id="bk15b-int"></select></div>
+<div class="btns"><button type="button" id="bk15b-cap" class="primary">1. Copiar los datos de la compra</button><button type="button" id="bk15b-usar">2. Intentar la compra nueva</button></div>
+<div class="bk15b-g"><div class="bk15b-c" id="bk15b-copia"></div><div class="bk15b-c" id="bk15b-nueva"></div></div>
+<div class="readout texto" id="bk15b-out" aria-live="polite"></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Decodifica los datos de chip de una compra publicada</h3></div><p>Vas a leer los datos de chip de una transacción de ejemplo que un usuario compartió en el foro de <b>jPOS</b> (una biblioteca de código abierto para mensajes de pago), con la biblioteca de código abierto <b>ber-tlv</b>. Son datos de ejemplo, sin número de tarjeta. Crea un entorno virtual e instala la biblioteca:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>py -m venv emv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>.\emv\Scripts\Activate.ps1</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m pip install ber-tlv</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 -m venv emv</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>source emv/bin/activate</code><button type="button" class="copiar">Copiar</button></div><div class="cmd-l"><code>python -m pip install ber-tlv</code><button type="button" class="copiar">Copiar</button></div></div></div><p>Dos de los datos traen siglas nuevas: <b>TVR</b> (<i>Terminal Verification Results</i>, resultados de las verificaciones que hizo el terminal) y <b>AIP</b> (<i>Application Interchange Profile</i>, las capacidades que declara la tarjeta). Guarda esto como <code>chip.py</code> y ejecútalo con <code>python chip.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">from ber_tlv.tlv import Tlv</span>
+<span class="ln"></span>
+<span class="ln">datos = ("9F26085C2B1447476C64A7" "9F270180" "9F1012" "0110A080002A0000C32700000000000000FF"</span>
+<span class="ln">         "9F370456B7BFA0" "9F36021080" "95050080248800" "9A03220704" "9C0100"</span>
+<span class="ln">         "9F0206000000002000" "5F2A020566" "82023800")</span>
+<span class="ln">nombres = {0x9F26: "criptograma", 0x9F27: "tipo de criptograma", 0x9F10: "datos del emisor",</span>
+<span class="ln">           0x9F37: "número impredecible", 0x9F36: "contador (ATC)", 0x95: "verificaciones (TVR)",</span>
+<span class="ln">           0x9A: "fecha", 0x9C: "tipo de operación", 0x9F02: "monto", 0x5F2A: "moneda",</span>
+<span class="ln">           0x82: "capacidades (AIP)"}</span>
+<span class="ln"></span>
+<span class="ln">for etiqueta, valor in Tlv.parse(bytes.fromhex(datos)):</span>
+<span class="ln">    print(f"{etiqueta:&gt;4X}  {len(valor):2} bytes  {valor.hex().upper():36} {nombres[etiqueta]}")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Anota el monto, la moneda, el contador y el criptograma.</span></li><li><span>Cambia un carácter del monto y vuelve a correrlo. ¿Algo detecta el cambio?</span></li></ol><p><b>Qué observar:</b> el monto <code>000000002000</code> son 20,00; la moneda <code>0566</code> es el naira de Nigeria (ISO 4217); el contador <code>1080</code> en hexadecimal es la compra número 4 224 de la tarjeta; y el criptograma son 8 bytes. El decodificador no detecta nada al cambiar el monto: solo el emisor, que recalcula el criptograma con la clave del chip, podría descubrirlo.</p></div></section>
+<section><h2>Sin contacto y billeteras del teléfono: NFC, límites sin PIN y tokens</h2><div class="prose"><p>Acercar la tarjeta usa <b>NFC</b> (<i>Near Field Communication</i>, comunicación de campo cercano), un radio que funciona a pocos centímetros. El chip es el mismo y sigue firmando cada compra; lo que cambia es el canal. Para agilizar, muchos países fijan un <b>límite sin PIN</b> (<i>contactless limit</i>): por debajo no se pide verificación; por encima, PIN o el teléfono. El valor lo define cada país y red, y además el emisor lleva la cuenta de compras sin PIN seguidas para pedirlo de vez en cuando.</p><p>Las <b>billeteras</b> del teléfono (Apple Pay, Google Wallet) agregan una capa: la tarjeta real no se guarda en el teléfono. Se guarda un <b>token</b>, un número sustituto que solo sirve desde ese aparato, y claves que generan un criptograma por compra. La red traduce el token al número real en el camino al banco. Si te roban el teléfono, el banco anula el token sin reemplazar el plástico.</p></div><figure class="fig fig-flujo" id="15-diagrama-4"><div class="lienzo"><svg viewBox="0 0 720 270" role="img" aria-label="El pago con el teléfono. El teléfono presenta un token al terminal; el mensaje pasa por el adquirente a la red, que consulta su bóveda de tokens, sustituye el token por el número real y lo envía al emisor. El comercio nunca ve el número real.">
+<defs><marker id="bk15-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk15-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<rect x="5" y="60" width="122" height="60" rx="8" class="d-casa" />
+<text x="66" y="86.5" class="t t-b" text-anchor="middle">Teléfono</text>
+<text x="66" y="102.5" class="t t-s" text-anchor="middle">token y criptograma</text>
+<line x1="127" y1="90" x2="152" y2="90" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk15-4-apl)"/>
+<rect x="152" y="60" width="122" height="60" rx="8" class="c-tra" />
+<text x="213" y="86.5" class="t t-b" text-anchor="middle">Terminal</text>
+<text x="213" y="102.5" class="t t-s" text-anchor="middle">ve el token</text>
+<line x1="274" y1="90" x2="299" y2="90" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk15-4-apl)"/>
+<rect x="299" y="60" width="122" height="60" rx="8" class="caja" />
+<text x="360" y="86.5" class="t t-b" text-anchor="middle">Adquirente</text>
+<text x="360" y="102.5" class="t t-s" text-anchor="middle">ve el token</text>
+<line x1="421" y1="90" x2="446" y2="90" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk15-4-apl)"/>
+<rect x="446" y="60" width="122" height="60" rx="8" class="c-red" />
+<text x="507" y="86.5" class="t t-b" text-anchor="middle">Red</text>
+<text x="507" y="102.5" class="t t-s" text-anchor="middle">traduce</text>
+<line x1="568" y1="90" x2="593" y2="90" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk15-4-apl)"/>
+<rect x="593" y="60" width="122" height="60" rx="8" class="c-enl" />
+<text x="654" y="86.5" class="t t-b" text-anchor="middle">Emisor</text>
+<text x="654" y="102.5" class="t t-s" text-anchor="middle">ve la tarjeta</text>
+<rect x="446" y="180" width="122" height="56" rx="8" class="caja" />
+<text x="507" y="204.5" class="t t-b" text-anchor="middle">bóveda</text>
+<text x="507" y="220.5" class="t t-s" text-anchor="middle">token ↔ tarjeta</text>
+<line x1="507" y1="120" x2="507" y2="180" style="stroke:var(--c-red);stroke-width:2" marker-end="url(#bk15-4-red)" marker-start="url(#bk15-4-red)"/>
+<text x="210" y="30" class="t t-b k-enl" text-anchor="middle">aquí el número real no existe</text>
+<line x1="5" y1="42" x2="421" y2="42" style="stroke:var(--c-enl);stroke-width:2"/>
+<text x="580" y="30" class="t t-b k-apl" text-anchor="middle">aquí sí</text>
+<line x1="446" y1="42" x2="715" y2="42" style="stroke:var(--c-apl);stroke-width:2"/>
+</svg></div><figcaption><b>El pago con el teléfono.</b> El teléfono presenta un token al terminal; el mensaje pasa por el adquirente y llega a la red, que consulta su bóveda de tokens, lo cambia por el número de la tarjeta y lo manda al emisor. El terminal y el comercio nunca ven el número real.</figcaption></figure><div class="prose"><p>El comercio electrónico usa la misma idea con otros tokens: se ve en <a href="16-pasarelas-de-pago.html">Pasarelas de pago</a>.</p></div></section>
+<section><h2>SoftPOS y <i>Tap to Phone</i>: el teléfono del comercio como terminal</h2><div class="prose"><p>Si el terminal es un computador con antena NFC, un teléfono también puede serlo. Con <b>SoftPOS</b> o <b>Tap to Phone</b>, el comerciante instala una aplicación y cobra acercando la tarjeta a su propio teléfono. Apple lo anunció para el iPhone en febrero de 2022 (<i>Tap to Pay on iPhone</i>), y hay equivalentes en Android.</p><p>El problema es que un teléfono de uso general no es un aparato blindado. El PCI SSC publicó en noviembre de 2022 el estándar <b>MPoC</b> (<i>Mobile Payments on COTS</i>, pagos móviles en equipos comerciales de uso general), que combina dos anteriores: el de ingresar el PIN en la pantalla y el de cobrar sin contacto. Se apoya en la seguridad del software, en comprobaciones del teléfono desde un servidor y en las reglas de la red; un teléfono alterado debe quedar bloqueado.</p><p>Sirve sobre todo para quien no justifica un terminal: un vendedor ambulante, un técnico a domicilio o la segunda caja en temporada alta.</p></div></section>
+<section><h2>La gestión de terminales (TMS): carga de aplicaciones, parámetros, claves y actualizaciones a distancia</h2><div class="prose"><p>Un adquirente puede tener decenas de miles de terminales. Los administra un <b>TMS</b> (<i>Terminal Management System</i>, sistema de gestión de terminales), que, a distancia:</p><ul><li>carga y actualiza <b>aplicaciones</b> y <i>kernels</i>;</li><li>cambia <b>parámetros</b>: límites, tablas de <b>BIN</b> (<i>Bank Identification Number</i>, los primeros dígitos de la tarjeta, que identifican al emisor), redes aceptadas, textos de pantalla, horario de cierre;</li><li>instala <b>claves</b>, con protocolos que evitan que viajen en claro (ver <a href="21-criptografia-bancaria.html">Criptografía bancaria</a>);</li><li>junta <b>estado</b>: batería, señal, versión, errores, y avisa cuando uno deja de reportarse.</li></ul></div><figure class="fig fig-arquitectura" id="15-diagrama-5"><div class="lienzo"><svg viewBox="0 0 720 300" role="img" aria-label="Gestión de terminales a distancia: el TMS del adquirente envía aplicaciones, parámetros y claves a los terminales y recibe de ellos inventario, estado y alertas.">
+<defs><marker id="bk15-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk15-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker></defs>
+<rect x="20" y="100" width="170" height="90" rx="8" class="c-tra" />
+<text x="105.0" y="133.5" class="t t-b" text-anchor="middle">TMS</text>
+<text x="105.0" y="149.5" class="t t-s" text-anchor="middle">del adquirente</text>
+<text x="105.0" y="165.5" class="t t-s" text-anchor="middle">consola</text>
+<rect x="300" y="110" width="110" height="70" rx="8" class="c-red" />
+<text x="355.0" y="141.5" class="t t-b" text-anchor="middle">red</text>
+<text x="355.0" y="157.5" class="t t-s" text-anchor="middle">cifrada</text>
+<rect x="540" y="40" width="160" height="60" rx="8" class="c-fis" />
+<text x="620.0" y="66.5" class="t t-b" text-anchor="middle">caja 1</text>
+<text x="620.0" y="82.5" class="t t-s" text-anchor="middle">versión y claves</text>
+<line x1="410" y1="145" x2="540" y2="70" style="stroke:var(--c-red);stroke-width:2"/>
+<rect x="540" y="130" width="160" height="60" rx="8" class="c-fis" />
+<text x="620.0" y="156.5" class="t t-b" text-anchor="middle">caja 2</text>
+<text x="620.0" y="172.5" class="t t-s" text-anchor="middle">versión y claves</text>
+<line x1="410" y1="145" x2="540" y2="160" style="stroke:var(--c-red);stroke-width:2"/>
+<rect x="540" y="220" width="160" height="60" rx="8" class="c-fis" />
+<text x="620.0" y="246.5" class="t t-b" text-anchor="middle">terminal móvil</text>
+<text x="620.0" y="262.5" class="t t-s" text-anchor="middle">versión y claves</text>
+<line x1="410" y1="145" x2="540" y2="250" style="stroke:var(--c-red);stroke-width:2"/>
+<line x1="190" y1="126" x2="300" y2="126" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk15-5-apl)"/>
+<text x="245" y="115" class="t t-s" text-anchor="middle">baja ↓</text>
+<line x1="300" y1="166" x2="190" y2="166" style="stroke:var(--c-enl);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk15-5-enl)"/>
+<text x="245" y="186" class="t t-s" text-anchor="middle">sube ↑</text>
+<text x="105" y="70" class="t t-s k-apl" text-anchor="middle">aplicaciones, parámetros, claves</text>
+<text x="105" y="218" class="t t-s k-enl" text-anchor="middle">inventario, estado, alertas</text>
+<text x="360" y="290" class="t t-s t-m" text-anchor="middle">se despliega por grupos, con vuelta atrás</text>
+</svg></div><figcaption><b>La gestión a distancia.</b> A la izquierda, el TMS del adquirente; en el centro, la red; a la derecha, los terminales. Flechas de bajada: aplicaciones, parámetros y claves. Flechas de subida: inventario, estado y alertas.</figcaption></figure><div class="prose"><p>Un detalle práctico: una actualización de parámetros mal hecha puede dejar a miles de comercios sin cobrar a la vez. Por eso se despliega por grupos, con vuelta atrás.</p></div></section>
+<section><h2>Comunicaciones del POS: telefonía, Ethernet, wifi, datos móviles y la red privada del adquirente</h2><div class="prose"><p>El terminal necesita un camino hasta el adquirente, y la elección depende del local:</p><div class="tbl"><table><thead><tr><th>Medio</th><th>Cuándo</th><th>A cuidar</th></tr></thead><tbody><tr><td><b>Línea telefónica</b> (marcado, <i>dial-up</i>)</td><td>equipos antiguos o zonas sin otra cosa</td><td>lento: conecta en cada venta; en retirada</td></tr><tr><td><b>Ethernet</b> (cable de red)</td><td>cajas fijas de supermercados</td><td>separar la red de pagos del resto</td></tr><tr><td><b>Wifi</b></td><td>restaurantes y tiendas</td><td>contraseña, red aparte para pagos</td></tr><tr><td><b>Datos móviles</b> (4G/5G con <b>SIM</b> propia, <i>Subscriber Identity Module</i>, la tarjeta que identifica la línea móvil)</td><td>terminales portátiles, ferias, taxis</td><td>cobertura y plan de datos</td></tr><tr><td><b>Red privada del adquirente</b> (<b>APN</b> privado, <i>Access Point Name</i>, nombre del punto de acceso a la red de datos; enlaces dedicados)</td><td>cadenas grandes</td><td>costo y redundancia</td></tr></tbody></table></div><p>En todos los casos, los datos van cifrados desde el terminal (el estándar <b>TLS</b>, <i>Transport Layer Security</i>, seguridad de la capa de transporte, y a menudo cifrado de punta a punta propio de pagos), de modo que la red del comercio solo transporta un sobre cerrado. Muchos terminales tienen dos caminos y pasan al segundo si el primero cae. La red por dentro está en <a href="https://aaramirez.github.io/redes-de-computadoras/temario.html" target="_blank" rel="noopener">Redes de computadoras</a>.</p></div></section>
+<section><h2>La red del adquirente, los agregadores de pago y los facilitadores para pequeños comercios</h2><div class="prose"><p>El terminal no habla con los bancos: habla con su <b>adquirente</b> (<i>acquirer</i>), el que tiene el contrato con el comercio. El adquirente agrupa a todos sus terminales, enruta cada venta a la red que corresponde (como las de <a href="12-tarjetas-y-redes.html">Tarjetas y redes</a>), responde por el comercio ante las redes y le deposita el dinero menos la comisión.</p><p>Para un puesto pequeño, firmar directo con un adquirente puede ser demasiado papeleo. De ahí los <b>agregadores de pago</b> y <b>facilitadores</b> (<i>payment facilitators</i>, o <i>PayFac</i>): ellos tienen el contrato con el adquirente y dan de alta a cientos de miles de comercios pequeños bajo su paraguas, a menudo en minutos y con un lector barato. El precio de esa comodidad es que responden por ellos y, por tanto, los vigilan y pueden retener fondos.</p></div><figure class="fig fig-arquitectura" id="15-diagrama-6"><div class="lienzo"><svg viewBox="0 0 720 330" role="img" aria-label="Dos caminos hasta las redes. Arriba, Supermercados La Plaza firma directo con Adquirencia Ejemplo y usa su red privada. Abajo, tres comercios pequeños entran por un facilitador, que tiene un solo contrato con el adquirente. Del adquirente, a la red de tarjetas y al emisor.">
+<defs><marker id="bk15-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk15-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk15-6-mut" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk15-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="10" y="20" width="170" height="56" rx="8" class="d-casa" />
+<text x="95.0" y="44.5" class="t t-b" text-anchor="middle">Supermercados</text>
+<text x="95.0" y="60.5" class="t t-s" text-anchor="middle">La Plaza</text>
+<rect x="10" y="130" width="150" height="44" rx="8" class="d-casa" />
+<text x="85.0" y="156.5" class="t t-b" text-anchor="middle">puesto de frutas</text>
+<line x1="160" y1="152" x2="230" y2="212" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk15-6-mut)"/>
+<rect x="10" y="190" width="150" height="44" rx="8" class="d-casa" />
+<text x="85.0" y="216.5" class="t t-b" text-anchor="middle">peluquería</text>
+<line x1="160" y1="212" x2="230" y2="212" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk15-6-mut)"/>
+<rect x="10" y="250" width="150" height="44" rx="8" class="d-casa" />
+<text x="85.0" y="276.5" class="t t-b" text-anchor="middle">taxi</text>
+<line x1="160" y1="272" x2="230" y2="212" style="stroke:var(--muted);stroke-width:2" marker-end="url(#bk15-6-mut)"/>
+<rect x="230" y="185" width="150" height="56" rx="8" class="c-tra" />
+<text x="305.0" y="209.5" class="t t-b" text-anchor="middle">facilitador</text>
+<text x="305.0" y="225.5" class="t t-s" text-anchor="middle">un contrato</text>
+<rect x="440" y="100" width="150" height="60" rx="8" class="c-apl" />
+<text x="515.0" y="126.5" class="t t-b" text-anchor="middle">Adquirencia</text>
+<text x="515.0" y="142.5" class="t t-s" text-anchor="middle">Ejemplo</text>
+<line x1="180" y1="48" x2="440" y2="118" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk15-6-apl)"/>
+<text x="300" y="58" class="t t-s" text-anchor="middle">red privada</text>
+<line x1="380" y1="213" x2="440" y2="140" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk15-6-tra)"/>
+<rect x="626" y="100" width="84" height="60" rx="8" class="c-enl" />
+<text x="668.0" y="126.5" class="t t-b" text-anchor="middle">red y</text>
+<text x="668.0" y="142.5" class="t t-s" text-anchor="middle">emisor</text>
+<line x1="590" y1="130" x2="626" y2="130" style="stroke:var(--c-enl);stroke-width:2" marker-end="url(#bk15-6-enl)"/>
+<text x="120" y="320" class="t t-s t-m" text-anchor="middle">comercios pequeños</text>
+</svg></div><figcaption><b>Dos caminos hasta las redes.</b> Arriba, el supermercado firma directo con Adquirencia Ejemplo, con su red privada. Abajo, muchos comercios pequeños entran por un facilitador, que tiene un solo contrato con el adquirente. Los dos terminan en la red de tarjetas y en el emisor.</figcaption></figure><div class="prose"><p>Sigue más allá en <a href="https://aaramirez.github.io/puntos-de-venta/temario.html" target="_blank" rel="noopener">Puntos de venta</a>: aquí te llevas qué pasa entre la tarjeta y el adquirente; allá está el terminal a fondo, su certificación y la operación de un parque completo.</p></div><div class="caso"><b>Un caso real</b><p>Un comercio de la región descubrió que un empleado había reemplazado un terminal de la barra por uno casi idéntico, para capturar tarjetas. Lo delató el inventario: el número de serie del equipo conectado no coincidía con el registrado en el TMS. Desde entonces revisa los sellos y los números de serie al abrir cada turno.</p></div><div class="ml"><b>En la práctica</b><p>Si eres comerciante o atiendes a uno: no dejes un terminal sin vigilancia, revisa que no tenga piezas añadidas, no permitas que un «técnico» no anunciado se lo lleve y pide siempre que el cliente marque su PIN sin que lo veas. Si un chip no lee, desconfía antes de deslizar.</p></div><div class="prose"><p><b>Lo que te llevas:</b> el chip firma cada compra con una clave que no sale de la tarjeta; el terminal dialoga con él, cifra lo que viaja y entrega la venta a su adquirente.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué la banda magnética se puede copiar y el chip no?</summary><p>La banda entrega los mismos datos cada vez; el chip calcula con una clave que no sale de la tarjeta un sello distinto para cada compra.</p></details><details><summary>¿Qué es el CVM y cuáles son los más comunes?</summary><p>El método para verificar a la persona: PIN en línea, PIN fuera de línea, firma, sin verificación y el del teléfono (CDCVM).</p></details><details><summary>¿Qué quiere decir un criptograma de tipo ARQC?</summary><p>Que el chip pide que el terminal consulte al emisor en línea.</p></details><details><summary>¿Para qué sirve el contador de transacciones (ATC)?</summary><p>Sube en cada compra; un valor repetido delata que alguien está reutilizando datos.</p></details><details><summary>¿Qué se guarda en la billetera del teléfono en lugar de la tarjeta?</summary><p>Un token, un número sustituto ligado a ese aparato, con claves para generar criptogramas.</p></details><details><summary>¿Qué hace un facilitador de pagos?</summary><p>Tiene el contrato con el adquirente y da de alta a muchos comercios pequeños bajo su propio nombre, asumiendo parte del riesgo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué pasa en la caja si la tabla de BIN del terminal está desactualizada y llega una tarjeta de un rango nuevo?<small>Pista: busca «BIN table update payment terminal».</small></li><li>¿Cuál es hoy el límite de compra sin PIN en tu país y después de cuántas compras seguidas te vuelve a pedir el PIN tu emisor?<small>Pista: mira el sitio de tu banco o de la red de tarjetas.</small></li><li>¿Qué es la autenticación dinámica de datos (DDA y CDA) frente a la estática?<small>Pista: busca «EMV SDA DDA CDA».</small></li><li>¿Cómo se protegen las claves de un terminal con DUKPT?<small>Pista: busca «DUKPT ANSI X9.24» o lee el capítulo de criptografía bancaria.</small></li><li>¿Qué es la emulación de tarjeta por servidor (HCE) en Android?<small>Pista: busca «Android host-based card emulation».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.emvco.com/emv-technologies/emv-contact-chip/" target="_blank" rel="noopener">EMVCo: la tecnología del chip de contacto (inglés) <small>norma</small></a><a class="vid" href="https://www.emvco.com/news/emvco-publishes-emv-contactless-kernel-specification/" target="_blank" rel="noopener">EMVCo: publicación del kernel 8 sin contacto (inglés) <small>lectura</small></a><a class="vid" href="https://www.pcisecuritystandards.org/standards/mobile-payments-on-cots/" target="_blank" rel="noopener">PCI SSC: pagos en teléfonos comerciales, MPoC (inglés) <small>norma</small></a><a class="vid" href="https://www.apple.com/newsroom/2022/02/apple-unveils-contactless-payments-via-tap-to-pay-on-iphone/" target="_blank" rel="noopener">Apple: Tap to Pay on iPhone (inglés) <small>lectura</small></a><a class="vid" href="https://groups.google.com/g/jpos-users/c/Zl1vDxzgT28" target="_blank" rel="noopener">El foro de jPOS con los datos de chip de la práctica (inglés) <small>lectura</small></a><a class="vid" href="https://github.com/toumilov/python-ber-tlv" target="_blank" rel="noopener">ber-tlv: el decodificador de la práctica (inglés) <small>código</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let n=0;
+  const d=v=>v.toFixed(2).replace('.',',');
+  function pasos(){
+    const m=$('#bk15a-modo').value,x=+$('#bk15a-monto').value,l=+$('#bk15a-lim').value,on=$('#bk15a-con').value==='si';
+    const P=[['Terminal','Pide la tarjeta y muestra '+d(x)+'.']];
+    if(m==='mag'){
+      P.push(['Banda','Lee número, vencimiento y código de servicio: empieza por 2, así que la tarjeta tiene chip.']);
+      P.push(['Terminal','Rechaza deslizar y pide insertar la tarjeta. Solo si el chip no se puede leer, caería a la banda (repliegue) y marcaría el modo de entrada como tal.']);
+      return P;
+    }
+    P.push(['Selección','El terminal y la tarjeta acuerdan la aplicación de débito (AID).']);
+    P.push(['Lectura',m==='tel'?'Lee un token (no el número real) y las capacidades del teléfono.':'Lee número, vencimiento y capacidades de la tarjeta.']);
+    P.push(['Autenticación',m==='tel'?'El teléfono prueba que es una billetera válida.':'Comprueba con criptografía que la tarjeta no es una copia burda.']);
+    let cvm;
+    if(m==='tel')cvm='CDCVM: el teléfono ya verificó la huella o la cara; no importa el monto.';
+    else if(m==='ins')cvm=on?'PIN en línea: se cifra en el teclado y viajará al emisor.':'PIN fuera de línea: sin conexión, lo verifica el propio chip; no viaja a ningún banco.';
+    else cvm=x<=l?'Sin verificación: '+d(x)+' no supera el límite de '+l+'.':(on?'PIN: '+d(x)+' supera el límite de '+l+'.':'PIN: '+d(x)+' supera el límite de '+l+', pero al acercar la tarjeta el PIN se comprueba en línea y no hay conexión.');
+    P.push(['CVM',cvm]);
+    const needPin=on&&(m==='ins'||(m==='nfc'&&x>l));
+    if(on){
+      P.push(['Riesgo','El terminal está conectado y la tarjeta de débito pide ir en línea.']);
+      P.push(['Chip',(m==='tel'?'El teléfono':'El chip')+' firma la compra: criptograma ARQC («pregunta al banco»).']);
+      P.push(['Emisor','Verifica el ARQC'+(needPin?', el PIN':'')+', el saldo y el fraude; contesta 00 con ARPC.']);
+      P.push(['Cierre','El chip emite el certificado TC: aprobada. El terminal imprime.']);
+    } else {
+      const ok=x<=20&&!(m==='nfc'&&x>l);
+      P.push(['Riesgo','Sin conexión: el terminal aplica su límite fuera de línea de 20.']);
+      P.push(['Chip',ok?'La tarjeta y el terminal deciden solos: certificado TC, aprobada. La compra se informa después y el banco no la ha visto.':'La tarjeta devuelve AAC: rechazada. Sin conexión no se pide aprobar un monto así.']);
+    }
+    return P;
+  }
+  function draw(){
+    const P=pasos();if(n>=P.length)n=P.length-1;
+    $('#bk15a-montov').textContent=d(+$('#bk15a-monto').value);
+    $('#bk15a-limv').textContent=$('#bk15a-lim').value;
+    $('#bk15a-p').innerHTML=P.slice(0,n+1).map((p,i)=>'<div class="'+(i===n?'last':'')+'"><b>'+(i+1)+' · '+p[0]+'</b><span>'+p[1]+'</span></div>').join('');
+    $('#bk15a-sig').disabled=n>=P.length-1;
+  }
+  $('#bk15a-sig').addEventListener('click',()=>{n++;draw();});
+  $('#bk15a-rei').addEventListener('click',()=>{n=0;draw();});
+  ['#bk15a-modo','#bk15a-con'].forEach(q=>$(q).addEventListener('change',()=>{n=0;draw();}));
+  ['#bk15a-monto','#bk15a-lim'].forEach(q=>$(q).addEventListener('input',()=>{n=0;draw();}));
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // criptograma simulado (no es EMV real): resumen de clave secreta, monto, contador y número del terminal
+  function sello(monto,atc,num){const t='CLAVE-DENTRO-DEL-CHIP|'+monto+'|'+atc+'|'+num;let a=0x811c9dc5,b=0x9e3779b9;for(let i=0;i<t.length;i++){a=Math.imul(a^t.charCodeAt(i),16777619);b=Math.imul(b^t.charCodeAt(i),2246822519);}
+    return ((a>>>0).toString(16).padStart(8,'0')+(b>>>0).toString(16).padStart(8,'0')).toUpperCase();}
+  const OPC={banda:[['copia','Grabar la banda en otra tarjeta y comprar 450,00']],
+    chip:[['repite','Reenviar el mismo sello con la misma compra'],['monto','Reenviar el sello cambiando el monto a 450,00'],['banda','Fabricar una banda con los datos del chip y deslizarla']]};
+  let copiado=false;
+  const track='4555011058622208=31012010000012300000';
+  function opciones(){$('#bk15b-int').innerHTML=OPC[$('#bk15b-tipo').value].map(o=>'<option value="'+o[0]+'">'+o[1]+'</option>').join('');}
+  function reset(){copiado=false;$('#bk15b-copia').innerHTML='<h4>Lo que el ladrón tiene</h4><span>nada todavía</span>';$('#bk15b-nueva').innerHTML='<h4>La compra nueva</h4><span>sin intentar</span>';$('#bk15b-out').innerHTML='<span>Decide antes de pulsar: ¿lo aceptará el banco?</span>';$('#bk15b-usar').disabled=true;}
+  function copiar(){copiado=true;$('#bk15b-usar').disabled=false;
+    $('#bk15b-copia').innerHTML=$('#bk15b-tipo').value==='banda'
+      ?'<h4>Lo que el ladrón tiene</h4><span>pista 2: '+track+'</span><span>número, vencimiento 01/31, código de servicio 201, código de verificación de la banda</span>'
+      :'<h4>Lo que el ladrón tiene</h4><span>número …2208 y vencimiento</span><span>monto 86,40 · ATC 0119 · número del terminal 7B2E91C4</span><span>sello '+sello('86.40',281,'7B2E91C4')+'</span><span>(sin la clave: nunca salió del chip)</span>';
+    $('#bk15b-nueva').innerHTML='<h4>La compra nueva</h4><span>sin intentar</span>';}
+  function usar(){
+    if(!copiado)return;const t=$('#bk15b-tipo').value,i=$('#bk15b-int').value;let n,ok,why;
+    if(t==='banda'){n='<span>pista 2: '+track+'</span><span>monto 450,00</span>';ok=true;why='El banco recibe los mismos datos de siempre y no tiene con qué distinguir la copia del original. Solo el código de servicio 201 (hay chip) puede hacer que un terminal pida insertar; si el terminal o el emisor no lo comprueban, pasa. El antifraude es la siguiente barrera.';}
+    else if(i==='repite'){n='<span>ATC 0119 · sello '+sello('86.40',281,'7B2E91C4')+'</span>';ok=false;why='El sello es correcto para esa compra, pero el banco ya recibió el contador 0119. Un contador repetido se rechaza.';}
+    else if(i==='monto'){n='<span>monto 450,00 · ATC 0119</span><span>sello enviado: '+sello('86.40',281,'7B2E91C4')+'</span><span>sello que el banco calcula: '+sello('450.00',281,'7B2E91C4')+'</span>';ok=false;why='El banco recalcula el sello con su copia de la clave y el monto de 450,00: no coinciden. El sello estaba atado a 86,40.';}
+    else {n='<span>banda fabricada con número, vencimiento y el iCVV del chip</span><span>modo de entrada: banda</span>';ok=false;why='El código de verificación leído del chip (iCVV) es distinto del de la banda, y el emisor lo comprueba: rechazo. Además, el código de servicio anuncia chip.';}
+    $('#bk15b-nueva').innerHTML='<h4>La compra nueva</h4>'+n;
+    $('#bk15b-out').innerHTML='<span class="'+(ok?'warn':'ok')+' big">'+(ok?'APROBADA: el fraude funciona':'RECHAZADA')+'</span><span>'+why+'</span>';
+  }
+  $('#bk15b-tipo').addEventListener('change',()=>{opciones();reset();});
+  $('#bk15b-int').addEventListener('change',()=>{$('#bk15b-nueva').innerHTML='<h4>La compra nueva</h4><span>sin intentar</span>';$('#bk15b-out').innerHTML='<span>Decide antes de pulsar: ¿lo aceptará el banco?</span>';});
+  $('#bk15b-cap').addEventListener('click',copiar);
+  $('#bk15b-usar').addEventListener('click',usar);
+  opciones();reset();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Banca para empresas · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="banca-para-empresas">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 10 DE 24</span><h1>Banca para empresas: cash management y pagos masivos</h1><p class="lede">El sueldo de Patricia no llega porque alguien pagó una transferencia: llega porque su empresa cargó un archivo con 500 líneas, el banco lo validó, dos personas lo firmaron y el core lo abonó. Este capítulo sigue ese archivo y los controles que evitan que una empresa pague dos veces, pague mal o pague a un estafador.</p><p class="descargas"><a href="10-banca-para-empresas.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Miércoles 31 de marzo de 2027, el último día hábil del mes. A media mañana, a Patricia Rojas le vibra el celular en el mostrador de la farmacia: un abono de <b>1 450</b> dólares en su cuenta de ahorro <code>21-0045871-3</code>, con la leyenda «Nómina marzo 2027». Nadie en la farmacia fue a una oficina del banco ni escribió su número de cuenta a mano. Dos días antes, <b>Leticia Valdés</b>, la tesorera de Farmacias Ejemplo, subió un archivo con los sueldos de los 500 empleados; la mañana del 31, el gerente general, <b>Wilfredo Arenas</b>, le puso la segunda firma. El banco hizo el resto.</p><p>Para el banco, Farmacias Ejemplo es un cliente muy distinto de Patricia. No pide una tarjeta ni revisa el saldo en el bus: mueve cientos de pagos a la vez, tiene varias personas con distintos permisos y un sistema contable propio. La banca para empresas se diseña alrededor de eso, y el canal deja de ser una pantalla para convertirse en un <b>proceso</b>.</p></div><figure class="fig fig-flujo" id="10-diagrama-1"><div class="lienzo"><svg viewBox="0 0 720 430" role="img" aria-label="Diagrama de secuencia de la nómina de marzo: Leticia sube el archivo de 500 líneas al portal, el motor de validaciones lo revisa y devuelve líneas válidas y rechazadas, Leticia firma, Wilfredo firma como segunda persona, el portal ordena el pago al core, que debita la cuenta de la farmacia y abona las cuentas, y el banco devuelve un archivo de respuesta.">
+<defs><marker id="bk10-d1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk10-d1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk10-d1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk10-d1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="6.0" y="10" width="132" height="46" rx="9" class="d-casa"/>
+<text x="72.0" y="29.0" class="t t-b" text-anchor="middle">Leticia</text>
+<text x="72.0" y="45.0" class="t" text-anchor="middle" style="font-size:12px">tesorería</text>
+<line x1="72.0" y1="56" x2="72.0" y2="420" class="vida"/>
+<rect x="150.0" y="10" width="132" height="46" rx="9" class="c-apl"/>
+<text x="216.0" y="29.0" class="t t-b" text-anchor="middle">Portal</text>
+<text x="216.0" y="45.0" class="t" text-anchor="middle" style="font-size:12px">de empresas</text>
+<line x1="216.0" y1="56" x2="216.0" y2="420" class="vida"/>
+<rect x="294.0" y="10" width="132" height="46" rx="9" class="c-tra"/>
+<text x="360.0" y="29.0" class="t t-b" text-anchor="middle">Validaciones</text>
+<text x="360.0" y="45.0" class="t" text-anchor="middle" style="font-size:12px">del banco</text>
+<line x1="360.0" y1="56" x2="360.0" y2="420" class="vida"/>
+<rect x="438.0" y="10" width="132" height="46" rx="9" class="d-casa"/>
+<text x="504.0" y="29.0" class="t t-b" text-anchor="middle">Wilfredo</text>
+<text x="504.0" y="45.0" class="t" text-anchor="middle" style="font-size:12px">gerente</text>
+<line x1="504.0" y1="56" x2="504.0" y2="420" class="vida"/>
+<rect x="582.0" y="10" width="132" height="46" rx="9" class="c-red"/>
+<text x="648.0" y="29.0" class="t t-b" text-anchor="middle">Core</text>
+<text x="648.0" y="45.0" class="t" text-anchor="middle" style="font-size:12px">del banco</text>
+<line x1="648.0" y1="56" x2="648.0" y2="420" class="vida"/>
+<path d="M75.0 90L213.0 90" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk10-d1-apl)"/>
+<text x="144.0" y="84" class="t" text-anchor="middle" style="font-size:12px">① archivo: 500 líneas</text>
+<path d="M219.0 130L357.0 130" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk10-d1-tra)"/>
+<text x="288.0" y="124" class="t" text-anchor="middle" style="font-size:12px">② revisar formato, cuentas, totales</text>
+<path d="M357.0 170L219.0 170" class="ln ln-d s-tra" style="stroke-width:2" marker-end="url(#bk10-d1-tra)"/>
+<text x="288.0" y="164" class="t" text-anchor="middle" style="font-size:12px">③ válidas y rechazadas</text>
+<path d="M75.0 215L213.0 215" class="ln s-enl" style="stroke-width:2" marker-end="url(#bk10-d1-enl)"/>
+<text x="144.0" y="209" class="t" text-anchor="middle" style="font-size:12px">④ firma A</text>
+<path d="M501.0 255L219.0 255" class="ln s-enl" style="stroke-width:2" marker-end="url(#bk10-d1-enl)"/>
+<text x="360.0" y="249" class="t" text-anchor="middle" style="font-size:12px">⑤ firma B (otra persona)</text>
+<path d="M219.0 300L645.0 300" class="ln s-red" style="stroke-width:2" marker-end="url(#bk10-d1-red)"/>
+<text x="432.0" y="294" class="t" text-anchor="middle" style="font-size:12px">⑥ ordena el pago de las líneas válidas</text>
+<text x="640.0" y="325" class="t" text-anchor="end" style="font-size:12px">debita a la farmacia</text>
+<text x="640.0" y="341" class="t" text-anchor="end" style="font-size:12px">y abona las cuentas</text>
+<path d="M645.0 375L219.0 375" class="ln ln-d s-red" style="stroke-width:2" marker-end="url(#bk10-d1-red)"/>
+<text x="432.0" y="369" class="t" text-anchor="middle" style="font-size:12px">⑦ resultado por línea</text>
+<path d="M213.0 405L75.0 405" class="ln ln-d s-apl" style="stroke-width:2" marker-end="url(#bk10-d1-apl)"/>
+<text x="144.0" y="399" class="t" text-anchor="middle" style="font-size:12px">archivo de respuesta</text>
+</svg></div><figcaption><b>La nómina de marzo, de punta a punta.</b> Cinco participantes: Leticia (tesorería de Farmacias Ejemplo), el portal de empresas de Banco Ejemplo, el motor de validaciones, Wilfredo (gerente general) y el <b>core</b> (<i>core banking system</i>, el sistema central que lleva las cuentas y los saldos). El tiempo corre hacia abajo. ① Leticia sube el archivo de 500 líneas. ② El portal lo pasa al motor, que revisa el formato, las cuentas y los totales. ③ Vuelve el resultado: líneas válidas y rechazadas. ④ Leticia firma. ⑤ Wilfredo firma como segunda persona. ⑥ El portal ordena el pago al <i>core</i>, que debita la cuenta de la farmacia y abona las cuentas. ⑦ El banco devuelve un archivo de respuesta con el resultado de cada línea.</figcaption></figure></section>
+<section><h2>Qué necesita una tesorería: ver, pagar, cobrar y conciliar</h2><div class="prose"><p><b>Cash management</b> (<i>cash management</i>, gestión de efectivo y cobros) es el conjunto de servicios con los que un banco ayuda a una empresa a saber cuánto dinero tiene, a moverlo y a saber de dónde vino. La palabra «efectivo» engaña: casi todo es dinero en cuentas.</p></div><div class="analogia"><b>Imagínalo así</b><p>Una tesorería es como la cocina de un restaurante grande. No importa solo que haya comida en la despensa: hay que saber cuánta hay en cada cámara (los saldos), sacar platos a tiempo (los pagos), recibir las entregas (los cobros) y, al cerrar, que lo que salió coincida con lo que se anotó (la conciliación).</p></div><div class="prose"><p>Leticia necesita cuatro cosas, y las cuatro son una función del banco:</p><div class="tbl"><table><thead><tr><th>Necesidad</th><th>Qué hace el banco</th><th>Ejemplo en Farmacias Ejemplo</th></tr></thead><tbody><tr><td><b>Ver</b></td><td>saldos y movimientos de sus cuentas, en línea y en un archivo diario</td><td>la cuenta corriente <code>11-0000820-5</code>, por donde entran las ventas y salen los sueldos y los pagos</td></tr><tr><td><b>Pagar</b></td><td>pagos uno por uno o masivos, con aprobación</td><td>sueldos, proveedores de medicamentos, impuestos</td></tr><tr><td><b>Cobrar</b></td><td>recaudo por varios canales con una referencia por pago</td><td>las ventas de las sucursales y los planes de fidelidad</td></tr><tr><td><b>Conciliar</b></td><td>decir qué movimiento corresponde a qué factura o cobro</td><td>que la factura <code>FAC-2027-0881</code> aparezca pagada en la contabilidad</td></tr></tbody></table></div><p><b>Conciliar</b> (<i>reconcile</i>) es el verbo que más se repite: casar lo que dice el banco con lo que dice la contabilidad de la empresa. Si el banco solo informa «cargo 12 600,00», alguien tiene que adivinar qué fue. Si informa la referencia de la factura, la máquina lo casa sola.</p><p>Otras empresas, con una cuenta por sucursal o por filial, agregan una quinta función, la <b>concentración de saldos</b> (<i>cash pooling</i>): al final del día, el saldo de esas cuentas se barre a una cuenta principal para que el dinero no quede quieto en veinte lugares. El banco lo hace con reglas programadas: «a las 18:00, deja en cada cuenta 500 y mueve el resto». Farmacias Ejemplo no la necesita: todo entra y sale de su única cuenta corriente.</p></div></section>
+<section><h2>Usuarios, perfiles y límites: quién carga, quién aprueba y hasta cuánto</h2><div class="prose"><p>En la banca personal hay un usuario: tú. En la de empresas hay muchos, y no todos pueden lo mismo. El banco arma esa estructura con tres piezas:</p><ul><li><b>Usuario</b> (<i>user</i>): cada persona entra con su propia identidad. Nunca se comparte una clave entre dos personas: se perdería el rastro de quién hizo qué.</li><li><b>Perfil</b> o <b>rol</b> (<i>role</i>): el conjunto de permisos. Leticia consulta, carga y firma por tesorería; Wilfredo consulta y firma por gerencia; un auxiliar contable solo consulta y baja extractos.</li><li><b>Límite</b> (<i>limit</i>): cuánto puede autorizar cada perfil, por operación, por día y por tipo de pago.</li></ul><p>La regla más importante se llama <b>segregación de funciones</b> (<i>segregation of duties</i>): quien prepara un pago no puede autorizarlo solo. Puede poner una firma, como Leticia con la nómina, pero hace falta otra persona; incluso cuando la regla pide una sola firma, es de alguien distinto de quien cargó el pago. Así, para robar hacen falta dos de acuerdo, o engañar a dos.</p><p>El banco guarda además un <b>rastro de auditoría</b> (<i>audit trail</i>): quién cargó, quién aprobó, desde qué equipo y red, y a qué hora. Cuando algo sale mal, ese registro es lo primero que se mira.</p></div><figure class="fig fig-esquema" id="10-diagrama-2"><div class="lienzo"><svg viewBox="0 0 660 330" role="img" aria-label="Arriba, tres perfiles: un auxiliar que solo consulta, Leticia que consulta, carga y firma como grupo A, y Wilfredo que consulta y firma como grupo B. Abajo, la regla por montos: un pago pequeño sale con una firma de alguien distinto de quien lo cargó, uno mediano exige A y B y uno grande exige además una tercera firma.">
+<defs><marker id="bk10-d2-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="10" width="200" height="72" rx="9" class="caja"/>
+<text x="110.0" y="42.0" class="t t-b" text-anchor="middle">Auxiliar contable</text>
+<text x="110.0" y="58.0" class="t" text-anchor="middle" style="font-size:12px">consulta y baja extractos</text>
+<rect x="230" y="10" width="200" height="72" rx="9" class="c-apl"/>
+<text x="330.0" y="34.0" class="t t-b" text-anchor="middle">Leticia Valdés</text>
+<text x="330.0" y="50.0" class="t" text-anchor="middle" style="font-size:12px">consulta, carga</text>
+<text x="330.0" y="66.0" class="t" text-anchor="middle" style="font-size:12px">firma del grupo A</text>
+<rect x="450" y="10" width="200" height="72" rx="9" class="c-enl"/>
+<text x="550.0" y="34.0" class="t t-b" text-anchor="middle">Wilfredo Arenas</text>
+<text x="550.0" y="50.0" class="t" text-anchor="middle" style="font-size:12px">consulta</text>
+<text x="550.0" y="66.0" class="t" text-anchor="middle" style="font-size:12px">firma del grupo B</text>
+<text x="10" y="115" class="t t-b" text-anchor="start">Regla por montos (ejemplo)</text>
+<rect x="10" y="128" width="200" height="52" rx="9" class="c-red"/>
+<text x="110.0" y="158.0" class="t t-b" text-anchor="middle">Hasta 5 000</text>
+<path d="M214 154L244 154" class="ln" style="stroke-width:2" marker-end="url(#bk10-d2-m)"/>
+<rect x="250" y="136" width="56" height="36" rx="9" class="c-apl"/>
+<text x="278.0" y="158.0" class="t t-b" text-anchor="middle">1</text>
+<text x="320" y="151" class="t" text-anchor="start">una firma de alguien distinto</text>
+<text x="320" y="169" class="t" text-anchor="start">de quien cargó el pago</text>
+<rect x="10" y="192" width="200" height="52" rx="9" class="c-tra"/>
+<text x="110.0" y="222.0" class="t t-b" text-anchor="middle">De 5 000 a 1 000 000</text>
+<path d="M214 218L244 218" class="ln" style="stroke-width:2" marker-end="url(#bk10-d2-m)"/>
+<rect x="250" y="200" width="56" height="36" rx="9" class="c-apl"/>
+<text x="278.0" y="222.0" class="t t-b" text-anchor="middle">A</text>
+<rect x="320" y="200" width="56" height="36" rx="9" class="c-enl"/>
+<text x="348.0" y="222.0" class="t t-b" text-anchor="middle">B</text>
+<text x="470" y="223" class="t" text-anchor="start">A y B: dos personas</text>
+<rect x="10" y="256" width="200" height="52" rx="9" class="c-fis"/>
+<text x="110.0" y="286.0" class="t t-b" text-anchor="middle">Más de 1 000 000</text>
+<path d="M214 282L244 282" class="ln" style="stroke-width:2" marker-end="url(#bk10-d2-m)"/>
+<rect x="250" y="264" width="56" height="36" rx="9" class="c-apl"/>
+<text x="278.0" y="286.0" class="t t-b" text-anchor="middle">A</text>
+<rect x="320" y="264" width="56" height="36" rx="9" class="c-enl"/>
+<text x="348.0" y="286.0" class="t t-b" text-anchor="middle">B</text>
+<rect x="390" y="264" width="56" height="36" rx="9" class="caja"/>
+<text x="418.0" y="286.0" class="t t-b" text-anchor="middle">C</text>
+<text x="470" y="287" class="t" text-anchor="start">A, B y una tercera (C)</text>
+</svg></div><figcaption><b>Perfiles y firmas en Farmacias Ejemplo.</b> Arriba, tres personas y lo que puede cada una: un auxiliar solo consulta, Leticia consulta, carga y pone la firma de tesorería (A), Wilfredo consulta y pone la firma de gerencia (B). Abajo, la regla de montos: un pago pequeño puede salir con una sola firma, de alguien distinto de quien lo cargó; uno mediano exige dos firmas distintas (una de tesorería y otra de gerencia) y uno grande exige además una tercera. Ejemplo ficticio con montos en dólares.</figcaption></figure></section>
+<section><h2>Firmas múltiples y esquemas de aprobación: «A y B», «dos de tres» y por monto</h2><div class="prose"><p>La <b>firma</b> (<i>signature</i>) en banca de empresas es una aprobación con identidad comprobada: se hace con un segundo factor, como la app del banco o una llave física (ver <a href="09-banca-en-linea-y-app.html">Banca en línea y app</a>). No es una imagen de una rúbrica.</p><p>Los esquemas más comunes son tres, y se combinan:</p><ul><li><b>«A y B»</b> (<i>joint signature</i>): hace falta una persona del grupo A y otra del grupo B. Dos personas del mismo grupo no sirven.</li><li><b>«M de N»</b> (<i>M-of-N</i>), como «dos de tres»: cualesquiera M de una lista de N. Sirve cuando alguien está de viaje.</li><li><b>Por monto</b> (<i>amount tiers</i>): el esquema cambia según la cantidad. Hasta cierto valor una firma; por encima, dos; muy por encima, tres o una aprobación del directorio.</li></ul><p>Los montos se miran también <b>por tipo de pago</b> y por beneficiario: pagar impuestos al Estado es menos riesgoso que transferir a una cuenta que se creó ayer. Un buen esquema trata distinto al beneficiario nuevo, porque el fraude de empresas suele entrar justo por ahí.</p><p>Para la nómina de marzo, la matriz de Farmacias Ejemplo pide «A y B»: Leticia (tesorería) y Wilfredo (gerencia). Si Leticia intenta firmar dos veces, el sistema la rechaza, porque el segundo grupo sigue vacío.</p></div><div class="lab" id="10-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Arma la matriz de firmas y ponla a prueba</h3></div><p class="hint">Define desde qué monto se exige más de una firma, qué esquema aplica en cada tramo y dos reglas extra. Antes de pulsar «Probar», apuesta cuál de los diez pagos saldrá mal con tu matriz. Hay dos pagos que se parecen mucho a un fraude: ¿los frena?</p><style>
+[id="10-lab-2"] .bk10b-scroll{overflow-x:auto}
+[id="10-lab-2"] table{font:500 .82rem var(--f-display);min-width:520px;width:100%}
+[id="10-lab-2"] .bk10b-ok{color:var(--good);font-weight:700}
+[id="10-lab-2"] .bk10b-no{color:var(--muted);font-weight:700}
+[id="10-lab-2"] .bk10b-mal{color:var(--warm);font-weight:700}
+[id="10-lab-2"] .bk10b-chk{display:flex;gap:8px;align-items:flex-start;font:500 .9rem var(--f-display)}
+</style>
+<p class="hint">Grupos de firma: <b>A</b> tesorería (Leticia), <b>B</b> gerencia (Wilfredo) y <b>C</b> contraloría. Cada pago tiene quién firmó ese día.</p>
+<div class="ctls">
+  <label class="ctl">Basta una firma hasta <output id="bk10b-t1o"></output><input type="range" id="bk10b-t1" min="0" max="20000" step="1000" value="5000" aria-label="Monto máximo con una sola firma"></label>
+  <label class="ctl">Tramo alto desde <output id="bk10b-t2o"></output><input type="range" id="bk10b-t2" min="20000" max="1000000" step="20000" value="1000000" aria-label="Monto desde el que rige el esquema del tramo alto"></label>
+</div>
+<div class="opciones">
+  <label>Tramo medio<select id="bk10b-m"><option value="ab">A y B</option><option value="23">Dos de tres (A, B, C)</option><option value="1">Una firma cualquiera</option></select></label>
+  <label>Tramo alto<select id="bk10b-h"><option value="ab">A y B</option><option value="23">Dos de tres</option><option value="33" selected>Las tres (A, B y C)</option></select></label>
+</div>
+<label class="bk10b-chk"><input type="checkbox" id="bk10b-seg"> Quien carga un pago no puede ser su única firma</label>
+<label class="bk10b-chk"><input type="checkbox" id="bk10b-nvo"> Beneficiario nuevo o cuenta cambiada: exige firma de B y una llamada de verificación a un contacto guardado</label>
+<div class="btns"><button type="button" class="primary" id="bk10b-probar">Probar los diez pagos</button></div>
+<div class="bk10b-scroll" id="bk10b-tabla"></div>
+<div class="readout texto" id="bk10b-out" aria-live="polite"><span>Arma tu matriz y pulsa «Probar».</span></div></div></section>
+<section><h2>Carga de archivos de nómina y pagos masivos: formatos, validaciones y rechazos parciales</h2><div class="prose"><p>Subir 500 pagos a mano llevaría un día. Por eso se suben en un <b>archivo por lotes</b> (<i>batch file</i>). Los formatos habituales son texto plano de columnas fijas, <b>CSV</b> (<i>Comma-Separated Values</i>, valores separados por comas), Excel con plantilla del banco y <b>ISO 20022</b> <code>pain.001</code> (<i>customer credit transfer initiation</i>, iniciación de transferencias por el cliente), el mensaje estándar para que una empresa ordene pagos. Cada línea lleva al menos: beneficiario, cuenta, monto, moneda y una referencia.</p></div><div class="lab" id="10-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>La nómina de 500 empleados, con errores a propósito</h3></div><p class="hint">El archivo declara aparte un total de control: la suma y el número de líneas que la empresa dice que trae. Elige qué errores meter en el archivo de marzo, cárgalo y mira qué rechaza el banco, por qué y en qué nivel. Antes de cargar, apuesta cuáles rechazan todo el archivo y cuáles solo una línea. Después, firma con Leticia y con Wilfredo.</p><style>
+[id="10-lab-1"] .bk10a-chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:8px 16px;font:500 .9rem var(--f-display)}
+[id="10-lab-1"] .bk10a-chk label{display:flex;gap:8px;align-items:flex-start;min-width:0}
+[id="10-lab-1"] .bk10a-scroll{overflow-x:auto}
+[id="10-lab-1"] table{font:500 .8rem var(--f-mono);min-width:420px;width:100%}
+[id="10-lab-1"] .bk10a-mal{color:var(--warm);font-weight:700}
+[id="10-lab-1"] .bk10a-bien{color:var(--good);font-weight:700}
+</style>
+<p class="hint">Errores para meter en el archivo (puedes marcar varios):</p>
+<div class="bk10a-chk">
+  <label><input type="checkbox" data-e="cta"> Línea 37: un dígito mal en la cuenta</label>
+  <label><input type="checkbox" data-e="cer"> Línea 112: la cuenta está cerrada</label>
+  <label><input type="checkbox" data-e="cero"> Línea 208: monto 0,00</label>
+  <label><input type="checkbox" data-e="dup"> Línea 305 repetida de la 304</label>
+  <label><input type="checkbox" data-e="nom"> Línea 411: el nombre no corresponde a la cuenta</label>
+  <label><input type="checkbox" data-e="cor"> El archivo llegó cortado: faltan 3 líneas</label>
+  <label><input type="checkbox" data-e="rep"> Es el mismo archivo que se cargó ayer</label>
+</div>
+<div class="bk10a-scroll"><table><thead><tr><th>Línea</th><th>Cuenta</th><th>Beneficiario</th><th class="num">Monto</th></tr></thead><tbody>
+<tr><td>1</td><td>21-0045871-3</td><td>Patricia Rojas</td><td class="num">1 450,00</td></tr>
+<tr><td>2 a 500</td><td>…</td><td>el resto del personal</td><td class="num">…</td></tr></tbody></table></div>
+<p class="hint">Cabecera del archivo: 500 líneas · total de control 652 480,00 · fecha de valor 31-03-2027.</p>
+<label class="ctl">Saldo de la cuenta corriente <output id="bk10a-so"></output><input type="range" id="bk10a-s" min="500000" max="900000" step="10000" value="700000" aria-label="Saldo disponible en la cuenta corriente"></label>
+<div class="btns">
+  <button type="button" class="primary" id="bk10a-cargar">Cargar y validar</button>
+  <button type="button" id="bk10a-fa" disabled>Firmar como Leticia (A)</button>
+  <button type="button" id="bk10a-fb" disabled>Firmar como Wilfredo (B)</button>
+  <button type="button" id="bk10a-pagar" disabled>Ordenar el pago</button>
+</div>
+<div class="readout texto" id="bk10a-out" aria-live="polite"><span>El archivo todavía no se ha cargado.</span></div></div><div class="prose"><p>El archivo pasa por validaciones en dos niveles:</p><ol class="steps"><li><span><b>Del archivo completo:</b> el formato se puede leer, no es un archivo que ya se cargó, el <b>total de control</b> (<i>control total</i>, la suma y el número de líneas que la empresa declara) coincide con el contenido y la cuenta de débito existe. Si falla algo aquí, se rechaza <b>todo</b>.</span></li><li><span><b>De cada línea:</b> la cuenta existe y está activa, el nombre corresponde a la cuenta, el monto es positivo, la línea no está repetida. Si falla una línea, se rechaza <b>esa línea</b> y las demás pueden seguir: es el <b>rechazo parcial</b> (<i>partial rejection</i>).</span></li></ol><p>Que el total de control se declare aparte parece redundante, pero es el truco que detecta un archivo cortado a la mitad: el contenido no suma lo que la empresa dijo.</p><p>Después de pagar, el banco genera el <b>archivo de respuesta</b> (<i>response file</i>; en ISO 20022, <code>pain.002</code>), con el resultado de cada línea: pagada, rechazada y por qué. La empresa lo lee con su <b>ERP</b> (<i>Enterprise Resource Planning</i>, sistema de planificación de recursos, el programa que lleva la contabilidad y la nómina) y marca qué sueldos quedaron pendientes.</p><p>Un detalle que se olvida: la cuenta de la empresa necesita <b>saldo suficiente</b> en el momento del débito, y si el archivo pide 652 480,00 y hay 600 000,00, no se paga a «casi todos»: se avisa antes. Muchas empresas fijan la <b>fecha de valor</b> (<i>value date</i>) del pago para que el abono caiga exactamente el último día hábil, aunque el archivo se cargue antes.</p></div></section>
+<section><h2>Conexión host a host: el ERP de la empresa habla directo con el banco</h2><div class="prose"><p>Para una farmacia grande, entrar al portal y subir un archivo ya es mucho trabajo si son varios al día. La conexión <b>host a host</b> (<i>host-to-host</i>, de sistema a sistema) conecta el ERP de la empresa con el banco sin que nadie toque una pantalla. Hay tres caminos habituales:</p><ul><li><b>SFTP</b> (<i>SSH File Transfer Protocol</i>, protocolo de transferencia de archivos sobre SSH): la empresa deja el archivo cifrado en una carpeta del banco y recoge la respuesta en otra. Es el más antiguo y sigue siendo muy común.</li><li><b>API</b> (<i>Application Programming Interface</i>, interfaz de programación): el ERP llama al banco cada vez que necesita pagar o consultar. Permite respuestas en segundos.</li><li><b>SWIFT para empresas</b> (<i>SWIFT for Corporates</i>): <b>SWIFT</b> (<i>Society for Worldwide Interbank Financial Telecommunication</i>) es la red cooperativa de mensajería entre bancos; la empresa grande la usa para hablar con todos sus bancos por un solo canal y con el mismo formato (más en <a href="19-transferencias-internacionales.html">Transferencias internacionales</a>).</li></ul></div><figure class="fig fig-arquitectura" id="10-diagrama-3"><div class="lienzo"><svg viewBox="0 0 700 300" role="img" aria-label="Arquitectura: a la izquierda la tesorería de la empresa, con una persona y un ERP; en el medio cuatro puertas del banco, portal web, carpeta SFTP, API y SWIFT; todas desembocan en el mismo motor de validaciones y firmas, que ordena el pago al core.">
+<defs><marker id="bk10-d3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk10-d3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk10-d3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="5" y="30" width="150" height="240" rx="12" class="d-casa"/>
+<text x="80" y="52" class="t t-b k-casa" text-anchor="middle">Empresa</text>
+<rect x="20" y="70" width="120" height="54" rx="9" class="caja"/>
+<text x="80.0" y="93.0" class="t t-b" text-anchor="middle">Persona</text>
+<text x="80.0" y="109.0" class="t" text-anchor="middle" style="font-size:12px">en el navegador</text>
+<rect x="20" y="190" width="120" height="54" rx="9" class="caja"/>
+<text x="80.0" y="213.0" class="t t-b" text-anchor="middle">ERP</text>
+<text x="80.0" y="229.0" class="t" text-anchor="middle" style="font-size:12px">automático</text>
+<rect x="225" y="20" width="140" height="48" rx="9" class="c-apl"/>
+<text x="295.0" y="48.0" class="t t-b" text-anchor="middle">Portal web</text>
+<rect x="225" y="90" width="140" height="48" rx="9" class="c-apl"/>
+<text x="295.0" y="118.0" class="t t-b" text-anchor="middle">Carpeta SFTP</text>
+<rect x="225" y="160" width="140" height="48" rx="9" class="c-apl"/>
+<text x="295.0" y="188.0" class="t t-b" text-anchor="middle">API</text>
+<rect x="225" y="230" width="140" height="48" rx="9" class="c-apl"/>
+<text x="295.0" y="258.0" class="t t-b" text-anchor="middle">SWIFT</text>
+<path d="M142 97L222 44" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk10-d3-apl)"/>
+<path d="M142 212L222 114" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk10-d3-apl)"/>
+<path d="M142 217L222 184" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk10-d3-apl)"/>
+<path d="M142 230L222 254" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk10-d3-apl)"/>
+<rect x="430" y="105" width="130" height="80" rx="9" class="c-tra"/>
+<text x="495.0" y="133.0" class="t t-b" text-anchor="middle">Motor de</text>
+<text x="495.0" y="149.0" class="t" text-anchor="middle" style="font-size:12px">validaciones</text>
+<text x="495.0" y="165.0" class="t" text-anchor="middle" style="font-size:12px">y firmas</text>
+<path d="M368 44L428 145" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk10-d3-tra)"/>
+<path d="M368 114L428 145" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk10-d3-tra)"/>
+<path d="M368 184L428 145" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk10-d3-tra)"/>
+<path d="M368 254L428 145" class="ln s-tra" style="stroke-width:2" marker-end="url(#bk10-d3-tra)"/>
+<rect x="600" y="115" width="95" height="60" rx="9" class="c-red"/>
+<text x="647.5" y="141.0" class="t t-b" text-anchor="middle">Core</text>
+<text x="647.5" y="157.0" class="t" text-anchor="middle" style="font-size:12px">del banco</text>
+<path d="M562 145L598 145" class="ln s-red" style="stroke-width:2" marker-end="url(#bk10-d3-red)"/>
+<text x="295" y="296" class="t t-m" text-anchor="middle">La puerta cambia; las reglas no.</text>
+</svg></div><figcaption><b>Tres formas de llegar al mismo motor de pagos.</b> A la izquierda, la tesorería de la empresa: una persona con el portal y un ERP automático. En el medio, las puertas del banco: el portal web, la carpeta SFTP, la API y SWIFT. Todas desembocan en el mismo motor de validaciones y firmas, que ordena el pago al <i>core</i>. La puerta cambia; las reglas no.</figcaption></figure><div class="prose"><p>Con una conexión automática, la persona ya no mira cada pago, así que los controles tienen que estar en las reglas: certificados para identificar a la empresa (la conexión se autentica con un <b>certificado digital</b>, no con una clave escrita), cifrado, firma del archivo, listas de cuentas autorizadas y alertas cuando un monto se sale de lo normal. Los protocolos de cifrado están en <a href="https://aaramirez.github.io/criptografia/temario.html" target="_blank" rel="noopener">Criptografía</a>.</p></div></section>
+<section><h2>Cobranza para empresas: recaudo, domiciliación, referencias y conciliación</h2><div class="prose"><p>Pagar es la mitad. La otra mitad es cobrar y saber quién pagó.</p><ul><li><b>Recaudo</b> (<i>collection</i>): los clientes de la empresa pagan en la app del banco, en un cajero, en una oficina, en un <b>corresponsal</b> o por transferencia. El banco reúne todos esos cobros y los abona a la cuenta de la empresa.</li><li><b>Referencia</b> (<i>reference</i>): el número que identifica cada cobro, como el número de factura o de cliente. Muchas referencias llevan un <b>dígito verificador</b> (<i>check digit</i>) para que un error de tecleo se detecte en el momento.</li><li><b>Domiciliación</b> o <b>débito automático</b> (<i>direct debit</i>): el pagador autoriza a la empresa a cobrarle cada mes de su cuenta. La autorización (<i>mandate</i>) se guarda y se puede revocar.</li><li><b>Archivo de conciliación:</b> al día siguiente, la empresa recibe la lista de cobros, uno por uno, con su referencia, fecha, monto y canal. El ERP marca las facturas pagadas sin intervención.</li></ul></div><figure class="fig fig-flujo" id="10-diagrama-6"><div class="lienzo"><svg viewBox="0 0 640 410" role="img" aria-label="Diagrama de secuencia del cobro por débito automático: el cliente autoriza una vez; cada mes el ERP de la farmacia envía la orden de cobro, el banco debita al cliente y abona a la farmacia; al día siguiente el banco envía el archivo de conciliación y el ERP marca la factura como pagada.">
+<defs><marker id="bk10-d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="10" width="140" height="42" rx="9" class="d-casa"/>
+<text x="80" y="36" class="t t-b" text-anchor="middle" style="font-size:13px">Cliente</text>
+<line x1="80" y1="52" x2="80" y2="398" class="vida"/>
+<rect x="190" y="10" width="140" height="42" rx="9" class="c-apl"/>
+<text x="260" y="36" class="t t-b" text-anchor="middle" style="font-size:13px">Banco Ejemplo</text>
+<line x1="260" y1="52" x2="260" y2="398" class="vida"/>
+<rect x="370" y="10" width="140" height="42" rx="9" class="c-enl"/>
+<text x="440" y="36" class="t t-b" text-anchor="middle" style="font-size:13px">ERP de la farmacia</text>
+<line x1="440" y1="52" x2="440" y2="398" class="vida"/>
+<path d="M83 92L437 92" class="ln" style="stroke-width:2" marker-end="url(#bk10-d6-m)"/>
+<text x="350" y="85" class="t" text-anchor="middle" style="font-size:12px">① autoriza el cobro (una vez)</text>
+<path d="M437 160L263 160" class="ln" style="stroke-width:2" marker-end="url(#bk10-d6-m)"/>
+<text x="350" y="153" class="t" text-anchor="middle" style="font-size:12px">② orden de cobro + referencia</text>
+<path d="M257 205L83 205" class="ln" style="stroke-width:2" marker-end="url(#bk10-d6-m)"/>
+<text x="170" y="198" class="t" text-anchor="middle" style="font-size:12px">③ debita la cuota</text>
+<path d="M263 232h40v24h-37" class="ln" style="stroke-width:2;fill:none" marker-end="url(#bk10-d6-m)"/>
+<text x="312" y="248" class="t" text-anchor="start" style="font-size:12px">④ abona a la farmacia</text>
+<path d="M263 320L437 320" class="ln" style="stroke-width:2" marker-end="url(#bk10-d6-m)"/>
+<text x="350" y="313" class="t" text-anchor="middle" style="font-size:12px">⑤ archivo de conciliación</text>
+<path d="M443 346h40v24h-37" class="ln" style="stroke-width:2;fill:none" marker-end="url(#bk10-d6-m)"/>
+<text x="434" y="390" class="t" text-anchor="end" style="font-size:12px">⑥ marca la factura pagada</text>
+<text x="576" y="88" class="t t-b" text-anchor="middle" style="font-size:12px">Una</text>
+<text x="576" y="104" class="t t-b" text-anchor="middle" style="font-size:12px">vez</text>
+<text x="576" y="201" class="t t-b" text-anchor="middle" style="font-size:12px">Cada</text>
+<text x="576" y="217" class="t t-b" text-anchor="middle" style="font-size:12px">mes</text>
+<text x="576" y="336" class="t t-b" text-anchor="middle" style="font-size:12px">Día</text>
+<text x="576" y="352" class="t t-b" text-anchor="middle" style="font-size:12px">siguiente</text>
+<line x1="10" y1="120" x2="630" y2="120" class="ln ln-d"/>
+<line x1="10" y1="282" x2="630" y2="282" class="ln ln-d"/>
+</svg></div><figcaption><b>Cobrar por débito automático y conciliar.</b> Tres participantes: un cliente de Farmacias Ejemplo que paga un plan mensual, Banco Ejemplo y el ERP de la farmacia. ① El cliente firma la autorización una sola vez. ② Cada mes el ERP manda al banco la orden de cobro con una referencia. ③ El banco debita al cliente y ④ abona a la cuenta <code>11-0000820-5</code>. ⑤ Al día siguiente envía el archivo de conciliación y ⑥ el ERP marca la factura como pagada. En el recaudo cambia el comienzo: el cliente paga por su cuenta, con la referencia, y desde el abono el camino es el mismo.</figcaption></figure><div class="prose"><p>Un truco muy usado son las <b>cuentas virtuales</b> (<i>virtual accounts</i>): el banco le da a cada cliente de la empresa un número de cuenta propio que en realidad es un alias de la cuenta principal. Así basta mirar a qué número llegó el dinero para saber quién pagó.</p></div></section>
+<section><h2>Estados de cuenta electrónicos y los mensajes camt.053 de ISO 20022</h2><div class="prose"><p><b>ISO 20022</b> es un estándar internacional de mensajes financieros en <b>XML</b> (<i>Extensible Markup Language</i>, texto organizado con etiquetas), y también en <b>JSON</b> (<i>JavaScript Object Notation</i>, otro formato de texto para datos), con un diccionario común de datos. La familia <b>camt</b> (<i>cash management</i>) lleva información de cuentas: <code>camt.052</code> es el reporte intradía, <code>camt.053</code> el <b>estado de cuenta</b> del cliente (<i>BankToCustomerStatement</i>) al cierre y <code>camt.054</code> el aviso de un movimiento concreto. Los especialistas la comparan con los extractos MT940 de SWIFT, que esta familia va reemplazando.</p><p>Un <code>camt.053</code> tiene un saldo inicial, los movimientos (<i>entries</i>) y un saldo final; en el XML, los dos saldos van antes de los movimientos. Cada movimiento puede traer su monto, si es abono o cargo (<code>CRDT</code> o <code>DBIT</code>), la fecha, la referencia del banco, la referencia de punta a punta que puso quien pagó (<code>EndToEndId</code>) y un texto libre (<code>Ustrd</code>). El estado cuadra cuando el saldo inicial, más los abonos, menos los cargos, da el saldo final.</p></div><figure class="fig fig-esquema" id="10-diagrama-4"><div class="lienzo"><svg viewBox="0 0 640 400" role="img" aria-label="Estructura de un camt.053: el documento contiene un estado con la cuenta, el saldo inicial OPBD de 912 350,00, el saldo final CLBD de 265 510,00 y después tres movimientos (nómina 652 480,00 cargo, recaudo 18 240,00 abono y pago a proveedor 12 600,00 cargo). La cuenta que cuadra: 912 350 menos 652 480 más 18 240 menos 12 600 igual 265 510.">
+<defs></defs>
+<rect x="10" y="10" width="620" height="380" rx="12" class="caja"/>
+<text x="24" y="34" class="t t-b t-mono" text-anchor="start">Document (camt.053)</text>
+<rect x="24" y="46" width="592" height="300" rx="10" class="d-oper"/>
+<text x="38" y="70" class="t t-b t-mono" text-anchor="start">Stmt · cuenta 11-0000820-5 · USD</text>
+<rect x="38" y="82" width="560" height="34" rx="9" class="caja"/>
+<text x="318.0" y="103.0" class="t t-b" text-anchor="middle">Bal OPBD · saldo inicial: 912 350,00</text>
+<rect x="38" y="122" width="560" height="34" rx="9" class="caja"/>
+<text x="318.0" y="143.0" class="t t-b" text-anchor="middle">Bal CLBD · saldo final: 265 510,00</text>
+<rect x="38" y="166" width="560" height="44" rx="8" class="c-apl"/>
+<text x="52" y="193" class="t" text-anchor="start">Ntry · Nómina marzo · NOMINA-2027-03</text>
+<text x="584" y="193" class="t t-b t-mono" text-anchor="end">−652 480,00</text>
+<rect x="38" y="218" width="560" height="44" rx="8" class="c-enl"/>
+<text x="52" y="245" class="t" text-anchor="start">Ntry · Recaudo sucursal 07</text>
+<text x="584" y="245" class="t t-b t-mono" text-anchor="end">+18 240,00</text>
+<rect x="38" y="270" width="560" height="44" rx="8" class="c-apl"/>
+<text x="52" y="297" class="t" text-anchor="start">Ntry · Factura 0881 · FAC-2027-0881</text>
+<text x="584" y="297" class="t t-b t-mono" text-anchor="end">−12 600,00</text>
+<text x="320" y="372" class="t t-b t-mono" text-anchor="middle">912 350 − 652 480 + 18 240 − 12 600 = 265 510</text>
+</svg></div><figcaption><b>Cómo está armado un camt.053.</b> Tres cajas anidadas. La de fuera es el documento. Dentro, el estado (<code>Stmt</code>) con la cuenta y dos saldos, el inicial (<code>OPBD</code>) y el final (<code>CLBD</code>). Dentro del estado, tres movimientos (<code>Ntry</code>) de Farmacias Ejemplo del 31 de marzo: la nómina, un cobro de ventas y un pago a un proveedor. Abajo, la cuenta que comprueba que todo cuadra.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Abre un estado de cuenta camt.053 y concílialo</h3></div><p>Necesitas un editor de texto (el Bloc de notas sirve) y, para la segunda parte, Python 3 sin librerías adicionales. Los datos son ficticios. Copia el bloque y guárdalo como <code>extracto.xml</code>.</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">&lt;?xml version="1.0" encoding="UTF-8"?&gt;</span>
+<span class="ln">&lt;Document xmlns="urn:iso:std:iso:20022:tech:xsd:camt.053.001.08"&gt;</span>
+<span class="ln"> &lt;BkToCstmrStmt&gt;</span>
+<span class="ln">  &lt;GrpHdr&gt;&lt;MsgId&gt;BCEJ-20270331-001&lt;/MsgId&gt;&lt;CreDtTm&gt;2027-03-31T23:45:00&lt;/CreDtTm&gt;&lt;/GrpHdr&gt;</span>
+<span class="ln">  &lt;Stmt&gt;</span>
+<span class="ln">   &lt;Id&gt;STMT-20270331&lt;/Id&gt;</span>
+<span class="ln">   &lt;Acct&gt;&lt;Id&gt;&lt;Othr&gt;&lt;Id&gt;11-0000820-5&lt;/Id&gt;&lt;/Othr&gt;&lt;/Id&gt;&lt;Ccy&gt;USD&lt;/Ccy&gt;&lt;/Acct&gt;</span>
+<span class="ln">   &lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;OPBD&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy="USD"&gt;912350.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2027-03-31&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;</span>
+<span class="ln">   &lt;Bal&gt;&lt;Tp&gt;&lt;CdOrPrtry&gt;&lt;Cd&gt;CLBD&lt;/Cd&gt;&lt;/CdOrPrtry&gt;&lt;/Tp&gt;&lt;Amt Ccy="USD"&gt;265510.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Dt&gt;&lt;Dt&gt;2027-03-31&lt;/Dt&gt;&lt;/Dt&gt;&lt;/Bal&gt;</span>
+<span class="ln">   &lt;Ntry&gt;&lt;Amt Ccy="USD"&gt;652480.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;DBIT&lt;/CdtDbtInd&gt;&lt;Sts&gt;&lt;Cd&gt;BOOK&lt;/Cd&gt;&lt;/Sts&gt;&lt;AcctSvcrRef&gt;BCEJ-NOM-000731&lt;/AcctSvcrRef&gt;&lt;BkTxCd&gt;&lt;Prtry&gt;&lt;Cd&gt;TRF&lt;/Cd&gt;&lt;/Prtry&gt;&lt;/BkTxCd&gt;</span>
+<span class="ln">     &lt;NtryDtls&gt;&lt;Btch&gt;&lt;NbOfTxs&gt;500&lt;/NbOfTxs&gt;&lt;/Btch&gt;&lt;TxDtls&gt;&lt;Refs&gt;&lt;EndToEndId&gt;NOMINA-2027-03&lt;/EndToEndId&gt;&lt;/Refs&gt;&lt;RmtInf&gt;&lt;Ustrd&gt;Nomina marzo 2027&lt;/Ustrd&gt;&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;</span>
+<span class="ln">   &lt;Ntry&gt;&lt;Amt Ccy="USD"&gt;18240.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;CRDT&lt;/CdtDbtInd&gt;&lt;Sts&gt;&lt;Cd&gt;BOOK&lt;/Cd&gt;&lt;/Sts&gt;&lt;AcctSvcrRef&gt;BCEJ-REC-004118&lt;/AcctSvcrRef&gt;&lt;BkTxCd&gt;&lt;Prtry&gt;&lt;Cd&gt;TRF&lt;/Cd&gt;&lt;/Prtry&gt;&lt;/BkTxCd&gt;</span>
+<span class="ln">     &lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;Refs&gt;&lt;EndToEndId&gt;RECAUDO-SUC-07&lt;/EndToEndId&gt;&lt;/Refs&gt;&lt;RmtInf&gt;&lt;Ustrd&gt;Recaudo sucursal 07&lt;/Ustrd&gt;&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;</span>
+<span class="ln">   &lt;Ntry&gt;&lt;Amt Ccy="USD"&gt;12600.00&lt;/Amt&gt;&lt;CdtDbtInd&gt;DBIT&lt;/CdtDbtInd&gt;&lt;Sts&gt;&lt;Cd&gt;BOOK&lt;/Cd&gt;&lt;/Sts&gt;&lt;AcctSvcrRef&gt;BCEJ-TRF-009552&lt;/AcctSvcrRef&gt;&lt;BkTxCd&gt;&lt;Prtry&gt;&lt;Cd&gt;TRF&lt;/Cd&gt;&lt;/Prtry&gt;&lt;/BkTxCd&gt;</span>
+<span class="ln">     &lt;NtryDtls&gt;&lt;TxDtls&gt;&lt;Refs&gt;&lt;EndToEndId&gt;FAC-2027-0881&lt;/EndToEndId&gt;&lt;/Refs&gt;&lt;RmtInf&gt;&lt;Ustrd&gt;Laboratorios Ejemplo, factura 0881&lt;/Ustrd&gt;&lt;/RmtInf&gt;&lt;/TxDtls&gt;&lt;/NtryDtls&gt;&lt;/Ntry&gt;</span>
+<span class="ln">  &lt;/Stmt&gt;</span>
+<span class="ln"> &lt;/BkToCstmrStmt&gt;</span>
+<span class="ln">&lt;/Document&gt;</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>Ábrelo en el editor y localiza los tres movimientos (<code>Ntry</code>). Anota de cada uno el monto, si es <code>DBIT</code> o <code>CRDT</code>, la <code>AcctSvcrRef</code> (la referencia del banco) y el <code>EndToEndId</code> (la que puso quien pagó).</span></li><li><span>Comprueba a mano: saldo inicial, menos cargos, más abonos.</span></li><li><span>Para que la máquina lo haga, guarda junto al archivo un <code>leer.py</code> con este código y ejecútalo desde esa carpeta.</span></li></ol><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import xml.etree.ElementTree as ET</span>
+<span class="ln">ns = {"c": "urn:iso:std:iso:20022:tech:xsd:camt.053.001.08"}</span>
+<span class="ln">st = ET.parse("extracto.xml").find(".//c:Stmt", ns)</span>
+<span class="ln">saldos = {b.findtext(".//c:Cd", namespaces=ns): float(b.findtext("c:Amt", namespaces=ns)) for b in st.findall("c:Bal", ns)}</span>
+<span class="ln">total = saldos["OPBD"]</span>
+<span class="ln">for n in st.findall("c:Ntry", ns):</span>
+<span class="ln">    monto = float(n.findtext("c:Amt", namespaces=ns))</span>
+<span class="ln">    signo = 1 if n.findtext("c:CdtDbtInd", namespaces=ns) == "CRDT" else -1</span>
+<span class="ln">    total += signo * monto</span>
+<span class="ln">    print(n.findtext("c:AcctSvcrRef", namespaces=ns), n.findtext(".//c:EndToEndId", namespaces=ns), signo * monto)</span>
+<span class="ln">print("calculado", round(total, 2), "| declarado", saldos["CLBD"])</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><div class="cmd-l"><code>py leer.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 leer.py</code><button type="button" class="copiar">Copiar</button></div></div></div><p><b>Qué observar:</b> con el <code>EndToEndId</code> la empresa sabe que el cargo de 12 600,00 es la factura 0881 sin abrir el portal del banco, y el recaudo dice de qué sucursal vino. La nómina aparece como un solo cargo agrupado (500 operaciones), así que el detalle de cada sueldo vive en el archivo de respuesta. Cambia un monto y vuelve a ejecutar: el calculado deja de coincidir con el declarado.</p></div></section>
+<section><h2>Fraude en empresas: el correo falso del proveedor que cambió de cuenta</h2><div class="prose"><p>El fraude que más dinero hace perder a las empresas no suele romper ningún cifrado. Se llama <b>compromiso del correo empresarial</b> (<i>business email compromise</i>, BEC): alguien se hace pasar por un proveedor, un jefe o un abogado, muchas veces desde un buzón robado, y pide pagar a una cuenta nueva. El <b>IC3</b> (<i>Internet Crime Complaint Center</i>, centro de denuncias de delitos por Internet) del <b>FBI</b> (<i>Federal Bureau of Investigation</i>, la policía federal de Estados Unidos) registró pérdidas denunciadas por unos <b>US$3 047 millones</b> por BEC en 2025 en Estados Unidos, y aclara que las cifras reales pueden ser mayores porque no todo se denuncia.</p></div><figure class="fig fig-flujo" id="10-diagrama-5"><div class="lienzo"><svg viewBox="0 0 700 380" role="img" aria-label="Flujo del fraude del proveedor que cambió de cuenta. El estafador imita el correo del proveedor y envía a Leticia una factura real con una cuenta distinta. Sin controles el pago sale a la cuenta del estafador. Con controles el sistema marca el beneficiario nuevo, alguien llama al proveedor a un número guardado y el pago se detiene.">
+<defs><marker id="bk10-d5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk10-d5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk10-d5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk10-d5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="20" width="170" height="60" rx="9" class="c-fis"/>
+<text x="95.0" y="38.0" class="t t-b" text-anchor="middle">① Estafador</text>
+<text x="95.0" y="54.0" class="t" text-anchor="middle" style="font-size:12px">lee o imita el correo</text>
+<text x="95.0" y="70.0" class="t" text-anchor="middle" style="font-size:12px">del proveedor</text>
+<rect x="265" y="20" width="170" height="60" rx="9" class="d-casa"/>
+<text x="350.0" y="38.0" class="t t-b" text-anchor="middle">② Correo a Leticia</text>
+<text x="350.0" y="54.0" class="t" text-anchor="middle" style="font-size:12px">factura real,</text>
+<text x="350.0" y="70.0" class="t" text-anchor="middle" style="font-size:12px">cuenta distinta</text>
+<path d="M183 50L262 50" class="ln s-fis" style="stroke-width:2" marker-end="url(#bk10-d5-fis)"/>
+<path d="M350 82L350 122" class="ln s-apl" style="stroke-width:2" marker-end="url(#bk10-d5-apl)"/>
+<rect x="265" y="124" width="170" height="46" rx="9" class="c-apl"/>
+<text x="350.0" y="143.0" class="t t-b" text-anchor="middle">③ Cambia</text>
+<text x="350.0" y="159.0" class="t" text-anchor="middle" style="font-size:12px">el beneficiario</text>
+<path d="M263 147L180 208" class="ln s-warm" style="stroke-width:2" marker-end="url(#bk10-d5-warm)"/>
+<path d="M437 147L520 208" class="ln s-enl" style="stroke-width:2" marker-end="url(#bk10-d5-enl)"/>
+<text x="170" y="185" class="t t-b" text-anchor="end">sin controles</text>
+<text x="530" y="185" class="t t-b" text-anchor="start">con controles</text>
+<rect x="30" y="212" width="180" height="56" rx="9" class="c-fis"/>
+<text x="120.0" y="228.0" class="t t-b" text-anchor="middle">El pago sale</text>
+<text x="120.0" y="244.0" class="t" text-anchor="middle" style="font-size:12px">a la cuenta</text>
+<text x="120.0" y="260.0" class="t" text-anchor="middle" style="font-size:12px">del estafador</text>
+<rect x="470" y="212" width="200" height="56" rx="9" class="c-enl"/>
+<text x="570.0" y="236.0" class="t t-b" text-anchor="middle">④ El sistema marca</text>
+<text x="570.0" y="252.0" class="t" text-anchor="middle" style="font-size:12px">«beneficiario nuevo»</text>
+<path d="M570 270L570 298" class="ln s-enl" style="stroke-width:2" marker-end="url(#bk10-d5-enl)"/>
+<rect x="470" y="300" width="200" height="70" rx="9" class="c-enl"/>
+<text x="570.0" y="323.0" class="t t-b" text-anchor="middle">⑤ Llamada al proveedor</text>
+<text x="570.0" y="339.0" class="t" text-anchor="middle" style="font-size:12px">a un número guardado,</text>
+<text x="570.0" y="355.0" class="t" text-anchor="middle" style="font-size:12px">no al del correo: se detiene</text>
+</svg></div><figcaption><b>El proveedor que «cambió de cuenta».</b> ① El estafador lee o imita el correo de Laboratorios Ejemplo. ② Envía a Leticia un correo con los datos de la factura real y una cuenta distinta. ③ Sin controles, Leticia cambia el beneficiario y el pago sale a la cuenta del estafador. Con controles, el sistema marca el beneficiario nuevo (④), alguien llama al proveedor a un número que ya tenía guardado (⑤), no al que trae el correo, y el pago se detiene.</figcaption></figure><div class="prose"><p>Las defensas son de proceso más que de tecnología:</p><ul><li>Verificar todo cambio de cuenta <b>por otro canal</b>, con un número que la empresa ya tenía, nunca con el del correo.</li><li>Tratar el beneficiario nuevo o modificado con más firmas y, si se puede, con una <b>espera</b> antes del primer pago.</li><li>Comprobar que el nombre corresponde a la cuenta de destino (algunos países tienen un servicio para eso, como la <i>Confirmation of Payee</i> del Reino Unido).</li><li>Proteger el correo de la empresa con un segundo factor y configurar los registros que dificultan suplantar el dominio (más en <a href="https://aaramirez.github.io/seguridad-informatica/temario.html" target="_blank" rel="noopener">Seguridad informática</a>).</li></ul><p>Si el pago ya salió, las horas cuentan: avisar al banco de inmediato permite pedir la retención o el retorno antes de que el dinero salte a otras cuentas. Cómo vigila el banco esas cuentas de destino se ve en <a href="23-deteccion-de-fraude.html">Detección de fraude</a>.</p></div><div class="caso"><b>Un caso real</b><p>Una empresa distribuidora de la región pagó a un proveedor habitual a una cuenta que había llegado por correo, con el mismo logo y la misma firma de siempre. El pago salió con dos firmas: las dos personas habían visto la factura, ninguna había verificado la cuenta. Lo que cambió después no fue la tecnología del banco, sino la regla de la empresa: un cambio de cuenta de un proveedor exige una llamada a un contacto guardado y una tercera firma antes del primer pago.</p></div><div class="ml"><b>En la práctica</b><p>Si tu área pide pagos (compras, administración, recursos humanos), pregunta antes de mandar el primer lote: ¿quién puede cargar y quién aprobar?, ¿qué pasa con una línea rechazada y quién se entera?, ¿qué referencia va en cada línea para poder conciliar?, ¿cómo se cambia la cuenta de un proveedor y quién lo verifica? Si las respuestas son «depende de quién esté», el proceso es la debilidad.</p></div><div class="prose"><p><b>Lo que te llevas:</b> en banca para empresas el canal es un proceso: cargar, validar, aprobar con varias firmas y conciliar, todo con rastro.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre rechazar un archivo entero y un rechazo parcial?</summary><p>Se rechaza todo cuando falla algo del archivo (formato, total de control, archivo repetido). Se rechaza parcialmente cuando fallan líneas concretas, como una cuenta cerrada o un monto en cero, y las demás pueden seguir.</p></details><details><summary>¿Para qué sirve un esquema «A y B»?</summary><p>Para que hagan falta dos personas de grupos distintos; una sola, aunque firme dos veces, no basta. Así una clave robada no alcanza para pagar.</p></details><details><summary>¿Qué tiene un camt.053 que permite conciliar sin abrir el portal?</summary><p>Saldos inicial y final y, por cada movimiento, monto, cargo o abono, fecha, referencia del banco y la referencia de punta a punta y el texto del pago.</p></details><details><summary>¿Qué es BEC y cuál es la defensa más sencilla?</summary><p>El engaño por correo para que se pague a una cuenta del estafador. La defensa más sencilla es confirmar el cambio de cuenta por otro canal, con un contacto que la empresa ya tenía.</p></details><details><summary>¿Qué gana una empresa con una conexión host a host y qué control se vuelve más importante?</summary><p>No hay que cargar archivos a mano y las respuestas llegan solas. Como nadie mira cada pago, importan la identidad de la conexión con certificados, las listas de cuentas autorizadas y las alertas.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué ordena un mensaje <code>pain.008</code> de ISO 20022 y quién lo envía?<small>Pista: busca «ISO 20022 pain.008 customer direct debit initiation».</small></li><li>¿Cómo se revoca en tu país una domiciliación (débito automático) y en qué plazo puede el pagador pedir la devolución?<small>Pista: busca la norma del banco central sobre débito directo.</small></li><li>¿Qué son SPF, DKIM y DMARC y por qué ayudan contra el correo falso?<small>Pista: busca «DMARC explicación».</small></li><li>¿Qué limitaciones tiene la <i>Confirmation of Payee</i> del Reino Unido?<small>Pista: busca «Confirmation of Payee Pay.UK».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.six-group.com/dam/download/banking-services/standardization/sps/ig-cash-management-v2.0.2-en.pdf" target="_blank" rel="noopener">Guía suiza de implementación de mensajes de cash management, con camt.053 (SIX, inglés) <small>referencia</small></a><a class="vid" href="https://www.ic3.gov/AnnualReport/Reports/2025_IC3Report.pdf" target="_blank" rel="noopener">Informe de delitos por Internet 2025 del IC3, con las cifras de BEC (FBI, inglés) <small>lectura</small></a><a class="vid" href="https://www.ic3.gov/CrimeInfo/BEC" target="_blank" rel="noopener">Qué es el compromiso del correo empresarial (FBI, inglés) <small>lectura</small></a><a class="vid" href="https://aaramirez.github.io/banca-digital/temario.html" target="_blank" rel="noopener">Banca digital y omnicanal: tabla de contenido <small>curso</small></a><a class="vid" href="https://aaramirez.github.io/core-bancario/temario.html" target="_blank" rel="noopener">Core bancario: tabla de contenido <small>curso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const din=x=>x.toLocaleString('es-ES',{maximumFractionDigits:0,useGrouping:true}).replace(/\./g,' ');
+  // monto, concepto, quién carga, firmas obtenidas, beneficiario nuevo, fraude
+  const P=[
+    [652480,'Nómina de marzo','A','AB',0,0],[38000,'Impuestos','A','AB',0,0],[900,'Servicios de limpieza','A','A',0,0],
+    [4800,'Proveedor nuevo: empaques','A','A',1,0],[12600,'Laboratorios Ejemplo, factura 0881','A','AB',0,0],
+    [75000,'Compra de medicamentos','A','AC',0,0],[300,'Reembolso de caja chica','C','C',0,0],
+    [200000,'Traspaso a cuenta propia','A','ABC',0,0],
+    [48000,'«Laboratorios Ejemplo cambió de cuenta» (por correo)','A','AB',1,1],
+    [9500,'«Anticipo urgente, pedido del gerente» (por correo)','A','A',1,1]
+  ];
+  const ESQ={ab:['A y B',f=>f.includes('A')&&f.includes('B')],'23':['dos de tres',f=>f.length>=2],'33':['las tres',f=>f.length>=3],'1':['una firma',f=>f.length>=1]};
+  function eco(){$('#bk10b-t1o').textContent=din(+$('#bk10b-t1').value);$('#bk10b-t2o').textContent=din(+$('#bk10b-t2').value);}
+  function limpia(){eco();$('#bk10b-tabla').innerHTML='';$('#bk10b-out').innerHTML='<span>Cambiaste la matriz: pulsa «Probar» de nuevo.</span>';}
+  function probar(){
+    const t1=+$('#bk10b-t1').value,t2=+$('#bk10b-t2').value,m=$('#bk10b-m').value,h=$('#bk10b-h').value,seg=$('#bk10b-seg').checked,nvo=$('#bk10b-nvo').checked;
+    let filas='',fr=0,fs=0,ret=0;
+    P.forEach((p,i)=>{
+      const [mt,txt,carga,fir,nb,mal]=p;
+      const f=fir.split('');const sola=seg&&f.length===1&&f[0]===carga;
+      let regla,ok;
+      if(mt<=t1){regla='una firma';ok=f.length>=1;}else if(mt<t2){regla=ESQ[m][0];ok=ESQ[m][1](f);}else{regla=ESQ[h][0];ok=ESQ[h][1](f);}
+      let motivo='';if(ok&&sola){ok=false;motivo='quien cargó es la única firma';}
+      if(nvo&&nb){
+        if(mal){ok=false;motivo='la llamada al contacto guardado desmiente el cambio';}
+        else if(!f.includes('B')){ok=false;motivo='falta la firma de B';}
+        else motivo='verificado por teléfono';
+      }
+      if(!ok&&!motivo)motivo='faltan firmas';
+      let est;
+      if(ok){est=mal?'<span class="bk10b-mal">PAGADO (¡era fraude!)</span>':'<span class="bk10b-ok">pagado</span>';if(mal)fr++;}
+      else{est='<span class="bk10b-no">retenido</span>';if(mal)fs++;else ret++;}
+      filas+='<tr><td>'+(i+1)+'</td><td>'+txt+'</td><td class="num">'+din(mt)+'</td><td>'+(f.join('')||'ninguna')+'</td><td>'+regla+'</td><td>'+est+(motivo?' · '+motivo:'')+'</td></tr>';
+    });
+    $('#bk10b-tabla').innerHTML='<table><thead><tr><th>#</th><th>Pago</th><th class="num">Monto</th><th>Firmas</th><th>Regla</th><th>Resultado</th></tr></thead><tbody>'+filas+'</tbody></table>';
+    $('#bk10b-out').innerHTML=(fr?'<span class="bk10b-mal">Pasaron '+fr+' pago(s) fraudulento(s).</span>':'<span class="bk10b-ok">Ningún fraude pasó.</span>')+'<span>Frenados: '+fs+' fraude(s). Pagos legítimos retenidos: '+ret+' (cada uno es una persona a la que hay que buscar para firmar).</span>';
+  }
+  ['#bk10b-t1','#bk10b-t2'].forEach(s=>$(s).addEventListener('input',limpia));
+  ['#bk10b-m','#bk10b-h','#bk10b-seg','#bk10b-nvo'].forEach(s=>$(s).addEventListener('change',limpia));
+  $('#bk10b-probar').addEventListener('click',probar);
+  eco();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const raiz=document.getElementById('10-lab-1');
+  const chk=[...raiz.querySelectorAll('input[data-e]')];
+  const dinero=x=>x.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2,useGrouping:true}).replace(/\./g,' ');
+  // líneas del archivo: la 500 ajusta el total a 652 480,00
+  const L=[1450];for(let i=2;i<500;i++)L.push(900+(i*37)%800);
+  L.push(652480-L.reduce((a,b)=>a+b,0));
+  let R=null,firmas=new Set();
+  const on=k=>raiz.querySelector('input[data-e="'+k+'"]').checked;
+  function reinicia(){R=null;firmas=new Set();$('#bk10a-fa').disabled=true;$('#bk10a-fb').disabled=true;$('#bk10a-pagar').disabled=true;$('#bk10a-so').textContent=dinero(+$('#bk10a-s').value);$('#bk10a-out').innerHTML='<span>El archivo todavía no se ha cargado (o cambiaste algo). Pulsa «Cargar y validar».</span>';}
+  function validar(){
+    const todo=[];
+    if(on('rep'))todo.push('Archivo repetido: el mismo identificador y total ya se cargaron. Se rechaza entero para no pagar dos veces.');
+    if(on('cor'))todo.push('Total de control: la cabecera declara 500 líneas y 652 480,00, pero el contenido trae 497 líneas y suma '+dinero(L.slice(0,497).reduce((a,b)=>a+b,0))+'. Se rechaza entero.');
+    if(todo.length){R={todo:todo};pinta();return;}
+    const mal=[];
+    if(on('cta'))mal.push([37,'cuenta inexistente (no está en el maestro)']);
+    if(on('cer'))mal.push([112,'cuenta cerrada']);
+    if(on('cero'))mal.push([208,'monto no válido (debe ser mayor que cero)']);
+    if(on('dup'))mal.push([305,'línea duplicada: mismo beneficiario y monto que la 304']);
+    if(on('nom'))mal.push([411,'el nombre no corresponde al titular de la cuenta']);
+    // la línea repetida no suma otra vez: el archivo trae esa línea pero se rechaza
+    const fuera=new Set(mal.map(m=>m[0]));
+    let tot=0,n=0;L.forEach((m,i)=>{if(!fuera.has(i+1)){tot+=m;n++;}});
+    R={mal:mal,n:n,tot:tot};pinta();
+  }
+  function pinta(){
+    const o=$('#bk10a-out');
+    if(R.todo){o.innerHTML='<span class="bk10a-mal">ARCHIVO RECHAZADO. No se paga nada.</span>'+R.todo.map(t=>'<span>'+t+'</span>').join('');
+      $('#bk10a-fa').disabled=true;$('#bk10a-fb').disabled=true;$('#bk10a-pagar').disabled=true;return;}
+    let h='<span class="bk10a-bien">Validado: '+R.n+' líneas por '+dinero(R.tot)+'.</span>';
+    h+=R.mal.length?'<span class="bk10a-mal">Rechazo parcial: '+R.mal.length+' línea(s).</span>'+R.mal.map(m=>'<span>Línea '+m[0]+': '+m[1]+'.</span>').join(''):'<span>Ninguna línea rechazada.</span>';
+    h+='<span>Firmas: '+(firmas.size?[...firmas].map(f=>f==='A'?'Leticia (A)':'Wilfredo (B)').join(' y '):'ninguna')+'. La regla pide A y B.</span>';
+    o.innerHTML=h;
+    $('#bk10a-fa').disabled=false;$('#bk10a-fb').disabled=false;$('#bk10a-pagar').disabled=false;
+  }
+  function firmar(f){
+    if(firmas.has(f)){$('#bk10a-out').insertAdjacentHTML('beforeend','<span class="bk10a-mal">Esa persona ya firmó: la segunda firma tiene que ser de otro grupo.</span>');return;}
+    firmas.add(f);pinta();
+  }
+  function pagar(){
+    if(firmas.size<2){$('#bk10a-out').insertAdjacentHTML('beforeend','<span class="bk10a-mal">Falta una firma: no se ordena el pago.</span>');return;}
+    const s=+$('#bk10a-s').value;
+    pinta();
+    const o=$('#bk10a-out');
+    if(s<R.tot){o.insertAdjacentHTML('beforeend','<span class="bk10a-mal">Saldo insuficiente: hay '+dinero(s)+' y se necesitan '+dinero(R.tot)+'. No se paga a «casi todos»: se avisa antes.</span>');return;}
+    o.insertAdjacentHTML('beforeend','<span class="bk10a-bien">Pago ejecutado: se debitan '+dinero(R.tot)+' y se abonan '+R.n+' cuentas. Quedan '+dinero(s-R.tot)+'.</span><span><b>Archivo de respuesta:</b> línea 1 (Patricia Rojas) PAGADA 1 450,00'+R.mal.map(m=>' · línea '+m[0]+' RECHAZADA: '+m[1]).join('')+'.</span>');
+    $('#bk10a-pagar').disabled=true;$('#bk10a-fa').disabled=true;$('#bk10a-fb').disabled=true;
+  }
+  chk.forEach(c=>c.addEventListener('change',reinicia));
+  $('#bk10a-s').addEventListener('input',reinicia);
+  $('#bk10a-cargar').addEventListener('click',()=>{firmas=new Set();validar();});
+  $('#bk10a-fa').addEventListener('click',()=>firmar('A'));
+  $('#bk10a-fb').addEventListener('click',()=>firmar('B'));
+  $('#bk10a-pagar').addEventListener('click',pagar);
+  $('#bk10a-so').textContent=dinero(+$('#bk10a-s').value);
+})();
+</script>
+</body>
+</html>

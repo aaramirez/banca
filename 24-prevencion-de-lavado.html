@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Prevención de lavado · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="prevencion-de-lavado">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 24 DE 24</span><h1>Prevención de lavado y sanciones: la tecnología del cumplimiento</h1><p class="lede">La remesa de Agustín y el pago de Patricia a una universidad de Barcelona se revisan antes de salir o de llegar. Este capítulo explica cómo se intenta lavar dinero por un banco, qué sistemas lo vigilan, cómo se filtra cada pago contra las listas de sanciones y qué se hace cuando algo no cuadra.</p><p class="descargas"><a href="24-prevencion-de-lavado.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Agustín Rojas, que vive en Madrid, le manda <b>300 euros</b> al mes a su hermana Patricia por Envíos Puente. Ella, por su lado, paga <b>1 200 euros</b> a la Universidad del Mediterráneo por <b>SWIFT</b> (<i>Society for Worldwide Interbank Financial Telecommunication</i>, la red con que los bancos se mandan mensajes entre países). Para ellos son dos gestos simples. Para el banco son dos pagos que, antes de moverse, se comparan contra listas de personas y entidades sancionadas, se anotan y se miran contra lo que se espera de cada cuenta.</p><p>Quien dirige esa vigilancia en Banco Ejemplo es <b>Ramona Iturbe</b>, oficial de cumplimiento. Su trabajo empieza antes, con conocer al cliente (<a href="03-clientes-y-cuentas.html">capítulo 3</a>), y sigue todos los días que la cuenta está abierta.</p></div></section>
+<section><h2>Las tres etapas: colocación, estratificación e integración</h2><div class="analogia"><b>Imagínalo así</b><p>Alguien con la camisa manchada no la muestra: la mete a la lavadora, la pasa por varios programas y la saca como nueva. El dinero de un delito tiene el mismo problema: no se puede gastar mientras huela a lo que fue.</p></div><div class="prose"><p>El <b>lavado de activos</b> (<i>money laundering</i>) es dar apariencia legal a dinero que viene de un delito: narcotráfico, corrupción, estafa, fraude, contrabando. Se describe en tres etapas:</p><ol class="steps"><li><span><b>Colocación</b> (<i>placement</i>): meter el efectivo al sistema financiero, por depósitos, casas de cambio o negocios que manejan mucho efectivo.</span></li><li><span><b>Estratificación</b> (<i>layering</i>): moverlo muchas veces, entre cuentas, empresas y países, para que no se pueda seguir el rastro.</span></li><li><span><b>Integración</b> (<i>integration</i>): sacarlo con apariencia legítima, comprando inmuebles, vehículos o inversiones.</span></li></ol><p>El <b>financiamiento del terrorismo</b> (<i>terrorist financing</i>) funciona al revés: puede partir de dinero limpio y busca un destino prohibido.</p></div><figure class="fig fig-flujo" id="24-diagrama-1"><div class="lienzo"><svg viewBox="0 0 700 260" role="img" aria-label="Tres etapas del lavado: colocación (efectivo entra al banco), estratificación (se mueve entre cuentas y países) e integración (sale como compra legal), con el control que puede ver cada una.">
+<defs><marker id="bk24-d1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk24-d1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="14" width="212" height="86" rx="10" class="c-fis"/>
+<text x="114.0" y="44" class="t t-b" style="font-size:12px" text-anchor="middle">1 · Colocación</text>
+<text x="114.0" y="61" class="t" style="font-size:12px" text-anchor="middle">efectivo en depósitos</text>
+<text x="114.0" y="78" class="t" style="font-size:12px" text-anchor="middle">y negocios</text>
+<path d="M221 57 L242 57" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d1-warm)"/>
+<rect x="244" y="14" width="212" height="86" rx="10" class="c-tra"/>
+<text x="350.0" y="44" class="t t-b" style="font-size:12px" text-anchor="middle">2 · Estratificación</text>
+<text x="350.0" y="61" class="t" style="font-size:12px" text-anchor="middle">muchos saltos entre</text>
+<text x="350.0" y="78" class="t" style="font-size:12px" text-anchor="middle">cuentas y países</text>
+<path d="M457 57 L478 57" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d1-warm)"/>
+<rect x="480" y="14" width="212" height="86" rx="10" class="c-enl"/>
+<text x="586.0" y="44" class="t t-b" style="font-size:12px" text-anchor="middle">3 · Integración</text>
+<text x="586.0" y="61" class="t" style="font-size:12px" text-anchor="middle">inmuebles, vehículos,</text>
+<text x="586.0" y="78" class="t" style="font-size:12px" text-anchor="middle">inversiones</text>
+<path d="M114 101 L114 152" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d1-enl)"/>
+<rect x="8" y="154" width="212" height="90" rx="10" class="d-sis"/>
+<text x="114.0" y="186" class="t t-b" style="font-size:12px" text-anchor="middle">Conocer al cliente</text>
+<text x="114.0" y="203" class="t" style="font-size:12px" text-anchor="middle">límites y reporte</text>
+<text x="114.0" y="220" class="t" style="font-size:12px" text-anchor="middle">de efectivo</text>
+<path d="M350 101 L350 152" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d1-enl)"/>
+<rect x="244" y="154" width="212" height="90" rx="10" class="d-sis"/>
+<text x="350.0" y="186" class="t t-b" style="font-size:12px" text-anchor="middle">Monitoreo</text>
+<text x="350.0" y="203" class="t" style="font-size:12px" text-anchor="middle">transaccional y</text>
+<text x="350.0" y="220" class="t" style="font-size:12px" text-anchor="middle">filtrado de pagos</text>
+<path d="M586 101 L586 152" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d1-enl)"/>
+<rect x="480" y="154" width="212" height="90" rx="10" class="d-sis"/>
+<text x="586.0" y="186" class="t t-b" style="font-size:12px" text-anchor="middle">Origen de los</text>
+<text x="586.0" y="203" class="t" style="font-size:12px" text-anchor="middle">fondos: documentos</text>
+<text x="586.0" y="220" class="t" style="font-size:12px" text-anchor="middle">y diligencia reforzada</text>
+</svg></div><figcaption><b>Las tres etapas y dónde mira el banco.</b> De izquierda a derecha: el efectivo entra, se mueve entre cuentas y países y vuelve a salir como una compra legal. Debajo de cada etapa, el control que la puede ver: el conocimiento del cliente y los límites de efectivo, el monitoreo de movimientos y el filtrado de pagos, y la verificación del origen de los fondos.</figcaption></figure></section>
+<section><h2>Las señales típicas: depósitos fraccionados, movimientos que no cuadran con el perfil, triangulaciones y cuentas mula</h2><div class="analogia"><b>Imagínalo así</b><p>Un tendero sabe cuánto vende su local. Si un cliente que compra pan todos los días un martes pide pagar mil panes en billetes chicos, el tendero no necesita saber de delitos para notar que algo no encaja.</p></div><div class="prose"><p>Cada banco describe las <b>señales de alerta</b> (<i>red flags</i>) propias de sus productos. Las más comunes:</p><ul><li><b>Fraccionamiento</b> (<i>structuring</i> o <i>smurfing</i>): partir un monto en varios depósitos por debajo de un umbral para no activar un reporte.</li><li><b>Movimientos que no cuadran con el perfil</b> (<i>profile mismatch</i>): una cuenta de sueldo que recibe de pronto pagos de muchas personas.</li><li><b>Triangulaciones</b> (<i>circular transfers</i> o <i>round-tripping</i>): el dinero pasa por varias empresas y vuelve cerca de donde salió, sin un negocio que lo explique.</li><li><b>Cuentas mula</b> (<i>money mule accounts</i>): cuentas que reciben y reenvían de inmediato. Las mismas que en el <a href="23-deteccion-de-fraude.html">fraude</a>.</li><li><b>Personas expuestas políticamente</b> (<b>PEP</b>, <i>politically exposed persons</i>) con fondos sin origen claro, o vínculos con países de alto riesgo.</li></ul><p>Una señal no es un delito. Es una razón para preguntar.</p></div><figure class="fig fig-esquema" id="24-diagrama-2"><div class="lienzo"><svg viewBox="0 0 700 330" role="img" aria-label="Cuatro patrones: fraccionamiento (muchos depósitos chicos que suman uno grande), perfil que no cuadra (cuenta de sueldo que recibe de muchos), triangulación (el dinero vuelve al origen) y mula (recibe y vacía en minutos).">
+<defs><marker id="bk24-d2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk24-d2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="bk24-d2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="8" width="338" height="156" rx="10" class="caja"/>
+<text x="20" y="30" class="t t-b" style="font-size:13px">Fraccionamiento</text>
+<rect x="20" y="42" width="66" height="22" rx="5" class="c-fis"/>
+<text x="53.0" y="57" class="t t-b" style="font-size:11px" text-anchor="middle">9 500</text>
+<path d="M87 53 L216 92" class="ln s-warm" style="stroke-width:1.4;fill:none" marker-end="url(#bk24-d2-warm)"/>
+<rect x="20" y="68" width="66" height="22" rx="5" class="c-fis"/>
+<text x="53.0" y="83" class="t t-b" style="font-size:11px" text-anchor="middle">9 800</text>
+<path d="M87 79 L216 92" class="ln s-warm" style="stroke-width:1.4;fill:none" marker-end="url(#bk24-d2-warm)"/>
+<rect x="20" y="94" width="66" height="22" rx="5" class="c-fis"/>
+<text x="53.0" y="109" class="t t-b" style="font-size:11px" text-anchor="middle">9 400</text>
+<path d="M87 105 L216 92" class="ln s-warm" style="stroke-width:1.4;fill:none" marker-end="url(#bk24-d2-warm)"/>
+<rect x="20" y="120" width="66" height="22" rx="5" class="c-fis"/>
+<text x="53.0" y="135" class="t t-b" style="font-size:11px" text-anchor="middle">9 700</text>
+<path d="M87 131 L216 92" class="ln s-warm" style="stroke-width:1.4;fill:none" marker-end="url(#bk24-d2-warm)"/>
+<rect x="218" y="70" width="112" height="44" rx="10" class="c-tra"/>
+<text x="274.0" y="88" class="t t-b" style="font-size:11px" text-anchor="middle">una cuenta</text>
+<text x="274.0" y="104" class="t" style="font-size:11px" text-anchor="middle">38 400</text>
+<rect x="354" y="8" width="338" height="156" rx="10" class="caja"/>
+<text x="366" y="30" class="t t-b" style="font-size:13px">No cuadra con el perfil</text>
+<rect x="366" y="42" width="82" height="22" rx="5" class="d-casa"/>
+<text x="407.0" y="57" class="t t-b" style="font-size:11px" text-anchor="middle">persona A</text>
+<path d="M449 53 L548 92" class="ln s-tra" style="stroke-width:1.4;fill:none" marker-end="url(#bk24-d2-tra)"/>
+<rect x="366" y="68" width="82" height="22" rx="5" class="d-casa"/>
+<text x="407.0" y="83" class="t t-b" style="font-size:11px" text-anchor="middle">persona B</text>
+<path d="M449 79 L548 92" class="ln s-tra" style="stroke-width:1.4;fill:none" marker-end="url(#bk24-d2-tra)"/>
+<rect x="366" y="94" width="82" height="22" rx="5" class="d-casa"/>
+<text x="407.0" y="109" class="t t-b" style="font-size:11px" text-anchor="middle">persona C</text>
+<path d="M449 105 L548 92" class="ln s-tra" style="stroke-width:1.4;fill:none" marker-end="url(#bk24-d2-tra)"/>
+<rect x="366" y="120" width="82" height="22" rx="5" class="d-casa"/>
+<text x="407.0" y="135" class="t t-b" style="font-size:11px" text-anchor="middle">persona D</text>
+<path d="M449 131 L548 92" class="ln s-tra" style="stroke-width:1.4;fill:none" marker-end="url(#bk24-d2-tra)"/>
+<rect x="550" y="66" width="130" height="52" rx="10" class="c-apl"/>
+<text x="615.0" y="88" class="t t-b" style="font-size:11px" text-anchor="middle">cuenta de sueldo</text>
+<text x="615.0" y="104" class="t" style="font-size:11px" text-anchor="middle">de 1 450</text>
+<rect x="8" y="172" width="338" height="156" rx="10" class="caja"/>
+<text x="20" y="194" class="t t-b" style="font-size:13px">Triangulación</text>
+<rect x="30" y="240" width="80" height="32" rx="10" class="c-enl"/>
+<text x="70.0" y="260" class="t t-b" style="font-size:11px" text-anchor="middle">Empresa 1</text>
+<rect x="136" y="204" width="80" height="32" rx="10" class="c-enl"/>
+<text x="176.0" y="224" class="t t-b" style="font-size:11px" text-anchor="middle">Empresa 2</text>
+<rect x="244" y="240" width="80" height="32" rx="10" class="c-enl"/>
+<text x="284.0" y="260" class="t t-b" style="font-size:11px" text-anchor="middle">Empresa 3</text>
+<path d="M70 239 L134 222" class="ln s-enl" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d2-enl)"/>
+<path d="M218 222 L282 238" class="ln s-enl" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d2-enl)"/>
+<path d="M243 262 L112 262" class="ln s-enl" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d2-enl)"/>
+<text x="176" y="304" class="t t-m" style="font-size:11px" text-anchor="middle">vuelve al origen sin negocio que lo explique</text>
+<rect x="354" y="172" width="338" height="156" rx="10" class="caja"/>
+<text x="366" y="194" class="t t-b" style="font-size:13px">Mula</text>
+<rect x="366" y="230" width="90" height="36" rx="10" class="d-casa"/>
+<text x="411.0" y="252" class="t t-b" style="font-size:11px" text-anchor="middle">entra 4 000</text>
+<rect x="472" y="230" width="90" height="36" rx="10" class="c-tra"/>
+<text x="517.0" y="252" class="t t-b" style="font-size:11px" text-anchor="middle">mula</text>
+<rect x="590" y="230" width="90" height="36" rx="10" class="d-sis"/>
+<text x="635.0" y="252" class="t t-b" style="font-size:11px" text-anchor="middle">sale 3 900</text>
+<path d="M457 248 L470 248" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d2-warm)"/>
+<path d="M563 248 L588 248" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d2-warm)"/>
+<text x="523" y="304" class="t t-m" style="font-size:11px" text-anchor="middle">todo en cuestión de minutos</text>
+</svg></div><figcaption><b>Cuatro dibujos del mismo problema.</b> Cada panel es un patrón de movimientos: muchos depósitos chicos de efectivo que suman un monto grande; una cuenta de sueldo que se llena de pagos ajenos; un circuito que devuelve el dinero a su punto de partida; y una mula que recibe y vacía en minutos.</figcaption></figure><div class="lab" id="24-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Fraccionamiento: mira un mes de depósitos de diez clientes y descubre quién parte su dinero para no llegar al umbral</h3></div><p class="hint">El umbral de reporte de efectivo del país ficticio es de 10 000 dólares por operación. Toca a un cliente para ver sus depósitos y su perfil, elige a quién investigar y después prueba un escenario automático.</p><style>
+[id="24-lab-1"] .bk24a-cl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,150px),1fr));gap:6px}
+[id="24-lab-1"] .bk24a-cl button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 8px;text-align:left;font:600 .8rem var(--f-display);cursor:pointer}
+[id="24-lab-1"] .bk24a-cl button[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+[id="24-lab-1"] .bk24a-cl button.marca{border-color:var(--warm);border-width:3px}
+[id="24-lab-1"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px}
+[id="24-lab-1"] text{fill:var(--muted);font:11px var(--f-mono)}
+</style>
+<div class="bk24a-cl" id="bk24a-cl" role="group" aria-label="Clientes"></div>
+<div class="readout texto" id="bk24a-ficha" aria-live="polite"></div>
+<svg id="bk24a-g" viewBox="0 0 420 210" role="img" aria-label="Depósitos en efectivo del cliente elegido durante 30 días, con la línea del umbral"></svg>
+<div class="btns"><button type="button" class="primary" id="bk24a-acusar">Investigar a este cliente</button></div>
+<div class="readout texto" id="bk24a-out" aria-live="polite">Todavía no has elegido a nadie para investigar.</div>
+<div class="ctls">
+  <label class="ctl">Depósitos desde este % del umbral <output id="bk24a-p-o"></output><input type="range" id="bk24a-p" min="50" max="99" step="1" value="80"></label>
+  <label class="ctl">Mínimo de depósitos <output id="bk24a-n-o"></output><input type="range" id="bk24a-n" min="2" max="8" step="1" value="3"></label>
+  <label class="ctl">Ventana de días <output id="bk24a-w-o"></output><input type="range" id="bk24a-w" min="3" max="30" step="1" value="10"></label>
+</div>
+<div class="btns"><button type="button" id="bk24a-run">Correr el escenario</button></div>
+<div class="readout texto" id="bk24a-esc" aria-live="polite">El escenario automático marca a quien tenga al menos N depósitos en la banda, dentro de la ventana.</div></div></section>
+<section><h2>Monitoreo transaccional: escenarios, umbrales, perfiles y alertas, y la diferencia con el motor de fraude</h2><div class="analogia"><b>Imagínalo así</b><p>El motor de fraude es un vigilante en la puerta: decide ahora si dejas pasar. El monitoreo de lavado es un contador que revisa el libro de la semana: busca patrones que solo se ven cuando pasa el tiempo.</p></div><div class="prose"><p>El <b>monitoreo transaccional</b> (<i>transaction monitoring</i>) aplica <b>escenarios</b> (<i>scenarios</i>) a los movimientos de todos los clientes, normalmente en lotes, cada noche o cada semana. Un escenario dice qué patrón se busca y con qué <b>umbrales</b> (<i>thresholds</i>): «depósitos en efectivo que suman más de X en Y días», «entradas de más de N personas distintas y salida del 90 % en 48 horas». Cada cliente tiene un <b>perfil esperado</b> (<i>expected behavior</i>): lo que declaró al abrir la cuenta y lo que hacen clientes parecidos. Cuando algo se sale, se genera una <b>alerta</b> (<i>alert</i>).</p><div class="tbl"><table><thead><tr><th></th><th>Motor de fraude</th><th>Monitoreo de lavado</th></tr></thead><tbody><tr><td>Quién es la clienta</td><td>La víctima que hay que proteger</td><td>La posible cómplice que hay que vigilar</td></tr><tr><td>Cuándo decide</td><td>En milisegundos, antes de aprobar</td><td>Después, por lotes, en horas o días</td></tr><tr><td>Qué hace</td><td>Aprueba, reta o rechaza</td><td>Genera una alerta para investigar</td></tr><tr><td>Qué ve</td><td>Un evento en su contexto</td><td>Patrones de semanas o meses</td></tr><tr><td>Error caro</td><td>Molestar a la honesta</td><td>Dejar pasar y no poder explicarlo</td></tr></tbody></table></div><p>Los bancos usan plataformas de mercado (NICE Actimize, SAS, Oracle, entre otras, como ejemplos) conectadas al <i>core</i> y a los canales. Su mayor problema son las <b>alertas sin fondo</b>: con umbrales demasiado bajos, los analistas revisan cientos de casos normales y los serios se pierden entre ellos. Por eso los umbrales se calibran con datos y se revisan.</p></div><figure class="fig fig-flujo" id="24-diagrama-3"><div class="lienzo"><svg viewBox="0 0 700 300" role="img" aria-label="El core, los canales y el maestro de clientes alimentan al motor de monitoreo, que aplica escenarios en lote y genera alertas, casos y algunos reportes. Aparte, el motor de fraude responde al instante.">
+<defs><marker id="bk24-d3-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="8" y="6" width="684" height="40" rx="10" class="c-tra"/>
+<text x="350.0" y="30" class="t t-b" style="font-size:12px" text-anchor="middle">Motor de fraude: responde en milisegundos, antes de aprobar</text>
+<rect x="8" y="66" width="150" height="44" rx="10" class="d-sis"/>
+<text x="83.0" y="92" class="t t-b" style="font-size:12px" text-anchor="middle">Core: cuentas</text>
+<path d="M159 88 L216 160" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d3-m)"/>
+<rect x="8" y="120" width="150" height="44" rx="10" class="d-sis"/>
+<text x="83.0" y="146" class="t t-b" style="font-size:12px" text-anchor="middle">Tarjetas y pagos</text>
+<path d="M159 142 L216 160" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d3-m)"/>
+<rect x="8" y="174" width="150" height="44" rx="10" class="d-sis"/>
+<text x="83.0" y="200" class="t t-b" style="font-size:12px" text-anchor="middle">Canales</text>
+<path d="M159 196 L216 160" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d3-m)"/>
+<rect x="8" y="228" width="150" height="44" rx="10" class="d-sis"/>
+<text x="83.0" y="254" class="t t-b" style="font-size:12px" text-anchor="middle">Ficha del cliente</text>
+<path d="M159 250 L216 160" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d3-m)"/>
+<rect x="218" y="100" width="170" height="120" rx="10" class="c-red"/>
+<text x="303.0" y="139" class="t t-b" style="font-size:12px" text-anchor="middle">Monitoreo</text>
+<text x="303.0" y="156" class="t" style="font-size:12px" text-anchor="middle">escenarios y</text>
+<text x="303.0" y="173" class="t" style="font-size:12px" text-anchor="middle">umbrales</text>
+<text x="303.0" y="190" class="t" style="font-size:12px" text-anchor="middle">en lote, de noche</text>
+<rect x="440" y="110" width="100" height="100" rx="10" class="c-fis"/>
+<text x="490.0" y="156" class="t t-b" style="font-size:12px" text-anchor="middle">Alertas</text>
+<text x="490.0" y="173" class="t" style="font-size:12px" text-anchor="middle">cientos</text>
+<path d="M389 160 L438 160" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d3-m)"/>
+<rect x="570" y="118" width="122" height="84" rx="10" class="c-apl"/>
+<text x="631.0" y="147" class="t t-b" style="font-size:12px" text-anchor="middle">Casos</text>
+<text x="631.0" y="164" class="t" style="font-size:12px" text-anchor="middle">algunos acaban</text>
+<text x="631.0" y="181" class="t" style="font-size:12px" text-anchor="middle">en ROS</text>
+<path d="M541 160 L568 160" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d3-m)"/>
+<text x="490" y="232" class="t t-m" style="font-size:11px" text-anchor="middle">la mayoría se cierra con motivo</text>
+</svg></div><figcaption><b>Del movimiento a la alerta.</b> Los sistemas del banco entregan los movimientos y el perfil de cada cliente al motor de monitoreo, que aplica los escenarios en lote. De las alertas salen casos; unas pocas terminan en un reporte. Arriba, separado, el motor de fraude que responde al instante.</figcaption></figure></section>
+<section><h2>Filtrado de listas en pagos y transferencias: revisar antes de pagar, coincidencias aproximadas y homónimos</h2><div class="analogia"><b>Imagínalo así</b><p>El portero con una lista de vetados no puede dejar pasar primero y revisar después. Y si en la lista dice «J. Pérez», no puede expulsar a todos los que se llaman así: tiene que mirar más datos.</p></div><div class="prose"><p>Una <b>sanción</b> (<i>sanction</i>) es una prohibición legal de operar con una persona, una empresa, un barco o un país. Las publican organismos como las Naciones Unidas, la Unión Europea o la <b>OFAC</b> (<i>Office of Foreign Assets Control</i>, oficina de control de activos extranjeros de EE. UU.), cuya lista principal se llama <b>SDN</b> (<i>Specially Designated Nationals</i>, nacionales especialmente designados). Pagar a un sancionado puede costar muy caro, incluso sin saberlo, y alcanza a las entidades que sean propiedad, en un 50 % o más en conjunto, de sancionados, aunque no figuren en la lista.</p><p>El <b>filtrado</b> (<i>screening</i>) ocurre <b>antes</b> de enviar o acreditar el pago: se comparan ordenante, beneficiario, bancos y texto libre contra las listas. El problema es que los nombres no coinciden letra por letra: tildes, transliteraciones, orden de apellidos, errores de tecleo. Por eso se usa <b>coincidencia aproximada</b> (<i>fuzzy matching</i>) con métodos como <b>Jaro-Winkler</b> (cuánto se parecen dos textos) o <b>Soundex</b> (cómo suenan), que la herramienta pública de la OFAC combina. El resultado es un puntaje: si pasa un mínimo, el pago se detiene para revisión.</p><p>Ahí aparece el <b>homónimo</b> (<i>namesake</i>): una persona con el mismo nombre que no es la sancionada. Para descartarlo se miran la fecha y lugar de nacimiento, la nacionalidad, la dirección, el documento. Cuantos más datos estructurados traiga el mensaje, más fácil (una de las razones de la migración a ISO 20022, en el <a href="19-transferencias-internacionales.html">capítulo 19</a>).</p></div><figure class="fig fig-flujo" id="24-diagrama-4"><div class="lienzo"><svg viewBox="0 0 700 320" role="img" aria-label="El pago de 1 200 euros pasa por el filtro antes de salir: sin coincidencias sigue a SWIFT; con coincidencia se detiene, un analista compara fecha de nacimiento, país y alias, y libera al homónimo o bloquea al sancionado.">
+<defs><marker id="bk24-d4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk24-d4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk24-d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk24-d4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk24-d4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="20" width="160" height="60" rx="10" class="d-casa"/>
+<text x="88.0" y="37" class="t t-b" style="font-size:12px" text-anchor="middle">Orden de Patricia</text>
+<text x="88.0" y="54" class="t" style="font-size:12px" text-anchor="middle">1 200 EUR a la</text>
+<text x="88.0" y="71" class="t" style="font-size:12px" text-anchor="middle">universidad</text>
+<rect x="220" y="20" width="160" height="60" rx="10" class="c-red"/>
+<text x="300.0" y="37" class="t t-b" style="font-size:12px" text-anchor="middle">Filtro</text>
+<text x="300.0" y="54" class="t" style="font-size:12px" text-anchor="middle">compara nombres</text>
+<text x="300.0" y="71" class="t" style="font-size:12px" text-anchor="middle">con las listas</text>
+<path d="M169 50 L218 50" class="ln s-red" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d4-red)"/>
+<rect x="510" y="20" width="180" height="60" rx="10" class="c-enl"/>
+<text x="600.0" y="46" class="t t-b" style="font-size:12px" text-anchor="middle">Sin coincidencia</text>
+<text x="600.0" y="63" class="t" style="font-size:12px" text-anchor="middle">sigue a SWIFT</text>
+<path d="M381 50 L508 50" class="ln s-enl" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d4-enl)"/>
+<text x="445" y="42" class="t t-m" style="font-size:11px" text-anchor="middle">puntaje bajo</text>
+<rect x="220" y="120" width="160" height="50" rx="10" class="c-fis"/>
+<text x="300.0" y="141" class="t t-b" style="font-size:12px" text-anchor="middle">Coincidencia:</text>
+<text x="300.0" y="158" class="t" style="font-size:12px" text-anchor="middle">pago detenido</text>
+<path d="M300 81 L300 118" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d4-warm)"/>
+<text x="308" y="103" class="t t-m" style="font-size:11px">puntaje alto</text>
+<rect x="220" y="204" width="160" height="60" rx="10" class="c-tra"/>
+<text x="300.0" y="221" class="t t-b" style="font-size:12px" text-anchor="middle">Analista</text>
+<text x="300.0" y="238" class="t" style="font-size:12px" text-anchor="middle">fecha, país,</text>
+<text x="300.0" y="255" class="t" style="font-size:12px" text-anchor="middle">documento, alias</text>
+<path d="M300 171 L300 202" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d4-m)"/>
+<rect x="8" y="250" width="170" height="56" rx="10" class="c-enl"/>
+<text x="93.0" y="274" class="t t-b" style="font-size:12px" text-anchor="middle">Es un homónimo</text>
+<text x="93.0" y="291" class="t" style="font-size:12px" text-anchor="middle">liberar y anotar</text>
+<rect x="440" y="250" width="252" height="56" rx="10" class="c-apl"/>
+<text x="566.0" y="274" class="t t-b" style="font-size:12px" text-anchor="middle">Es la persona listada</text>
+<text x="566.0" y="291" class="t" style="font-size:12px" text-anchor="middle">bloquear, no pagar, reportar</text>
+<path d="M219 244 L180 262" class="ln s-enl" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d4-enl)"/>
+<path d="M381 244 L438 262" class="ln s-apl" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d4-apl)"/>
+</svg></div><figcaption><b>El pago de Patricia pasa por el filtro antes de salir.</b> La orden de 1 200 euros llega al filtro, que compara cada nombre con las listas. Sin coincidencias, sigue a la red SWIFT. Con una coincidencia, se detiene: un analista mira los datos; si es un homónimo, la libera y lo anota; si es la persona de la lista, la bloquea, no la paga y reporta según la ley.</figcaption></figure><div class="lab" id="24-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Filtro de sanciones: ajusta la tolerancia de la coincidencia y mira qué se detiene, qué molesta y qué se escapa</h3></div><p class="hint">La lista y los pagos son inventados. Antes de correr el filtro, apuesta: ¿subir la exigencia de coincidencia al máximo da menos problemas o más riesgo? Ajusta el puntaje mínimo y activa la comparación con la fecha de nacimiento y el país.</p><style>
+[id="24-lab-2"] .bk24b-chk{display:flex;gap:8px;align-items:center;font:600 .86rem var(--f-display)}
+[id="24-lab-2"] table{width:100%;border-collapse:collapse;font-size:.8rem}
+[id="24-lab-2"] th,[id="24-lab-2"] td{border-bottom:1px solid var(--line);padding:4px 6px;text-align:left;vertical-align:top}
+[id="24-lab-2"] .bk24b-w{color:var(--warm);font-weight:600} [id="24-lab-2"] .bk24b-g{color:var(--good);font-weight:600}
+</style>
+<details><summary>La lista de sancionados (inventada)</summary><div class="tbl"><table><thead><tr><th>Nombre</th><th>Nacimiento</th><th>País</th></tr></thead><tbody id="bk24b-lista"></tbody></table></div></details>
+<div class="ctls"><label class="ctl">Puntaje mínimo para detener (similitud 0 a 100) <output id="bk24b-t-o"></output><input type="range" id="bk24b-t" min="70" max="100" step="1" value="100"></label></div>
+<label class="bk24b-chk"><input type="checkbox" id="bk24b-d"> Descartar si no coinciden nacimiento ni país</label>
+<div class="btns"><button type="button" class="primary" id="bk24b-run">Correr el filtro sobre 14 pagos</button></div>
+<div class="readout texto" id="bk24b-out" aria-live="polite">Antes de correr, apuesta: ¿qué pasa con los pagos si exiges coincidencia exacta?</div>
+<div class="tbl"><table id="bk24b-tab" hidden><thead><tr><th>Beneficiario del pago</th><th>Puntaje</th><th>Resultado</th></tr></thead><tbody id="bk24b-pagos"></tbody></table></div></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Busca un nombre común en la lista de la OFAC</h3></div><p>La <a href="https://sanctionssearch.ofac.treas.gov/" target="_blank" rel="noopener">búsqueda de listas de sanciones de la OFAC</a> es pública y gratuita. Solo consultas la lista, no envías datos de nadie de tu banco ni de tus conocidos.</p><ol class="steps"><li><span>En el campo «Name» escribe un nombre muy común, por ejemplo <code>Mohamed Ali</code> o <code>Juan Garcia</code>, y deja el puntaje mínimo (<i>Minimum Name Score</i>) en 100. Pulsa «Search» y anota cuántas filas salen.</span></li><li><span>Baja el puntaje a 90, luego a 80, y busca de nuevo cada vez.</span></li><li><span>Elige una fila y mira qué otros datos trae: nacimiento, país, direcciones, alias.</span></li></ol><p><b>Qué observar:</b> con 100 solo salen coincidencias exactas; al bajarlo la lista crece con nombres parecidos. El nombre solo no decide: la fecha de nacimiento, el país y los alias sirven para separar al homónimo de la persona de la lista. La propia OFAC no recomienda un puntaje fijo: cada institución lo fija según su riesgo.</p></div></section>
+<section><h2>El caso y el reporte: investigar, documentar y enviar el reporte de operación sospechosa (ROS)</h2><div class="prose"><p>Una alerta no es un reporte. El analista abre un <b>caso</b> (<i>case</i>), junta los movimientos, la ficha del cliente, documentos que justifiquen el origen del dinero, búsquedas en listas y medios, y escribe una conclusión. Si la explicación no alcanza, Ramona decide enviar un <b>ROS</b> (reporte de operación sospechosa; en inglés <b>STR</b>, <i>suspicious transaction report</i>, o <b>SAR</b>, <i>suspicious activity report</i>, reporte de actividad sospechosa) a la <b>unidad de inteligencia financiera</b> (<b>UIF</b>, <i>Financial Intelligence Unit</i>) del país. El banco no necesita probar el delito: basta una sospecha fundada.</p><p>Dos reglas importan para todos los empleados:</p><ul><li>Está prohibido avisar al cliente que se lo reportó (<i>tipping-off</i>). Gabriel, al teléfono, nunca puede decir «su cuenta está bajo investigación».</li><li>Hay plazos y hay que conservar los registros por años.</li></ul></div><figure class="fig fig-flujo" id="24-diagrama-5"><div class="lienzo"><svg viewBox="0 0 700 250" role="img" aria-label="Del caso al reporte: alerta, analista que reúne datos, decisión de cerrar o escalar, revisión de la oficial de cumplimiento y envío del reporte a la unidad de inteligencia financiera.">
+<defs><marker id="bk24-d5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk24-d5-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="8" y="40" width="108" height="60" rx="10" class="c-fis"/>
+<text x="62.0" y="74" class="t t-b" style="font-size:12px" text-anchor="middle">Alerta</text>
+<path d="M117 70 L151 70" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d5-m)"/>
+<rect x="152" y="40" width="108" height="60" rx="10" class="c-red"/>
+<text x="206.0" y="66" class="t t-b" style="font-size:12px" text-anchor="middle">Analista</text>
+<text x="206.0" y="83" class="t" style="font-size:12px" text-anchor="middle">reúne datos</text>
+<path d="M261 70 L295 70" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d5-m)"/>
+<rect x="296" y="40" width="108" height="60" rx="10" class="caja"/>
+<text x="350.0" y="74" class="t t-b" style="font-size:12px" text-anchor="middle">¿Se explica?</text>
+<path d="M405 70 L439 70" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d5-m)"/>
+<rect x="440" y="40" width="108" height="60" rx="10" class="c-tra"/>
+<text x="494.0" y="66" class="t t-b" style="font-size:12px" text-anchor="middle">Cumplimiento</text>
+<text x="494.0" y="83" class="t" style="font-size:12px" text-anchor="middle">(Ramona)</text>
+<path d="M549 70 L583 70" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d5-m)"/>
+<rect x="584" y="40" width="108" height="60" rx="10" class="c-apl"/>
+<text x="638.0" y="66" class="t t-b" style="font-size:12px" text-anchor="middle">UIF</text>
+<text x="638.0" y="83" class="t" style="font-size:12px" text-anchor="middle">recibe el ROS</text>
+<text x="422" y="62" class="t t-m" style="font-size:11px" text-anchor="middle">no</text>
+<path d="M350 101 L350 150" class="ln s-enl" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d5-enl)"/>
+<text x="358" y="130" class="t t-m" style="font-size:11px">sí</text>
+<rect x="250" y="152" width="200" height="44" rx="10" class="c-enl"/>
+<text x="350.0" y="178" class="t t-b" style="font-size:12px" text-anchor="middle">cerrar con su motivo</text>
+<rect x="8" y="210" width="684" height="34" rx="10" class="d-sis"/>
+<text x="350.0" y="231" class="t" style="font-size:12px" text-anchor="middle">todo queda registrado y se conserva; al cliente nunca se le avisa</text>
+</svg></div><figcaption><b>Del caso al reporte.</b> La alerta pasa por el analista, que reúne datos y decide: cerrar con su motivo o escalar. Ramona revisa lo escalado y envía el ROS a la UIF. Todo queda escrito, incluso lo que se cerró, porque al banco se le pregunta por qué no reportó.</figcaption></figure></section>
+<section><h2>La regla de viaje (travel rule): los datos del ordenante y del beneficiario que acompañan al pago</h2><div class="prose"><p>Para que el banco receptor pueda filtrar y detectar, el pago debe viajar con la identidad de quien envía y de quien recibe. Es la <b>regla de viaje</b> (<i>travel rule</i>), recomendación 16 del <b>GAFI</b> (<b>FATF</b>, <i>Financial Action Task Force</i>, Grupo de Acción Financiera Internacional). En las transferencias internacionales de 1 000 dólares o euros o más, el estándar pide nombre, cuenta y datos de identificación del ordenante (y el nombre y la cuenta del beneficiario). Cada país la traduce a su ley, y algunos la exigen desde montos menores. Por debajo de ese monto, los países pueden pedir menos: nombres y cuentas.</p><p>En junio de 2025 el GAFI revisó la recomendación, para que los datos sean más completos y la cadena de pago más clara; los países tienen hasta finales de 2030 para aplicar el cambio. En un mensaje <b>pacs.008</b> (<i>payments clearing and settlement</i>, el mensaje de ISO 20022 para transferencias de clientes entre bancos) estos datos van en campos propios; en los formatos viejos podían quedar truncados en una línea de texto. La misma idea alcanza a los proveedores de criptoactivos.</p></div><figure class="fig fig-arquitectura" id="24-diagrama-6"><div class="lienzo"><svg viewBox="0 0 700 210" role="img" aria-label="Los datos del ordenante y del beneficiario viajan con el pago por el banco que paga, los intermediarios y el banco que cobra; cada eslabón los conserva para filtrar.">
+<defs><marker id="bk24-d6-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk24-d6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<rect x="8" y="14" width="204" height="56" rx="10" class="d-oper"/>
+<text x="110.0" y="38" class="t t-b" style="font-size:12px" text-anchor="middle">Banco Ejemplo</text>
+<text x="110.0" y="55" class="t" style="font-size:12px" text-anchor="middle">filtra y conserva</text>
+<path d="M213 42 L246 42" class="ln s-red" style="stroke-width:2.4;fill:none" marker-end="url(#bk24-d6-red)"/>
+<rect x="248" y="14" width="204" height="56" rx="10" class="d-inet"/>
+<text x="350.0" y="38" class="t t-b" style="font-size:12px" text-anchor="middle">Intermediario</text>
+<text x="350.0" y="55" class="t" style="font-size:12px" text-anchor="middle">filtra y conserva</text>
+<path d="M453 42 L486 42" class="ln s-red" style="stroke-width:2.4;fill:none" marker-end="url(#bk24-d6-red)"/>
+<rect x="488" y="14" width="204" height="56" rx="10" class="d-oper"/>
+<text x="590.0" y="38" class="t t-b" style="font-size:12px" text-anchor="middle">Banco que cobra</text>
+<text x="590.0" y="55" class="t" style="font-size:12px" text-anchor="middle">filtra y conserva</text>
+<rect x="8" y="92" width="204" height="104" rx="10" class="caja"/>
+<text x="110.0" y="116" class="t t-b" style="font-size:11px" text-anchor="middle">Viaja con el pago</text>
+<text x="110.0" y="132" class="t" style="font-size:11px" text-anchor="middle">ordenante: nombre,</text>
+<text x="110.0" y="148" class="t" style="font-size:11px" text-anchor="middle">cuenta, identificación</text>
+<text x="110.0" y="164" class="t" style="font-size:11px" text-anchor="middle">beneficiario: nombre</text>
+<text x="110.0" y="180" class="t" style="font-size:11px" text-anchor="middle">y cuenta</text>
+<path d="M110 71 L110 90" class="ln  ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d6-m)"/>
+<rect x="248" y="92" width="204" height="104" rx="10" class="caja"/>
+<text x="350.0" y="116" class="t t-b" style="font-size:11px" text-anchor="middle">Viaja con el pago</text>
+<text x="350.0" y="132" class="t" style="font-size:11px" text-anchor="middle">ordenante: nombre,</text>
+<text x="350.0" y="148" class="t" style="font-size:11px" text-anchor="middle">cuenta, identificación</text>
+<text x="350.0" y="164" class="t" style="font-size:11px" text-anchor="middle">beneficiario: nombre</text>
+<text x="350.0" y="180" class="t" style="font-size:11px" text-anchor="middle">y cuenta</text>
+<path d="M350 71 L350 90" class="ln  ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d6-m)"/>
+<rect x="488" y="92" width="204" height="104" rx="10" class="caja"/>
+<text x="590.0" y="116" class="t t-b" style="font-size:11px" text-anchor="middle">Viaja con el pago</text>
+<text x="590.0" y="132" class="t" style="font-size:11px" text-anchor="middle">ordenante: nombre,</text>
+<text x="590.0" y="148" class="t" style="font-size:11px" text-anchor="middle">cuenta, identificación</text>
+<text x="590.0" y="164" class="t" style="font-size:11px" text-anchor="middle">beneficiario: nombre</text>
+<text x="590.0" y="180" class="t" style="font-size:11px" text-anchor="middle">y cuenta</text>
+<path d="M590 71 L590 90" class="ln  ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk24-d6-m)"/>
+</svg></div><figcaption><b>Los datos viajan pegados al dinero.</b> El banco del que paga, los intermediarios y el banco del que cobra reciben los mismos datos del ordenante y del beneficiario. Si un eslabón los pierde o los borra, el siguiente no puede filtrar; por eso los intermediarios están obligados a conservarlos.</figcaption></figure></section>
+<section><h2>El GAFI como referencia internacional y lo que le pasa a un banco que falla: multas y corresponsales que cortan</h2><div class="prose"><p>El GAFI es un organismo entre gobiernos, creado en 1989, que fija las <b>40 recomendaciones</b> contra el lavado y el financiamiento del terrorismo y evalúa cómo las aplica cada país. En América Latina, el <b>GAFILAT</b> es su grupo regional. Un país con deficiencias puede quedar en la «lista gris» (monitoreo intensificado): sus transferencias con el exterior se revisan más, tardan más y cuestan más.</p><p>A un banco que falla le pasan tres cosas:</p><ul><li><b>Multas y límites.</b> En octubre de 2024, un banco grande de Norteamérica se declaró culpable en Estados Unidos por fallas graves de su programa contra el lavado: las autoridades le impusieron alrededor de 3 000 millones de dólares en multas, entre ellas 1 300 millones de la unidad de inteligencia financiera (<b>FinCEN</b>, <i>Financial Crimes Enforcement Network</i>, red de control de delitos financieros), con un monitor independiente, y le pusieron un tope al tamaño de su negocio en ese país.</li><li><b>Corresponsales que cortan.</b> Si un banco extranjero cree que Banco Ejemplo controla mal, puede cerrar la cuenta corresponsal; sin ella, no hay euros ni dólares para sus clientes. Este fenómeno se llama <b>reducción de riesgo</b> (<i>de-risking</i>).</li><li><b>Daño a las personas.</b> Directores y oficiales pueden responder ante la ley.</li></ul></div><div class="caso"><b>Un caso real</b><p>El corte de relaciones de corresponsalía golpea sobre todo a países chicos y a las remesadoras: un operador puede perder su banco de un día para otro y con él la forma de mover el dinero de familias como la de Patricia.</p></div><div class="ml"><b>En la práctica</b><p>El cumplimiento es un sistema de datos antes que de documentos. Fichas de cliente completas y vigentes, movimientos con contraparte, listas que se actualizan a diario, casos con historial y registros que nadie puede borrar. Buena parte de las fallas graves son de datos: una fuente de movimientos que nunca se conectó al monitoreo.</p></div><div class="prose"><p>La prevención de lavado a fondo, con perfiles de riesgo, escenarios, afinamiento, filtrado y el oficial de cumplimiento, está en <a href="https://aaramirez.github.io/prevencion-de-lavado/temario.html" target="_blank" rel="noopener">Prevención de lavado y sanciones</a>.</p><p><b>Lo que te llevas:</b> conocer al cliente, vigilar su comportamiento, filtrar cada pago y reportar lo que no cuadra: el banco es la primera línea contra el lavado.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Cuáles son las tres etapas del lavado?</summary><p>Colocación (meter el dinero), estratificación (moverlo hasta borrar el rastro) e integración (sacarlo con apariencia legal).</p></details><details><summary>¿Por qué tres depósitos de 9 500 dólares pueden ser una señal aunque cada uno esté bajo el umbral de 10 000?</summary><p>Porque juntos superan el umbral y parecen partidos a propósito: es fraccionamiento.</p></details><details><summary>¿En qué se diferencia el monitoreo de lavado del motor de fraude?</summary><p>El fraude decide al instante para proteger al cliente; el monitoreo revisa patrones después para detectar a quien usa el banco para lavar, y genera alertas.</p></details><details><summary>¿Por qué un homónimo no se descarta mirando solo el nombre?</summary><p>Porque el nombre es idéntico o muy parecido; hacen falta fecha de nacimiento, país, documento o dirección.</p></details><details><summary>Un cliente llama y pregunta si lo están reportando. ¿Qué se le contesta?</summary><p>Nunca se le dice: avisar está prohibido. Se atiende la consulta por el canal normal y se informa a cumplimiento.</p></details><details><summary>¿Qué le puede pasar a un banco cuyo corresponsal desconfía de sus controles?</summary><p>Que le cierre la cuenta corresponsal y no pueda pagar ni cobrar en esa moneda.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es la unidad de inteligencia financiera de tu país y qué reportes recibe además del ROS?<small>Pista: busca «UIF» o el nombre del organismo en tu país.</small></li><li>¿Qué diferencia hay entre una lista gris y una lista negra del GAFI?<small>Pista: busca «jurisdictions under increased monitoring FATF».</small></li><li>¿Qué es un beneficiario final (<i>beneficial owner</i>) y por qué una empresa puede esconderlo?<small>Pista: busca «registro de beneficiarios finales».</small></li><li>¿Cómo se filtran nombres escritos en otro alfabeto y qué problemas trae la transliteración?<small>Pista: busca «name screening transliteration Arabic Cyrillic».</small></li><li>¿Qué aporta el aprendizaje automático para priorizar alertas y qué exige el regulador para aceptarlo?<small>Pista: busca «AML machine learning alert triage explainability».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.sat.gob.mx/minisitio/ActividadesVulnerables/documentos/EstandaresInternacionales_sobreLAyFT.pdf" target="_blank" rel="noopener">Las 40 recomendaciones del GAFI en español (GAFILAT, actualización de diciembre de 2024) <small>norma</small></a><a class="vid" href="https://biblioteca.gafilat.org/" target="_blank" rel="noopener">GAFILAT: grupo regional de América Latina <small>biblioteca</small></a><a class="vid" href="https://ofac.treasury.gov/faqs/249" target="_blank" rel="noopener">OFAC: cómo calcula su buscador las coincidencias (inglés) <small>referencia</small></a><a class="vid" href="https://ofac.treasury.gov/specially-designated-nationals-and-blocked-persons-list-sdn-human-readable-lists" target="_blank" rel="noopener">OFAC: listas SDN legibles (inglés) <small>referencia</small></a><a class="vid" href="https://www.fincen.gov/news/news-releases/fincen-assesses-record-13-billion-penalty-against-td-bank" target="_blank" rel="noopener">FinCEN: sanción récord a un banco por fallas contra el lavado (inglés) <small>caso</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,bindOut}=window.Lab;
+  const U=10000;
+  const C=[
+   ['Cliente A','Empleada, sueldo en cuenta; declaró ingresos de 1 500 al mes.',[[30,1450]]],
+   ['Cliente B','Panadería: ventas declaradas de unos 30 000 al mes en efectivo.',[[2,2400],[5,2700],[9,2300],[12,2900],[16,2500],[19,2600],[23,2800],[26,2200],[29,3000]]],
+   ['Cliente C','Ferretería: ventas declaradas de unos 40 000 al mes, deposita una vez por semana.',[[3,9300],[10,9600],[17,9100],[24,9500]]],
+   ['Cliente D','Estudiante; declaró ingresos de 500 al mes y ahorro de la familia.',[[6,9500],[7,9800],[9,9400],[11,9700],[12,9900],[14,9600]]],
+   ['Cliente E','Jubilada, pensión en cuenta.',[[1,620],[15,200]]],
+   ['Cliente F','Empresa de transporte, ventas en efectivo.',[[8,12400],[22,11800]]],
+   ['Cliente G','Odontólogo con consultorio.',[[4,3100],[13,2900],[25,3400]]],
+   ['Cliente H','Vendió su auto y lo avisó con el contrato.',[[18,9800]]],
+   ['Cliente I','Diseñadora independiente, cobra a varios clientes.',[[5,1200],[11,900],[20,1600],[27,1100]]],
+   ['Cliente J','Productor agrícola, cosecha estacional.',[[10,7200],[21,6900]]]
+  ];
+  let sel=0,marcados=[];
+  const n=v=>v.toLocaleString('es');
+  function lista(){
+    $('#bk24a-cl').innerHTML=C.map((c,i)=>'<button type="button" data-i="'+i+'" aria-pressed="'+(i===sel)+'" class="'+(marcados.includes(i)?'marca':'')+'">'+c[0]+(marcados.includes(i)?' ⚑':'')+'</button>').join('');
+    $('#bk24a-cl').querySelectorAll('button').forEach(b=>b.onclick=()=>{sel=+b.dataset.i;lista();graf();$('#bk24a-cl').querySelector('[data-i="'+sel+'"]').focus();});
+  }
+  function graf(){
+    const c=C[sel];
+    const tot=c[2].reduce((a,x)=>a+x[1],0);
+    $('#bk24a-ficha').innerHTML='<span><b>'+c[0]+'.</b> '+c[1]+'</span><span>'+c[2].length+(c[2].length===1?' depósito, ':' depósitos, ')+''+n(tot)+' USD en el mes.</span>';
+    const X=d=>45+(d-1)*12.6,Y=v=>180-v/13000*165;
+    let s='<line x1="45" y1="180" x2="412" y2="180" style="stroke:var(--line)"/><line x1="45" y1="'+Y(U)+'" x2="412" y2="'+Y(U)+'" style="stroke:var(--warm);stroke-dasharray:5 4"/><text x="412" y="'+(Y(U)-5)+'" text-anchor="end">umbral 10 000</text>';
+    [0,5000,10000].forEach(v=>s+='<text x="40" y="'+(Y(v)+4)+'" text-anchor="end">'+n(v)+'</text>');
+    [1,10,20,30].forEach(d=>s+='<text x="'+X(d)+'" y="195" text-anchor="middle">'+d+'</text>');
+    s+='<text x="228" y="208" text-anchor="middle">día del mes</text>';
+    c[2].forEach(x=>s+='<rect x="'+(X(x[0])-4)+'" y="'+Y(x[1])+'" width="8" height="'+(180-Y(x[1]))+'" style="fill:var(--accent)"><title>día '+x[0]+': '+n(x[1])+'</title></rect>');
+    $('#bk24a-g').innerHTML=s;
+  }
+  $('#bk24a-acusar').onclick=()=>{
+    let t;
+    if(sel===3)t='<span class="ok">Acertaste.</span><span>Seis depósitos de 9 400 a 9 900, justo bajo el umbral, en 9 días y en alguien que declaró ingresos de 500 al mes: 57 900 en total. Es el patrón del fraccionamiento. Aun así, investigar no es condenar: se pide el origen del dinero.</span>';
+    else if(sel===2)t='<span class="warn">Parece sospechoso, pero mira la ficha.</span><span>Montos cercanos al umbral, sí, pero semanales y coherentes con lo que vende una ferretería. Se puede revisar, pero es probablemente un falso positivo.</span>';
+    else if(sel===5)t='<span class="warn">No es fraccionamiento.</span><span>Deposita por encima del umbral, así que ya se reporta automáticamente. No está evitando nada.</span>';
+    else t='<span class="warn">No parece el caso.</span><span>Sus depósitos cuadran con su perfil o son aislados. Sigue mirando.</span>';
+    $('#bk24a-out').innerHTML='<span><b>'+C[sel][0]+'</b></span>'+t;
+  };
+  $('#bk24a-run').onclick=()=>{
+    const p=+$('#bk24a-p').value/100,m=+$('#bk24a-n').value,w=+$('#bk24a-w').value;
+    marcados=C.map((c,i)=>{const d=c[2].filter(x=>x[1]>=p*U&&x[1]<U).map(x=>x[0]).sort((a,b)=>a-b);return d.some((a,k)=>d[k+m-1]!==undefined&&d[k+m-1]-a<w)?i:-1;}).filter(i=>i>=0);
+    lista();
+    $('#bk24a-esc').innerHTML='<span class="big">'+marcados.length+' cliente(s) marcado(s): '+(marcados.map(i=>C[i][0]).join(', ')||'ninguno')+'</span><span>'+(marcados.includes(3)?(marcados.length>1?'Atrapa a quien fracciona, pero también a otros: cada falso positivo es trabajo de un analista.':'Atrapa a quien fracciona y a nadie más.'):'Se escapa quien fracciona: afina la banda, el mínimo o la ventana.')+'</span>';
+  };
+  bindOut('#bk24a-p',v=>v+' %');bindOut('#bk24a-n');bindOut('#bk24a-w',v=>v+' días');
+  lista();graf();
+})();
+</script>
+<script>
+(function(){
+  const {$,bindOut}=window.Lab;
+  const L=[['Ramón Ibarrola Quezada',1970,'KK'],['Yusuf Al Zefirani',1975,'LL'],['Vladislav Zorbatenko',1964,'MM'],['Marta Sollerio',1981,'NN'],['Comercial Nebulosa',0,'PP']];
+  // [nombre, nacimiento, país, es la persona listada]
+  const PG=[['Ramon Ibarrola Quezada',1970,'KK',1],['Quezada Ramón Ibarrola',1970,'KK',1],['Vladyslav Zorbatenco',1964,'MM',1],['Jusuf Alzefirani',1975,'LL',1],['M. Sollerio',1981,'NN',1],
+   ['Ramón Ibarrola Quesada',1992,'ZZ',0],['Marta Sollero',1995,'ZZ',0],['Vladimir Zorbatenko',1988,'ZZ',0],['Yusuf Zefiran',1990,'ES',0],['Comercial Nebulosa Sur',0,'ZZ',0],['Ramiro Ibarra',1983,'ZZ',0],
+   ['Universidad del Mediterráneo',0,'ES',0],['Rosendo Cornejo',1968,'ZZ',0],['J. Al Zefirany',2001,'ZZ',0]];
+  const norm=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9 ]/g,'').trim().replace(/\s+/g,' ');
+  function jw(a,b){if(a===b)return 1;const la=a.length,lb=b.length,d=Math.max(0,Math.floor(Math.max(la,lb)/2)-1),ma=[],mb=[];let m=0;
+    for(let i=0;i<la;i++)for(let j=Math.max(0,i-d);j<Math.min(lb,i+d+1);j++)if(!mb[j]&&a[i]===b[j]){ma[i]=mb[j]=1;m++;break;}
+    if(!m)return 0;let k=0,t=0;for(let i=0;i<la;i++)if(ma[i]){while(!mb[k])k++;if(a[i]!==b[k])t++;k++;}
+    const j=(m/la+m/lb+(m-t/2)/m)/3;let p=0;while(p<4&&a[p]&&a[p]===b[p])p++;return j+p*0.1*(1-j);}
+  const orden=s=>s.split(' ').sort().join(' ');
+  const sim=(a,b)=>{a=norm(a);b=norm(b);return Math.round(Math.max(jw(a,b),jw(orden(a),orden(b)))*100);};
+  const mejor=p=>L.map(l=>[sim(p[0],l[0]),l]).sort((x,y)=>y[0]-x[0])[0];
+  $('#bk24b-lista').innerHTML=L.map(l=>'<tr><td>'+l[0]+'</td><td>'+(l[1]||'(empresa)')+'</td><td>'+l[2]+'</td></tr>').join('');
+  let corrido=false;
+  function run(){
+    if(!corrido)return;
+    const t=+$('#bk24b-t').value,datos=$('#bk24b-d').checked;let det=0,mol=0,esc=[],h='';
+    PG.forEach(p=>{const [s,l]=mejor(p);let para=s>=t,desc=false;
+      if(para&&datos&&p[1]!==l[1]&&p[2]!==l[2]){para=false;desc=true;}
+      let r,c='';
+      if(para){if(p[3]){det++;r='detenido: es la persona listada';c='bk24b-g';}else{mol++;r='detenido: homónimo o parecido, hay que revisar';c='bk24b-w';}}
+      else{if(p[3]){esc.push(p[0]);r='PASÓ: era la persona listada';c='bk24b-w';}else r=desc?'liberado por nacimiento y país':'pasa';}
+      h+='<tr><td>'+p[0]+'<br><small>'+(p[1]||'empresa')+' · '+p[2]+'</small></td><td>'+s+'</td><td class="'+c+'">'+r+'</td></tr>';});
+    $('#bk24b-pagos').innerHTML=h;$('#bk24b-tab').hidden=false;
+    $('#bk24b-out').innerHTML='<span class="big">Con puntaje mínimo '+t+': '+det+' de 5 sancionados detenidos · honestos molestados: '+mol+' · sancionados que escapan: '+esc.length+'</span>'+
+      (esc.length?'<span class="warn">Se escapa: '+esc.join(', ')+'.</span>':'<span class="ok">No se escapa ningún sancionado.</span>')+
+      '<span>'+(mol>3?'Muchos honestos detenidos: cada uno es una revisión a mano y un pago demorado.':'Pocas molestias; revisa que no estés pagando ese silencio con escapes.')+'</span>';
+  }
+  bindOut('#bk24b-t');
+  $('#bk24b-run').onclick=()=>{corrido=true;run();};
+  $('#bk24b-t').addEventListener('input',run);$('#bk24b-d').addEventListener('change',run);
+})();
+</script>
+</body>
+</html>

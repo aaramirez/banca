@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Qué hace un banco · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="que-hace-un-banco">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 01 DE 24</span><h1>Qué hace un banco: tomar prestado corto y prestar largo</h1><p class="lede">Patricia ve su sueldo en la app y asume que el dinero está guardado esperándola. No es así. Este capítulo explica en pocas páginas qué hace un banco con lo que recibe, cómo gana, cómo aparece dinero nuevo cuando presta y por qué puede morir en una tarde aunque tenga ganancias.</p><p class="descargas"><a href="01-que-hace-un-banco.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Viernes 29 de enero de 2027, último día hábil del mes. A Patricia Rojas, farmacéutica en una sucursal de Farmacias Ejemplo, le llega un aviso de la app de <b>Banco Ejemplo</b>: entraron <b>1 450</b> dólares. Los mira y piensa algo muy razonable: «mi dinero está en el banco». Si mañana quiere sacarlo, está ahí.</p><p>Es verdad en un sentido y falso en otro. Puede sacarlo cuando quiera, pero no hay una caja con su nombre y sus billetes dentro. El banco ya usó buena parte de ese dinero, y de los demás depósitos, para prestarlo. Este capítulo cuenta el negocio en una sola idea: un banco <b>toma prestado a corto plazo y presta a largo plazo</b>. Todo lo que viene después en el curso (sistemas, mensajes, redes, claves) existe para que esa idea funcione sin errores a toda hora.</p></div><figure class="fig fig-arquitectura" id="01-diagrama-1"><div class="lienzo"><svg viewBox="0 0 720 330" role="img" aria-label="El banco en el medio: a la izquierda quienes depositan, como Patricia, que entregan dinero y reciben interés; a la derecha quienes piden crédito, familias, comercios y empresas, que reciben dinero y pagan un interés más alto. En el centro Banco Ejemplo se queda la diferencia, el margen. Abajo, los pagos que pasan por el banco dejan comisiones.">
+<defs><marker id="bk01-1-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk01-1-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="bk01-1-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="bk01-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk01-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk01-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk01-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="bk01-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk01-1-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="bk01-1-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="16" y="60" width="190" height="110" rx="9" class="d-casa"/>
+<text x="111.0" y="97.5" text-anchor="middle" class="t t-b">Depositantes</text>
+<text x="111.0" y="113.5" text-anchor="middle" class="t" style="font-size:12px">Patricia y 800 mil</text>
+<text x="111.0" y="129.5" text-anchor="middle" class="t" style="font-size:12px">clientes: ahorran</text>
+<text x="111.0" y="145.5" text-anchor="middle" class="t" style="font-size:12px">y guardan su dinero</text>
+<rect x="265" y="50" width="190" height="130" rx="9" class="d-oper"/>
+<text x="360.0" y="90.0" text-anchor="middle" class="t t-b">Banco Ejemplo</text>
+<text x="360.0" y="106.0" text-anchor="middle" class="t" style="font-size:12px">capta, presta,</text>
+<text x="360.0" y="122.0" text-anchor="middle" class="t" style="font-size:12px">mueve pagos</text>
+<text x="360.0" y="138.0" text-anchor="middle" class="t" style="font-size:12px">margen = lo que cobra</text>
+<text x="360.0" y="154.0" text-anchor="middle" class="t" style="font-size:12px">menos lo que paga</text>
+<rect x="514" y="60" width="190" height="110" rx="9" class="d-sis"/>
+<text x="609.0" y="97.5" text-anchor="middle" class="t t-b">Deudores</text>
+<text x="609.0" y="113.5" text-anchor="middle" class="t" style="font-size:12px">familias, comercios</text>
+<text x="609.0" y="129.5" text-anchor="middle" class="t" style="font-size:12px">y empresas que</text>
+<text x="609.0" y="145.5" text-anchor="middle" class="t" style="font-size:12px">piden crédito</text>
+<line x1="206" y1="88" x2="262" y2="88" class="ln" style="stroke:var(--good);stroke-width:2;fill:none" marker-end="url(#bk01-1-good)"/>
+<text x="234" y="78" text-anchor="middle" class="t" style="font-size:12px">depósito</text>
+<line x1="265" y1="145" x2="209" y2="145" class="ln" style="stroke:var(--muted);stroke-width:2;fill:none" marker-end="url(#bk01-1-muted)"/>
+<text x="237" y="162" text-anchor="middle" class="t" style="font-size:11px">paga poco</text>
+<line x1="455" y1="88" x2="511" y2="88" class="ln" style="stroke:var(--c-apl);stroke-width:2;fill:none" marker-end="url(#bk01-1-apl)"/>
+<text x="483" y="78" text-anchor="middle" class="t" style="font-size:12px">crédito</text>
+<line x1="514" y1="145" x2="458" y2="145" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none" marker-end="url(#bk01-1-warm)"/>
+<text x="486" y="162" text-anchor="middle" class="t" style="font-size:11px">cobra más</text>
+<rect x="80" y="232" width="560" height="80" rx="9" class="caja"/>
+<text x="360" y="258" text-anchor="middle" class="t t-b" style="font-size:13px">Pagos que pasan por el banco: tarjetas, transferencias, cajeros, giros</text>
+<text x="360" y="282" text-anchor="middle" class="t" style="font-size:12px">cada uno es un mensaje entre sistemas; muchos dejan una comisión</text>
+<text x="360" y="300" text-anchor="middle" class="t t-m" style="font-size:12px">(comisiones de Banco Ejemplo: 40 millones al año, simulado)</text>
+<line x1="360" y1="180" x2="360" y2="228" class="ln ln-d" style="stroke:var(--muted);stroke-width:2;fill:none" marker-end="url(#bk01-1-muted)"/>
+</svg></div><figcaption><b>El banco en el medio.</b> A la izquierda, quienes tienen dinero y lo depositan, como Patricia. A la derecha, quienes lo necesitan y piden crédito: familias, comercios, empresas. En el medio, Banco Ejemplo paga un interés por lo que recibe y cobra uno más alto por lo que presta. La diferencia es su margen. Debajo, los pagos que pasan por el banco: cada uno puede dejar una comisión.</figcaption></figure></section>
+<section><h2>La analogía del almacén de dinero que presta lo que guarda</h2><div class="analogia"><b>Imagínalo así</b><p>Imagina un depósito de sacos de arroz. Cien familias dejan sus sacos y reciben un vale que dice «puedes retirarlo cuando quieras». El dueño del depósito nota que casi nunca vienen todas a la vez: en un día normal retiran dos o tres. Entonces presta buena parte de los sacos a un panadero que promete devolver más de los que se llevó, en un año. Todos ganan: las familias tienen un lugar seguro, el panadero tiene arroz y el dueño se queda la diferencia. El problema aparece el día en que las cien familias llegan juntas con su vale.</p></div><div class="prose"><p>Un banco es ese depósito, con tres diferencias que importan.</p><p>La primera: en el banco no se guarda «tu» billete. Cuando depositas, el dinero pasa a ser del banco y tú recibes a cambio una <b>deuda del banco contigo</b>. Es un préstamo que le haces, aunque no lo sientas así. Por eso lo llaman <b>captar</b> depósitos.</p><p>La segunda: el banco no presta solo lo que recibió. Cuando presta, crea un depósito nuevo en la cuenta del que pide (lo vemos más abajo).</p><p>La tercera: como prestar el dinero de otros es peligroso, el banco no decide solo cuánto puede prestar. Un <b>supervisor</b> le exige tener capital propio, liquidez a mano y controles. Lo veremos en <a href="05-contabilidad-y-regulacion.html">Contabilidad y regulación</a>.</p></div></section>
+<section><h2>Intermediación y transformación de plazos</h2><div class="prose"><p>A este trabajo de juntar a quien ahorra con quien pide se lo llama <b>intermediación financiera</b> (<i>financial intermediation</i>). El banco hace algo que dos personas solas harían mal: Patricia no sabe a quién prestarle su sueldo, ni puede juzgar si le devolverán, ni quiere quedarse sin él durante tres años. El banco junta miles de depósitos pequeños, evalúa a cada deudor y reparte el riesgo entre muchos.</p><p>La parte delicada es el tiempo. Los depósitos <b>a la vista</b> (<i>demand deposits</i>), los que se pueden retirar en cualquier momento, como la cuenta de ahorro de Patricia, son deudas que vencen «hoy». Los créditos vencen en meses o en veinte años. Convertir lo uno en lo otro se llama <b>transformación de plazos</b> (<i>maturity transformation</i>).</p></div><figure class="fig fig-comparacion" id="01-diagrama-2"><div class="lienzo"><svg viewBox="0 0 720 300" role="img" aria-label="El reloj de cada lado del balance. Arriba, lo que el banco debe: 900 millones en depósitos a la vista que se pueden retirar hoy y 700 a plazo que vencen en meses. Abajo, lo que el banco cobra: créditos a 36 meses, créditos a empresas a varios años e hipotecas a 20 años. Los depósitos vencen antes que los créditos.">
+<defs><marker id="bk01-2-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk01-2-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="bk01-2-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="bk01-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk01-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk01-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk01-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="bk01-2-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk01-2-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="bk01-2-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="16" y="30" text-anchor="start" class="t t-b">Lo que el banco debe</text>
+<rect x="16" y="42" width="110" height="40" rx="9" class="c-fis"/>
+<text x="71" y="67" text-anchor="middle" class="t">a la vista 900</text>
+<rect x="130" y="42" width="160" height="40" rx="9" class="c-enl"/>
+<text x="210" y="67" text-anchor="middle" class="t">a plazo 700</text>
+<text x="16" y="100" text-anchor="start" class="t t-m" style="font-size:12px">hoy</text>
+<text x="264" y="100" text-anchor="middle" class="t t-m" style="font-size:12px">meses</text>
+<text x="16" y="140" text-anchor="start" class="t t-b">Lo que el banco tiene para cobrar</text>
+<rect x="16" y="152" width="270" height="34" rx="9" class="c-apl"/>
+<text x="150" y="174" text-anchor="middle" class="t" style="font-size:12px">consumo a 36 meses (cuota mensual)</text>
+<rect x="16" y="192" width="430" height="34" rx="9" class="c-tra"/>
+<text x="230" y="214" text-anchor="middle" class="t" style="font-size:12px">empresas, varios años</text>
+<rect x="16" y="232" width="688" height="34" rx="9" class="c-red"/>
+<text x="360" y="254" text-anchor="middle" class="t" style="font-size:12px">hipoteca a 20 años</text>
+<line x1="16" y1="278" x2="704" y2="278" class="ln" style="stroke:var(--muted);stroke-width:2;fill:none" marker-end="url(#bk01-2-muted)"/>
+<text x="704" y="295" text-anchor="end" class="t t-m" style="font-size:12px">tiempo</text>
+<line x1="296" y1="42" x2="296" y2="268" class="ln ln-d" style="stroke:var(--warm);stroke-width:2;fill:none"/>
+<text x="306" y="64" text-anchor="start" class="t" style="font-size:12px">la brecha: lo corto financia lo largo</text>
+</svg></div><figcaption><b>El reloj de cada lado.</b> Arriba, lo que el banco debe: depósitos que se pueden retirar hoy (900 millones de dólares a la vista) y depósitos a plazo que vencen en meses (700). Abajo, lo que el banco tiene para cobrar: créditos que vuelven de a poco, desde un consumo a 36 meses hasta una hipoteca a veinte años. La brecha entre las dos líneas es el riesgo que el banco administra todos los días.</figcaption></figure><div class="prose"><p>Ese cruce crea dos riesgos:</p><ul><li><b>Riesgo de liquidez</b> (<i>liquidity risk</i>): no tener efectivo cuando lo piden, aunque el dinero exista en forma de créditos.</li><li><b>Riesgo de tasa de interés</b> (<i>interest rate risk</i>): si las tasas suben, los depósitos se encarecen pronto, pero un crédito firmado a tasa fija hace años sigue cobrando lo mismo.</li></ul><p>Hay además un tercero, el más conocido: el <b>riesgo de crédito</b> (<i>credit risk</i>), que el deudor no pague. Para eso el banco aparta <b>provisiones</b> (<i>provisions</i>), dinero reservado contra las pérdidas que espera.</p></div></section>
+<section><h2>Cómo gana un banco</h2><div class="prose"><p>Las ganancias de un banco vienen de tres sitios:</p><ol class="steps"><li><span><b>Margen financiero</b> (<i>net interest income</i>): lo que cobra por los créditos e inversiones menos lo que paga por depósitos y otras deudas. Es el motor principal.</span></li><li><span><b>Comisiones</b> (<i>fees</i>): por los pagos y las tarjetas, los giros al exterior, las transferencias, el mantenimiento de ciertas cuentas, los seguros que vende.</span></li><li><span><b>Otros ingresos</b> (<i>other income</i>): la compra y venta de divisas e inversiones, por ejemplo.</span></li></ol><p>Contra eso van los <b>gastos operativos</b> (<i>operating expenses</i>): sueldos, oficinas, sistemas, proveedores; las provisiones, y los impuestos.</p><p>Estos son los resultados simulados de Banco Ejemplo en un año, en millones de dólares:</p><div class="tbl"><table><thead><tr><th>Concepto</th><th>Millones</th><th>De dónde sale</th></tr></thead><tbody><tr><td>Margen financiero</td><td>110</td><td>Intereses cobrados menos intereses pagados</td></tr><tr><td>Comisiones netas</td><td>40</td><td>Tarjetas, transferencias, cuentas, seguros</td></tr><tr><td>Gastos operativos</td><td>−90</td><td>Personas, oficinas, sistemas, proveedores</td></tr><tr><td>Provisiones</td><td>−25</td><td>Créditos que se espera no cobrar</td></tr><tr><td>Utilidad antes de impuestos</td><td>35</td><td></td></tr><tr><td>Impuestos</td><td>−10,5</td><td>30 % en este ejemplo</td></tr><tr><td><b>Utilidad neta</b></td><td><b>24,5</b></td><td></td></tr></tbody></table></div></div><figure class="fig fig-comparacion" id="01-diagrama-3"><div class="lienzo"><svg viewBox="0 0 720 330" role="img" aria-label="Cascada de resultados de Banco Ejemplo en millones de dólares, simulado: margen financiero 110, más comisiones 40, menos gastos operativos 90, menos provisiones 25, queda la utilidad antes de impuestos 35; menos impuestos 10,5, queda la utilidad neta 24,5.">
+<defs><marker id="bk01-3-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk01-3-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="bk01-3-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="bk01-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk01-3-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk01-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk01-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="bk01-3-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk01-3-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="bk01-3-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="22" y="105.0" width="74" height="165.0" rx="3" class="c-enl"/>
+<text x="59" y="98.0" text-anchor="middle" class="t t-b">+110</text>
+<text x="59" y="296" text-anchor="middle" class="t" style="font-size:12px">Margen</text>
+<rect x="121" y="45.0" width="74" height="60.0" rx="3" class="c-enl"/>
+<text x="158" y="38.0" text-anchor="middle" class="t t-b">+40</text>
+<text x="158" y="296" text-anchor="middle" class="t" style="font-size:12px">Comisiones</text>
+<rect x="220" y="45.0" width="74" height="135.0" rx="3" class="c-fis"/>
+<text x="257" y="38.0" text-anchor="middle" class="t t-b">−90</text>
+<text x="257" y="296" text-anchor="middle" class="t" style="font-size:12px">Gastos</text>
+<rect x="319" y="180.0" width="74" height="37.5" rx="3" class="c-fis"/>
+<text x="356" y="173.0" text-anchor="middle" class="t t-b">−25</text>
+<text x="356" y="296" text-anchor="middle" class="t" style="font-size:12px">Provisiones</text>
+<rect x="418" y="217.5" width="74" height="52.5" rx="3" class="c-apl"/>
+<text x="455" y="210.5" text-anchor="middle" class="t t-b">35</text>
+<text x="455" y="296" text-anchor="middle" class="t" style="font-size:12px">Antes de imp.</text>
+<rect x="517" y="217.5" width="74" height="15.75" rx="3" class="c-fis"/>
+<text x="554" y="210.5" text-anchor="middle" class="t t-b">−10,5</text>
+<text x="554" y="296" text-anchor="middle" class="t" style="font-size:12px">Impuestos</text>
+<rect x="616" y="233.25" width="74" height="36.75" rx="3" class="d-casa"/>
+<text x="653" y="226.25" text-anchor="middle" class="t t-b">24,5</text>
+<text x="653" y="296" text-anchor="middle" class="t" style="font-size:12px">Neta</text>
+<line x1="12" y1="270" x2="708" y2="270" class="ln" style="stroke:var(--muted);stroke-width:2;fill:none"/>
+<text x="360" y="320" text-anchor="middle" class="t t-m" style="font-size:12px">millones de dólares (simulado)</text>
+</svg></div><figcaption><b>Del ingreso a la ganancia.</b> Barras en cascada: se empieza con el margen de 110, se suman las comisiones de 40, se restan los gastos de 90 y las provisiones de 25 y queda la utilidad antes de impuestos, 35. Con los impuestos queda la utilidad neta, 24,5. Fíjate en que gastos y provisiones se comen casi todo: una mala temporada de créditos basta para borrar la ganancia.</figcaption></figure><div class="prose"><p>Dos cocientes resumen el desempeño. La <b>eficiencia</b> (<i>cost-to-income ratio</i>) es cuánto gasta el banco por cada dólar que ingresa: 90 ÷ (110 + 40) = <b>60 %</b> (cuanto más bajo, mejor). La <b>rentabilidad sobre el patrimonio</b> (<b>ROE</b>, <i>Return on Equity</i>) es la utilidad neta entre el capital de los dueños: 24,5 ÷ 200 = <b>12,3 %</b>.</p><p>Fíjate en un detalle de tecnología: las comisiones salen en gran parte de <b>los pagos</b>. Cada compra con tarjeta, cada retiro en otro banco y cada giro son un mensaje entre sistemas y una fracción de dinero. Buena parte de este curso trata de esos mensajes.</p></div></section>
+<section><h2>El balance de un banco: los depósitos son deuda y los créditos, activo</h2><div class="prose"><p>Un <b>balance</b> (<i>balance sheet</i>) es una foto de lo que un negocio tiene (<b>activos</b>, <i>assets</i>) y de lo que debe (<b>pasivos</b>, <i>liabilities</i>). La diferencia es el <b>patrimonio</b> (<i>equity</i>), lo que es de los dueños. Siempre cuadra: activos = pasivos + patrimonio.</p><p>En un banco hay una vuelta que confunde la primera vez: <b>tu depósito está en el pasivo</b> (el banco te lo debe) y <b>tu crédito está en el activo</b> (le debes tú al banco).</p></div><figure class="fig fig-esquema" id="01-diagrama-4"><div class="lienzo"><svg viewBox="0 0 720 330" role="img" aria-label="Balance simplificado de Banco Ejemplo en millones de dólares, simulado. Activos, 2000: efectivo y encaje 200, inversiones 400, créditos netos 1300, otros 100. Pasivos y patrimonio, 2000: depósitos a la vista 900, depósitos a plazo 700, otros pasivos 200, patrimonio 200.">
+<defs><marker id="bk01-4-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk01-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="bk01-4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="bk01-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk01-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk01-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk01-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="bk01-4-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk01-4-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="bk01-4-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+<text x="180" y="28" text-anchor="middle" class="t t-b">ACTIVOS (lo que tiene)</text>
+<text x="540" y="28" text-anchor="middle" class="t t-b">PASIVOS Y PATRIMONIO</text>
+<rect x="20" y="40" width="320" height="40" rx="4" class="c-enl"/>
+<text x="180" y="65.0" text-anchor="middle" class="t" style="font-size:13px">Efectivo y encaje: 200</text>
+<rect x="20" y="84" width="320" height="56" rx="4" class="c-tra"/>
+<text x="180" y="117.0" text-anchor="middle" class="t" style="font-size:13px">Inversiones: 400</text>
+<rect x="20" y="144" width="320" height="120" rx="4" class="c-apl"/>
+<text x="180" y="209.0" text-anchor="middle" class="t" style="font-size:13px">Créditos netos: 1300</text>
+<rect x="20" y="268" width="320" height="30" rx="4" class="caja"/>
+<text x="180" y="288.0" text-anchor="middle" class="t" style="font-size:13px">Otros: 100</text>
+<rect x="380" y="40" width="320" height="92" rx="4" class="c-fis"/>
+<text x="540" y="91.0" text-anchor="middle" class="t" style="font-size:13px">Depósitos a la vista: 900</text>
+<rect x="380" y="136" width="320" height="72" rx="4" class="c-red"/>
+<text x="540" y="177.0" text-anchor="middle" class="t" style="font-size:13px">Depósitos a plazo: 700</text>
+<rect x="380" y="212" width="320" height="36" rx="4" class="caja"/>
+<text x="540" y="235.0" text-anchor="middle" class="t" style="font-size:13px">Otros pasivos: 200</text>
+<rect x="380" y="252" width="320" height="46" rx="4" class="d-casa"/>
+<text x="540" y="280.0" text-anchor="middle" class="t" style="font-size:13px">Patrimonio (de los dueños): 200</text>
+<text x="180" y="314" text-anchor="middle" class="t t-m">total 2 000</text>
+<text x="540" y="314" text-anchor="middle" class="t t-m">total 2 000</text>
+</svg></div><figcaption><b>El balance simplificado de Banco Ejemplo (simulado, millones de dólares).</b> A la izquierda lo que tiene: efectivo y encaje 200, inversiones 400, créditos netos 1 300 y otros 100, en total 2 000. A la derecha, con quién está en deuda: depósitos 1 600 (900 a la vista y 700 a plazo), otros pasivos 200 y el patrimonio de los dueños, 200. Los créditos, el bloque grande, se financian casi enteros con depósitos.</figcaption></figure><div class="prose"><p>Mira las proporciones: por cada dólar de dueños hay nueve de otros. Por eso un banco es frágil ante las pérdidas. Si los créditos que no se pagan suman 200 millones, el patrimonio desaparece. El <b>capital</b> es el colchón, y el regulador lo mide contra el riesgo de los activos: en el ejemplo, el banco tiene 180 millones de capital de primera calidad (<b>CET1</b>, <i>Common Equity Tier 1</i>, capital ordinario de nivel 1) contra 1 350 de <b>activos ponderados por riesgo</b> (<b>RWA</b>, <i>risk-weighted assets</i>), un 13,3 %. Qué significa y por qué importa está en <a href="https://aaramirez.github.io/gestion-de-riesgos/temario.html" target="_blank" rel="noopener">Gestión de riesgos</a>.</p><p>El <b>encaje</b> (<i>reserve requirement</i>) es la parte de los depósitos que el banco central exige guardar y no prestar. Lo tratamos en <a href="03-clientes-y-cuentas.html">Clientes y cuentas</a>.</p></div><div class="lab" id="01-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Tu primer banco</h3></div><p class="hint">Mueve cuánto recibe en depósitos, cuánto presta el banco y a qué tasas. Mira el margen, la utilidad y lo que queda para invertir. Prueba después subir las tasas del mercado: algunas se mueven rápido y otras no.</p><style>
+[id="01-lab-1"] .bk01a-bal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+[id="01-lab-1"] .bk01a-col{display:grid;gap:4px;align-content:start;font:600 .82rem var(--f-display)}
+[id="01-lab-1"] .bk01a-row{display:grid;grid-template-columns:1fr auto;gap:8px;padding:6px 8px;border-radius:6px;border:1px solid var(--line);background:linear-gradient(90deg,var(--accent-soft) var(--w,0%),var(--card) var(--w,0%))}
+[id="01-lab-1"] .bk01a-row b{font-family:var(--f-mono)}
+[id="01-lab-1"] .bk01a-h{color:var(--muted);letter-spacing:.08em;text-transform:uppercase;font-size:.72rem}
+</style>
+<div class="ctls">
+  <label class="ctl">Depósitos recibidos (millones) <output id="bk01a-dep-o"></output><input type="range" id="bk01a-dep" min="1200" max="2000" step="50" value="1600"></label>
+  <label class="ctl">Créditos (millones) <output id="bk01a-l-o"></output><input type="range" id="bk01a-l" min="800" max="1800" step="50" value="1300"></label>
+  <label class="ctl">Tasa que cobra por créditos <output id="bk01a-rl-o"></output><input type="range" id="bk01a-rl" min="6" max="18" step="0.5" value="11.5"></label>
+  <label class="ctl">Tasa que paga a plazo <output id="bk01a-rp-o"></output><input type="range" id="bk01a-rp" min="1" max="10" step="0.5" value="5.5"></label>
+  <label class="ctl">Tasa que paga a la vista <output id="bk01a-rv-o"></output><input type="range" id="bk01a-rv" min="0" max="4" step="0.25" value="1"></label>
+  <label class="ctl">Comisiones (millones) <output id="bk01a-fee-o"></output><input type="range" id="bk01a-fee" min="0" max="80" step="5" value="40"></label>
+  <label class="ctl">Provisiones (millones) <output id="bk01a-prov-o"></output><input type="range" id="bk01a-prov" min="0" max="80" step="5" value="25"></label>
+  <label class="ctl">Las tasas del mercado cambian (puntos) <output id="bk01a-mk-o"></output><input type="range" id="bk01a-mk" min="-2" max="4" step="0.5" value="0"></label>
+</div>
+<div class="btns"><button type="button" id="bk01a-base">Volver a Banco Ejemplo</button></div>
+<div class="bk01a-bal">
+  <div class="bk01a-col" id="bk01a-act" aria-label="Activos"></div>
+  <div class="bk01a-col" id="bk01a-pas" aria-label="Pasivos y patrimonio"></div>
+</div>
+<div class="readout texto" id="bk01a-out" aria-live="polite"></div>
+<p class="hint">Simulado. Cuando las tasas del mercado cambian, lo que se paga a plazo se mueve casi igual, lo que se paga a la vista solo un 30 %, los créditos un 40 % (muchos tienen tasa fija) y las inversiones un 10 %. De los depósitos recibidos, 9 de cada 16 dólares son a la vista y 7 a plazo (900 y 700 en Banco Ejemplo); otros pasivos 200 al 6 %, inversiones al 5 %, gastos operativos 90 e impuestos del 30 %.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Arma tu propio balance en una hoja de cálculo</h3></div><p>Vas a copiar el balance y los resultados de Banco Ejemplo en una hoja de cálculo (Google Sheets, Excel en línea o LibreOffice Calc) y a comprobar los cocientes. No necesitas datos reales.</p><ol class="steps"><li><span>En A1:A4 escribe los activos (efectivo y encaje, inversiones, créditos netos, otros) y en B1:B4 sus valores: 200, 400, 1300, 100. En B5 pon <code>=SUMA(B1:B4)</code> (en inglés, <code>=SUM(B1:B4)</code>).</span></li><li><span>En D1:D3 escribe depósitos, otros pasivos y patrimonio, con 1600, 200 y 200 en E1:E3, y en E4 la suma.</span></li><li><span>Calcula el ROE con <code>=24,5/E3</code>, la eficiencia con <code>=90/(110+40)</code> y el patrimonio sobre activos con <code>=E3/B5</code>, con formato de porcentaje (usa punto decimal si tu hoja está en inglés).</span></li><li><span>Ahora supón que se pierden 100 millones en créditos: resta 100 de B3 y de E3, y vuelve a mirar el patrimonio sobre activos. La celda del ROE ya no sirve, porque sigue usando la utilidad de antes de la pérdida.</span></li></ol><p><b>Qué observar:</b> el balance sigue cuadrando porque la pérdida reduce a la vez los créditos y el patrimonio. El patrimonio sobre activos cae de 10 % a 5,3 % (100 ÷ 1 900). Una pérdida del 7,7 % de los créditos (100 de 1 300) borra la mitad del capital: así se ve la fragilidad de la que habla el texto.</p></div></section>
+<section><h2>Cómo el crédito crea dinero, y el papel del banco central</h2><div class="prose"><p>En marzo, Patricia pide un crédito de consumo de <b>6 000</b> dólares a 36 meses. Cuando se aprueba, el banco no saca billetes de la bóveda: <b>anota 6 000 en su cuenta</b>. En el mismo instante nacen dos cosas: un activo (Patricia le debe 6 000 al banco) y un pasivo (el banco le debe 6 000 a Patricia en su depósito). Antes del préstamo esos 6 000 no existían como dinero en ninguna cuenta.</p></div><figure class="fig fig-flujo" id="01-diagrama-5"><div class="lienzo"><svg viewBox="0 0 720 400" role="img" aria-label="Un crédito crea un depósito, en cinco pasos. Uno, Patricia pide 6 000 dólares. Dos, el banco anota a la vez un crédito en el activo y un depósito en el pasivo. Tres, Patricia paga a un tercero con ese saldo. Cuatro, si va a otro banco, los dos saldan con dinero del banco central. Cinco, al pagar las cuotas el dinero creado se destruye.">
+<defs><marker id="bk01-5-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk01-5-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="bk01-5-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="bk01-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk01-5-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk01-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk01-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="bk01-5-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk01-5-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="bk01-5-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+<rect x="20" y="10" width="140" height="42" rx="9" class="d-casa"/>
+<text x="90.0" y="36.0" text-anchor="middle" class="t t-b">Patricia</text>
+<line x1="90" y1="52" x2="90" y2="385" class="ln ln-d" style="stroke:var(--muted);stroke-width:2;fill:none"/>
+<rect x="200" y="10" width="140" height="42" rx="9" class="d-oper"/>
+<text x="270.0" y="36.0" text-anchor="middle" class="t t-b">Banco Ejemplo</text>
+<line x1="270" y1="52" x2="270" y2="385" class="ln ln-d" style="stroke:var(--muted);stroke-width:2;fill:none"/>
+<rect x="380" y="10" width="140" height="42" rx="9" class="d-inet"/>
+<text x="450.0" y="36.0" text-anchor="middle" class="t t-b">Otro banco</text>
+<line x1="450" y1="52" x2="450" y2="385" class="ln ln-d" style="stroke:var(--muted);stroke-width:2;fill:none"/>
+<rect x="560" y="10" width="140" height="42" rx="9" class="d-sis"/>
+<text x="630.0" y="36.0" text-anchor="middle" class="t t-b">Banco central</text>
+<line x1="630" y1="52" x2="630" y2="385" class="ln ln-d" style="stroke:var(--muted);stroke-width:2;fill:none"/>
+<line x1="90" y1="92" x2="270" y2="92" class="ln" style="stroke:var(--c-apl);stroke-width:2;fill:none" marker-end="url(#bk01-5-apl)"/>
+<rect x="139" y="73" width="82" height="15" style="fill:var(--card)"/>
+<text x="180.0" y="84" text-anchor="middle" class="t" style="font-size:12px">① pide 6 000</text>
+<rect x="195" y="108" width="230" height="62" rx="9" class="caja"/>
+<text x="310" y="130" text-anchor="middle" class="t t-b" style="font-size:12px">② activo: crédito 6 000</text>
+<text x="310" y="148" text-anchor="middle" class="t" style="font-size:12px">pasivo: depósito 6 000</text>
+<text x="310" y="164" text-anchor="middle" class="t t-m" style="font-size:12px">nacen juntos</text>
+<line x1="90" y1="208" x2="450" y2="208" class="ln" style="stroke:var(--c-enl);stroke-width:2;fill:none" marker-end="url(#bk01-5-enl)"/>
+<rect x="164" y="189" width="213" height="15" style="fill:var(--card)"/>
+<text x="270.0" y="200" text-anchor="middle" class="t" style="font-size:12px">③ paga a una tienda de otro banco</text>
+<line x1="270" y1="262" x2="630" y2="262" class="ln" style="stroke:var(--c-red);stroke-width:2;fill:none" marker-end="url(#bk01-5-red)"/>
+<rect x="322" y="243" width="256" height="15" style="fill:var(--card)"/>
+<text x="450.0" y="254" text-anchor="middle" class="t" style="font-size:12px">④ salda con reservas en el banco central</text>
+<line x1="630" y1="296" x2="450" y2="296" class="ln" style="stroke:var(--c-red);stroke-width:2;fill:none" marker-end="url(#bk01-5-red)"/>
+<rect x="477" y="277" width="126" height="15" style="fill:var(--card)"/>
+<text x="540.0" y="288" text-anchor="middle" class="t" style="font-size:12px">abona al otro banco</text>
+<line x1="90" y1="348" x2="270" y2="348" class="ln" style="stroke:var(--warm);stroke-width:2;fill:none" marker-end="url(#bk01-5-warm)"/>
+<rect x="64" y="329" width="231" height="15" style="fill:var(--card)"/>
+<text x="180.0" y="340" text-anchor="middle" class="t" style="font-size:12px">⑤ paga cuotas: el dinero se destruye</text>
+</svg></div><figcaption><b>Un crédito crea un depósito.</b> ① Patricia pide 6 000. ② El banco anota a la vez el crédito (activo) y el depósito en su cuenta (pasivo). ③ Patricia paga con ese saldo y el dinero pasa a la cuenta de quien cobra, en este banco o en otro. ④ Si va a otro banco, los dos saldan la diferencia con dinero del banco central, que es el único que los bancos no pueden crear. ⑤ Cuando Patricia paga las cuotas, el dinero creado se va destruyendo.</figcaption></figure><div class="prose"><p>Esto no significa que el banco pueda prestar sin límite. Lo frenan cuatro cosas: que haya alguien que quiera y pueda pagar, que el préstamo sea rentable, el <b>capital</b> que exige el regulador y la <b>liquidez</b>, porque el dinero que sale hacia otros bancos se paga con reservas reales. El Banco de Inglaterra lo explicó con claridad en 2014 en un artículo sobre cómo se crea el dinero (está en «Para saber más»).</p><p>El <b>banco central</b> (<i>central bank</i>) es el banco de los bancos. Hace cuatro cosas que interesan aquí:</p><ul><li>Fija la <b>tasa de referencia</b> (<i>policy rate</i>), que mueve las demás tasas.</li><li>Lleva las cuentas de los bancos y opera los sistemas por donde se saldan los pagos grandes.</li><li>Presta de emergencia a un banco solvente que se quedó sin efectivo: es el <b>prestamista de última instancia</b> (<i>lender of last resort</i>).</li><li>En muchos países fija el encaje y también supervisa (en otros, lo hace un organismo aparte).</li></ul><p>El cálculo de las tasas y del valor del dinero en el tiempo está en <a href="https://aaramirez.github.io/finanzas/temario.html" target="_blank" rel="noopener">Finanzas</a>.</p></div></section>
+<section><h2>Tipos de banco</h2><div class="prose"><p>«Banco» abarca negocios muy distintos. La diferencia suele estar en a quién atienden y cuántas de las funciones hacen.</p><div class="tbl"><table><thead><tr><th>Tipo</th><th>A quién atiende</th><th>Ejemplo de lo que hace</th></tr></thead><tbody><tr><td>Universal</td><td>Personas y empresas, con casi todo</td><td>Cuentas, crédito, tarjetas, divisas, inversiones</td></tr><tr><td>Comercial</td><td>Empresas y comercios</td><td>Capital de trabajo, cobros, pagos, comercio exterior</td></tr><tr><td>Digital</td><td>Personas y pymes, sin oficinas</td><td>Todo desde la app; a veces con licencia de banco</td></tr><tr><td>Cooperativa</td><td>Sus propios socios</td><td>Ahorro y crédito, con los socios como dueños</td></tr><tr><td>Microfinanzas</td><td>Microempresas e ingresos bajos</td><td>Créditos pequeños, a veces con visitas en terreno</td></tr><tr><td><b>Fintech</b> (<i>financial technology</i>, empresas de tecnología financiera)</td><td>Un nicho</td><td>Una sola parte: pagos, préstamos, remesas o carteras</td></tr></tbody></table></div><p>Muchas fintech no tienen licencia para captar depósitos. Se conectan con un banco que sí la tiene y le «alquilan» la cuenta a través de sus sistemas. Ese modelo, la <b>banca como servicio</b> (<b>BaaS</b>, <i>Banking as a Service</i>), vuelve en <a href="06-core-bancario.html">El core bancario</a>, y el acceso de terceros por interfaces de programación, en <a href="08-open-banking.html">Open banking</a>.</p><p>Banco Ejemplo es un banco universal mediano: unos <b>800 mil clientes</b>, oficinas en tres ciudades, app y banca por internet.</p></div></section>
+<section><h2>La corrida bancaria</h2><div class="prose"><p>Una <b>corrida bancaria</b> (<i>bank run</i>) ocurre cuando muchos depositantes quieren su dinero al mismo tiempo porque temen que se acabe. No hace falta que el banco vaya mal: basta con que la gente crea que otros van a retirar. Quien llega primero cobra; quien llega tarde, quizá no. Ese razonamiento hace que la corrida sea, a veces, una profecía que se cumple sola. Los economistas Douglas Diamond y Philip Dybvig lo formalizaron en 1983, y en 2022 recibieron el premio Nobel de Economía, junto con Ben Bernanke, por su trabajo sobre los bancos y las crisis.</p><p>Las corridas están en los cuentos. En la película <i>¡Qué bello es vivir!</i> (1946), la gente hace fila ante la cooperativa de ahorro de George Bailey y él les explica que su dinero está en las casas de sus vecinos. En <i>Mary Poppins</i> (1964), una disputa por dos peniques desata una corrida contra el banco de la familia. En 2007 se vieron filas reales ante las oficinas de Northern Rock, en el Reino Unido.</p><p>La de <b>Silicon Valley Bank</b> (SVB), en marzo de 2023, fue distinta porque corrió por la pantalla. Lo que cuenta el informe de la Reserva Federal (abril de 2023):</p><ul><li>El banco había crecido mucho con depósitos de empresas de tecnología y los había invertido en bonos a largo plazo. Al subir las tasas, esos bonos perdieron valor.</li><li>A fines de 2022, cerca del 94 % de sus depósitos no estaban cubiertos por el seguro de depósitos, así que sus clientes tenían mucho que perder.</li><li>El 8 de marzo anunció una reorganización de su balance y la noticia se propagó entre clientes muy conectados entre sí, con ayuda de las redes sociales.</li><li>El 9 de marzo salieron más de <b>40 000 millones</b> de dólares en un solo día y la dirección esperaba que al día siguiente salieran más de 100 000 millones.</li><li>El 10 de marzo las autoridades cerraron el banco. Tenía unos 209 000 millones en activos.</li></ul></div><figure class="fig fig-esquema" id="01-diagrama-6"><div class="lienzo"><svg viewBox="0 0 720 260" role="img" aria-label="Línea de tiempo de la corrida de Silicon Valley Bank en marzo de 2023 según la Reserva Federal. El 8 de marzo el banco anuncia una reorganización de su balance. El 9 salen más de 40 000 millones de dólares en un día. El 10 se esperaban más de 100 000 millones y las autoridades cierran el banco. Con la app no hay que esperar a que abra la oficina.">
+<defs><marker id="bk01-6-muted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk01-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker><marker id="bk01-6-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="bk01-6-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk01-6-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk01-6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk01-6-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="bk01-6-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk01-6-sis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--d-sis)"/></marker><marker id="bk01-6-accent" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--accent)"/></marker></defs>
+<line x1="30" y1="90" x2="690" y2="90" class="ln" style="stroke:var(--muted);stroke-width:2;fill:none" marker-end="url(#bk01-6-muted)"/>
+<circle cx="100" cy="90" r="8" class="caja"/>
+<text x="100" y="66" text-anchor="middle" class="t t-b">8 de marzo</text>
+<rect x="5" y="112" width="190" height="58" rx="9" class="caja"/>
+<text x="100.0" y="138.5" text-anchor="middle" class="t t-b">anuncia la</text>
+<text x="100.0" y="154.5" text-anchor="middle" class="t" style="font-size:12px">reorganización</text>
+<circle cx="360" cy="90" r="8" class="c-red"/>
+<text x="360" y="66" text-anchor="middle" class="t t-b">9 de marzo</text>
+<rect x="265" y="112" width="190" height="58" rx="9" class="c-red"/>
+<text x="360.0" y="138.5" text-anchor="middle" class="t t-b">salen más de</text>
+<text x="360.0" y="154.5" text-anchor="middle" class="t" style="font-size:12px">40 000 millones</text>
+<circle cx="620" cy="90" r="8" class="c-apl"/>
+<text x="620" y="66" text-anchor="middle" class="t t-b">10 de marzo</text>
+<rect x="525" y="112" width="190" height="58" rx="9" class="c-apl"/>
+<text x="620.0" y="138.5" text-anchor="middle" class="t t-b">cierre del banco</text>
+<text x="620.0" y="154.5" text-anchor="middle" class="t" style="font-size:12px">(esperaban 100 000 M)</text>
+<rect x="30" y="196" width="660" height="48" rx="9" class="caja"/>
+<text x="360" y="216" text-anchor="middle" class="t" style="font-size:13px">Corrida de filas: esperar a que abran, viajar y hacer cola.</text>
+<text x="360" y="234" text-anchor="middle" class="t t-b" style="font-size:13px">Corrida por app: minutos, a cualquier hora, desde cualquier lugar.</text>
+</svg></div><figcaption><b>Tres días de marzo de 2023.</b> Una línea de tiempo con lo que informa la Reserva Federal: el 8, el anuncio de la reorganización; el 9, más de 40 000 millones retirados; el 10, el cierre. Debajo se compara con la corrida de filas en la puerta: con la app, la gente no tiene que esperar a que abran la oficina ni viajar hasta ella.</figcaption></figure><div class="prose"><p>La lección para quien trabaja en tecnología es directa. Los canales que hacen cómodo mover dinero (app, banca para empresas, pagos inmediatos a toda hora) también aceleran la salida. El banco necesita ver los retiros <b>en vivo</b>, tener activos que pueda vender deprisa y un plan para pedir prestado al banco central. Los bancos miden cuánto aguantarían con indicadores de liquidez como el <b>LCR</b> (<i>Liquidity Coverage Ratio</i>, cobertura de liquidez), que se estudia en <a href="https://aaramirez.github.io/gestion-de-riesgos/temario.html" target="_blank" rel="noopener">Gestión de riesgos</a>. En Banco Ejemplo, Fausto Arismendi (director de riesgos) pregunta por los límites y Nieves Landaeta (tesorería) tiene a mano el efectivo y las inversiones que se pueden vender.</p></div><div class="lab" id="01-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Corrida bancaria</h3></div><p class="hint">Elige qué parte de los clientes quiere retirar, por qué canal y a qué velocidad se esparce el pánico. Inicia la corrida y mira en qué hora el banco ya no puede pagar. Luego cambia una sola cosa a la vez.</p><style>
+[id="01-lab-2"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="01-lab-2"] .bk01b-t{fill:var(--muted);font-size:13px}
+[id="01-lab-2"] .bk01b-g{stroke:var(--grid);stroke-width:1}
+[id="01-lab-2"] .bk01b-disp{stroke:var(--good);stroke-width:3;fill:none}
+[id="01-lab-2"] .bk01b-ped{stroke:var(--warm);stroke-width:2.6;fill:none;stroke-dasharray:6 4}
+[id="01-lab-2"] .bk01b-pag{stroke:var(--accent);stroke-width:2.6;fill:none}
+[id="01-lab-2"] .bk01b-x{stroke:var(--warm);stroke-width:1.4}
+[id="01-lab-2"] .bk01b-checks{display:flex;flex-wrap:wrap;gap:6px 18px;font:500 .88rem var(--f-display)}
+</style>
+<div class="ctls">
+  <label class="ctl">Parte de los depósitos que se quiere retirar <output id="bk01b-p-o"></output><input type="range" id="bk01b-p" min="5" max="60" step="5" value="25"></label>
+  <label class="ctl">Horas hasta que el pánico llega a todos <output id="bk01b-n-o"></output><input type="range" id="bk01b-n" min="4" max="72" step="4" value="24"></label>
+</div>
+<div class="btns" role="group" aria-label="Canal por el que se retira">
+  <button type="button" id="bk01b-of" aria-pressed="true">Solo en oficinas</button>
+  <button type="button" id="bk01b-app" aria-pressed="false">Oficinas y app</button>
+</div>
+<div class="bk01b-checks"><label><input type="checkbox" id="bk01b-bc"> Línea de emergencia del banco central (200 M, llega a las 24 h)</label></div>
+<div class="btns"><button type="button" class="primary" id="bk01b-go">Iniciar la corrida</button></div>
+<svg id="bk01b-svg" viewBox="0 0 600 280" role="img" aria-label="Millones de dólares pedidos, pagados y efectivo disponible hora a hora durante la corrida"></svg>
+<div class="legend"><span><i style="background:var(--warm)"></i>pedido por los clientes (acumulado)</span><span><i style="background:var(--accent)"></i>pagado (acumulado)</span><span><i style="background:var(--good)"></i>efectivo disponible</span></div>
+<div class="readout texto" id="bk01b-out" aria-live="polite">Elige y pulsa «Iniciar la corrida».</div>
+<p class="hint">Modelo simulado y simple. Depósitos 1 600 M; efectivo 200 M. Las inversiones (400 M) se venden con prisa: entran 360 M a las 6 horas. Las oficinas pagan 10 M por hora, de 9 a 16; la app, 80 M por hora a toda hora. La corrida empieza el día 1 a las 9:00.</p></div><div class="caso"><b>Un caso real</b><p>Un banco de la región notó que sus alertas de liquidez se revisaban con el cierre del día anterior. Cuando un rumor empezó a circular un viernes por la tarde, los retiros por la app ya sumaban una cifra alta antes de que alguien la viera. Desde entonces, la tesorería tiene un tablero con las salidas por canal actualizado cada pocos minutos, con umbrales que avisan a quien decide, y ensaya una vez al año qué activos vendería primero y en cuánto tiempo.</p></div><div class="ml"><b>En la práctica</b><p>Si trabajas en un banco, ubica tu tarea en este negocio. ¿Captas (abres cuentas, atiendes ahorristas), prestas (originas, evalúas, cobras), mueves pagos (tarjetas, transferencias) o sostienes todo eso (sistemas, riesgo, cumplimiento, finanzas)? Cuando veas una falla, pregunta también qué pasa con la confianza: un banco caído un viernes de quincena no solo pierde comisiones.</p></div><div class="prose"><p><b>Lo que te llevas:</b> un banco vive del margen y de los pagos que mueve, y muere por falta de liquidez antes que por falta de ganancia. Y esta idea explica por qué su tecnología no puede parar: cuando alguien quiere su dinero, la respuesta tiene que ser ahora.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Por qué el depósito de Patricia está en el pasivo del banco?</summary><p>Porque el banco se lo debe. El dinero pasó a ser del banco y ella tiene una deuda a su favor que puede cobrar cuando quiera.</p></details><details><summary>¿Qué es la transformación de plazos y qué riesgos crea?</summary><p>Captar a corto plazo (depósitos retirables hoy) y prestar a largo plazo. Crea riesgo de liquidez y riesgo de tasa de interés, además del riesgo de crédito.</p></details><details><summary>¿De dónde salen el margen financiero y las comisiones?</summary><p>El margen es la diferencia entre los intereses que cobra y los que paga; las comisiones vienen de servicios como tarjetas, pagos, transferencias y giros.</p></details><details><summary>¿Qué le pasa al balance cuando el banco aprueba un crédito de 6 000 y lo acredita en la cuenta del cliente?</summary><p>Suben a la vez el activo (crédito por cobrar) y el pasivo (depósito) en 6 000.</p></details><details><summary>¿Por qué un banco con ganancias puede quebrar?</summary><p>Porque puede quedarse sin efectivo para atender los retiros antes de convertir sus créditos e inversiones en dinero.</p></details><details><summary>¿Qué cambió con la corrida de SVB en 2023?</summary><p>La velocidad: clientes muy conectados movieron enormes sumas en un día desde sus pantallas, sin hacer fila en una oficina.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es un punto básico y por qué las tasas se mueven en «25 puntos básicos»?<small>Pista: busca «basis point».</small></li><li>¿Qué diferencia hay entre una tasa nominal y una efectiva anual?<small>Pista: mira el curso de Matemática financiera.</small></li><li>¿Cuánto cubre el seguro de depósitos de tu país y a qué instituciones?<small>Pista: busca el fondo de garantía de depósitos y el supervisor bancario de tu país.</small></li><li>¿Por qué un bono pierde valor cuando suben las tasas?<small>Pista: busca «precio y tasa de interés de un bono».</small></li><li>¿Qué hizo el gobierno de Estados Unidos con los depósitos de SVB el fin de semana siguiente?<small>Pista: busca el comunicado conjunto del 12 de marzo de 2023.</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.federalreserve.gov/publications/review-of-the-federal-reserves-supervision-and-regulation-of-silicon-valley-bank.htm" target="_blank" rel="noopener">Reserva Federal: revisión de la supervisión y regulación de Silicon Valley Bank (inglés) <small>informe oficial</small></a><a class="vid" href="https://www.bankofengland.co.uk/quarterly-bulletin/2014/q1/money-creation-in-the-modern-economy" target="_blank" rel="noopener">Banco de Inglaterra: la creación de dinero en la economía moderna (inglés) <small>artículo</small></a><a class="vid" href="https://www.nobelprize.org/prizes/economic-sciences/2022/popular-information/" target="_blank" rel="noopener">Premio Nobel de Economía 2022: bancos y crisis financieras (inglés) <small>divulgación</small></a><a class="vid" href="https://www.bis.org/publ/bcbs238.htm" target="_blank" rel="noopener">Comité de Basilea: la cobertura de liquidez, LCR (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$,fmt}=window.Lab;
+  const BASE={dep:1600,l:1300,rl:11.5,rp:5.5,rv:1,fee:40,prov:25,mk:0};
+  const ids=Object.keys(BASE);
+  const pct=v=>String(v).replace('.',',')+' %';
+  const m=v=>fmt(v,1).replace('.',',');
+  const F={dep:v=>v+' M',l:v=>v+' M',rl:pct,rp:pct,rv:pct,fee:v=>v+' M',prov:v=>v+' M',mk:v=>(v>0?'+':'')+String(v).replace('.',',')};
+  function fila(t,v,max){return '<div class="bk01a-row" style="--w:'+Math.max(0,Math.min(100,v/max*100))+'%"><span>'+t+'</span><b>'+m(v)+'</b></div>';}
+  function draw(){
+    const v={};ids.forEach(k=>{v[k]=parseFloat($('#bk01a-'+k).value);$('#bk01a-'+k+'-o').textContent=F[k](v[k]);});
+    const caja=200,otros=100,dv=v.dep*9/16,dp=v.dep*7/16,op=200,pat=200;
+    const inv=dv+dp+op+pat-v.l-caja-otros;
+    const rl=v.rl+0.4*v.mk,rp=v.rp+v.mk,rv=Math.max(0,v.rv+0.3*v.mk),ri=5+0.1*v.mk,ro=6+v.mk;
+    const ing=v.l*rl/100+Math.max(0,inv)*ri/100+Math.min(0,inv)*(ro+1)/100;
+    const cos=dv*rv/100+dp*rp/100+op*ro/100;
+    const margen=ing-cos, antes=margen+v.fee-90-v.prov, neta=antes-Math.max(0,antes)*0.3;
+    const max=1800;
+    $('#bk01a-act').innerHTML='<span class="bk01a-h">Activos (lo que tiene)</span>'+fila('Efectivo y encaje',caja,max)+fila('Inversiones',Math.max(0,inv),max)+fila('Créditos netos',v.l,max)+fila('Otros',otros,max)+fila('Total',caja+Math.max(0,inv)+v.l+otros,2000);
+    $('#bk01a-pas').innerHTML='<span class="bk01a-h">Pasivos y patrimonio</span>'+fila('Depósitos a la vista',dv,max)+fila('Depósitos a plazo',dp,max)+fila('Otros pasivos',op,max)+(inv<0?fila('Préstamo urgente para cubrir',-inv,max):'')+fila('Patrimonio',pat,max)+fila('Total',dv+dp+op+pat+Math.max(0,-inv),2000);
+    const ef=90/(margen+v.fee)*100, roe=neta/pat*100;
+    let h='<span>Margen financiero: <b>'+m(margen)+' M</b> (cobra '+m(ing)+', paga '+m(cos)+')</span>'+
+      '<span>Margen + comisiones '+m(margen+v.fee)+' − gastos 90 − provisiones '+v.prov+' = <b>'+m(antes)+' M</b> antes de impuestos</span>'+
+      '<span class="big">Utilidad neta: '+m(neta)+' M · ROE '+m(roe)+' % · eficiencia '+(margen+v.fee>0?m(ef)+' %':'sin sentido (no hay ingresos)')+'</span>';
+    if(inv<0)h+='<span class="warn">Presta más de lo que tiene: le faltan '+m(-inv)+' M y debe pedirlos prestados más caros.</span>';
+    else if(inv<150)h+='<span class="warn">Quedan solo '+m(inv)+' M en inversiones para responder a retiros.</span>';
+    if(antes<0)h+='<span class="warn">El banco pierde dinero: la pérdida sale del patrimonio.</span>';
+    if(v.mk>0)h+='<span>Con las tasas arriba, lo que paga sube más rápido que lo que cobra.</span>';
+    $('#bk01a-out').innerHTML=h;
+  }
+  ids.forEach(k=>$('#bk01a-'+k).addEventListener('input',draw));
+  $('#bk01a-base').addEventListener('click',()=>{ids.forEach(k=>$('#bk01a-'+k).value=BASE[k]);draw();});
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let app=false;
+  const H=72;
+  const m=v=>Math.round(v);
+  function sim(p,n,bc){
+    const W=1600*p/100;let cash=200,cola=0,ped=0,pag=0,fallo=null;const S=[];
+    for(let h=0;h<H;h++){
+      if(h===6)cash+=360;
+      if(h===24&&bc)cash+=200;
+      const d=h<n?W/n:0;cola+=d;ped+=d;
+      const reloj=(9+h)%24;
+      const cap=(reloj>=9&&reloj<16?10:0)+(app?80:0);
+      const quiere=Math.min(cola,cap);
+      const paga=Math.min(quiere,cash);
+      cash-=paga;cola-=paga;pag+=paga;
+      S.push({ped,pag,cash,cola});
+      if(fallo===null&&quiere-paga>0.01)fallo=h;
+    }
+    return {S,fallo,W};
+  }
+  const X=h=>46+h*(540/(H-1)),Y=v=>245-v*(225/1000);
+  function ejes(){
+    let s='';
+    for(let v=0;v<=1000;v+=200)s+='<line class="bk01b-g" x1="46" x2="586" y1="'+Y(v)+'" y2="'+Y(v)+'"/><text class="bk01b-t" x="40" y="'+(Y(v)+4)+'" text-anchor="end">'+v+'</text>';
+    for(let h=0;h<=H;h+=12)s+='<text class="bk01b-t" x="'+X(Math.min(h,H-1))+'" y="268" text-anchor="middle">h'+h+'</text>';
+    return s;
+  }
+  function labels(){
+    $('#bk01b-p-o').textContent=$('#bk01b-p').value+' %';
+    $('#bk01b-n-o').textContent=$('#bk01b-n').value+' h';
+  }
+  function limpiar(){labels();$('#bk01b-svg').innerHTML=ejes();$('#bk01b-out').textContent='Elige y pulsa «Iniciar la corrida».';}
+  function correr(){
+    labels();
+    const r=sim(+$('#bk01b-p').value,+$('#bk01b-n').value,$('#bk01b-bc').checked);
+    const fin=r.fallo===null?H-1:r.fallo;
+    const S=r.S.slice(0,fin+1);
+    const pts=k=>S.map((q,i)=>X(i)+','+Y(Math.min(q[k],1000))).join(' ');
+    let s=ejes()+'<polyline class="bk01b-ped" points="'+pts('ped')+'"/><polyline class="bk01b-pag" points="'+pts('pag')+'"/><polyline class="bk01b-disp" points="'+pts('cash')+'"/>';
+    if(r.fallo!==null)s+='<line class="bk01b-x" x1="'+X(r.fallo)+'" x2="'+X(r.fallo)+'" y1="20" y2="245"/><text class="bk01b-t" x="'+Math.min(X(r.fallo)+6,470)+'" y="30">no puede pagar</text>';
+    $('#bk01b-svg').innerHTML=s;
+    const u=r.S[fin];
+    let t='<span>Pedido en total: <b>'+m(r.W)+' M</b>. Con '+(app?'oficinas y app':'solo oficinas')+', hasta la hora '+fin+' se pagaron '+m(u.pag)+' M.</span>';
+    if(r.fallo===null)t+='<span class="ok">Aguanta las 72 horas. Quedan '+m(u.cash)+' M de efectivo y '+m(u.cola)+' M sin atender por falta de ventanillas.</span>';
+    else{
+      const dia=Math.floor((9+r.fallo)/24)+1,hora=(9+r.fallo)%24;
+      t+='<span class="big warn">Hora '+r.fallo+' (día '+dia+', '+hora+':00): el banco no puede pagar.</span>';
+      t+='<span>'+(r.fallo<6?'Las inversiones todavía no se habían vendido: el banco podría ser solvente y aun así quedarse sin efectivo.':'El efectivo, las inversiones vendidas'+($('#bk01b-bc').checked?' y la línea del banco central':'')+' no alcanzaron.')+'</span>';
+    }
+    $('#bk01b-out').innerHTML=t;
+  }
+  $('#bk01b-of').addEventListener('click',()=>{app=false;$('#bk01b-of').setAttribute('aria-pressed','true');$('#bk01b-app').setAttribute('aria-pressed','false');limpiar();});
+  $('#bk01b-app').addEventListener('click',()=>{app=true;$('#bk01b-app').setAttribute('aria-pressed','true');$('#bk01b-of').setAttribute('aria-pressed','false');limpiar();});
+  ['#bk01b-p','#bk01b-n'].forEach(i=>$(i).addEventListener('input',limpiar));
+  $('#bk01b-bc').addEventListener('change',limpiar);
+  $('#bk01b-go').addEventListener('click',correr);
+  limpiar();
+})();
+</script>
+</body>
+</html>

@@ -9,3 +9,45 @@ Cada página tiene su versión en Markdown (el mismo nombre con .md). El curso e
 ## Tabla de contenido
 
 - [Tabla de contenido](https://aaramirez.github.io/banca/temario.md)
+
+## Parte 1 · El mapa y el negocio
+
+- [01. Qué hace un banco](https://aaramirez.github.io/banca/01-que-hace-un-banco.md)
+- [02. El banco por dentro](https://aaramirez.github.io/banca/02-el-banco-por-dentro.md)
+- [03. Clientes y cuentas](https://aaramirez.github.io/banca/03-clientes-y-cuentas.md)
+- [04. El crédito de punta a punta](https://aaramirez.github.io/banca/04-el-credito-de-punta-a-punta.md)
+- [05. Contabilidad y regulación](https://aaramirez.github.io/banca/05-contabilidad-y-regulacion.md)
+
+## Parte 2 · El core y la integración
+
+- [06. El core bancario](https://aaramirez.github.io/banca/06-core-bancario.md)
+- [07. Integración](https://aaramirez.github.io/banca/07-integracion.md)
+- [08. Open banking](https://aaramirez.github.io/banca/08-open-banking.md)
+
+## Parte 3 · Los canales electrónicos
+
+- [09. Banca en línea y app](https://aaramirez.github.io/banca/09-banca-en-linea-y-app.md)
+- [10. Banca para empresas](https://aaramirez.github.io/banca/10-banca-para-empresas.md)
+- [11. Voz, mensajería y agentes](https://aaramirez.github.io/banca/11-voz-mensajeria-y-agentes.md)
+
+## Parte 4 · Tarjetas, cajeros y puntos de venta
+
+- [12. Tarjetas y redes](https://aaramirez.github.io/banca/12-tarjetas-y-redes.md)
+- [13. ISO 8583](https://aaramirez.github.io/banca/13-iso-8583.md)
+- [14. Cajeros automáticos](https://aaramirez.github.io/banca/14-cajeros-automaticos.md)
+- [15. Puntos de venta](https://aaramirez.github.io/banca/15-puntos-de-venta.md)
+- [16. Pasarelas de pago](https://aaramirez.github.io/banca/16-pasarelas-de-pago.md)
+
+## Parte 5 · Redes bancarias y transferencias
+
+- [17. Redes bancarias y switches](https://aaramirez.github.io/banca/17-redes-bancarias-y-switches.md)
+- [18. Pagos locales](https://aaramirez.github.io/banca/18-pagos-locales.md)
+- [19. Transferencias internacionales](https://aaramirez.github.io/banca/19-transferencias-internacionales.md)
+- [20. Remesas](https://aaramirez.github.io/banca/20-remesas.md)
+
+## Parte 6 · Seguridad, fraude y cumplimiento
+
+- [21. Criptografía bancaria](https://aaramirez.github.io/banca/21-criptografia-bancaria.md)
+- [22. Estándares de seguridad](https://aaramirez.github.io/banca/22-estandares-de-seguridad.md)
+- [23. Detección de fraude](https://aaramirez.github.io/banca/23-deteccion-de-fraude.md)
+- [24. Prevención de lavado](https://aaramirez.github.io/banca/24-prevencion-de-lavado.md)

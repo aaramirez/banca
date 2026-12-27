@@ -1,10 +1,10 @@
 # Cómo funciona un banco
 
-La cadena de valor de un banco contada para cualquier área: captación, crédito, cobranza, pagos y tarjetas, canales digitales, core bancario, contabilidad bancaria, open banking, fraude, prevención de lavado y la regulación vista desde la operación.
+Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos, las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.
 
 **Ver en línea:** https://aaramirez.github.io/banca/
 
-Este repositorio solo tiene el sitio generado. El curso está en preparación: la tabla de contenido ya está publicada para revisión.
+Este repositorio solo tiene el sitio generado. Curso completo: 24 capítulos con laboratorios interactivos, diagramas y prácticas.
 
 | # | Capítulo |
 |---|---|

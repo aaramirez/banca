@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Open banking · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="open-banking">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 08 DE 24</span><h1>Open banking: el banco que abre sus puertas por APIs</h1><p class="lede">Patricia quiere ver en una sola app cuánto gasta, aunque sus cuentas estén en el banco. En lugar de darle su clave a esa app, le da un permiso: qué puede leer, por cuánto tiempo, y que puede quitarle cuando quiera.</p><p class="descargas"><a href="08-open-banking.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Sábado, 10:15. Patricia instala <b>Bolsillo Claro</b>, una app de finanzas personales que promete juntar sus gastos en un gráfico. En la primera pantalla la app pregunta: «¿Con qué banco quieres conectar?». Ella elige Banco Ejemplo. Lo que no pasa es lo que ella teme: Bolsillo Claro nunca le pide la clave de su banco. En cambio, la manda a la app de Banco Ejemplo, donde ella se identifica como siempre, lee una lista de permisos y aprieta «Autorizar».</p><p>Esa es la promesa de este capítulo: <b>compartir datos sin compartir la llave</b>.</p></div></section>
+<section><h2>La idea: los datos del cliente son del cliente</h2><div class="analogia"><b>Imagínalo así</b><p>Imagina que vas a pedirle a un contador que revise tus extractos. La mala forma es darle tu carné, tu tarjeta y la clave. La buena es firmar una autorización: «este contador puede ver los movimientos de mi cuenta de ahorro durante seis meses», y el banco le entrega solo eso. Si cambias de opinión, rompes la autorización.</p></div><div class="prose"><p>El <b>open banking</b> (banca abierta) es el conjunto de reglas y <b>APIs</b> (<i>Application Programming Interfaces</i>, interfaces de programación de aplicaciones, la lista de cosas que un programa puede pedirle a otro) con que un banco deja que <b>terceros</b> (<i>third parties</i>), con el permiso del cliente, lean sus datos o inicien pagos. La idea de fondo es que los datos financieros pertenecen a la persona, no a la institución que los custodia, y que ella puede llevarlos a donde quiera. El paso siguiente se llama <b>open finance</b> (finanzas abiertas): lo mismo para seguros, inversiones, créditos y pensiones.</p><p>Antes de las APIs, muchas apps de finanzas pedían la clave del banco y entraban a la banca por internet como si fueran el cliente, copiando lo que veían. Se llama <b>lectura de pantalla</b> (<i>screen scraping</i>). Funciona, pero la app puede hacer todo lo que hace el cliente, no hay forma de limitarla, y el banco no distingue entre ella y la persona. Las APIs con consentimiento vienen a reemplazar eso.</p><p>Dos referencias públicas marcan el camino:</p><ul><li><b>PSD2</b> (<i>Payment Services Directive 2</i>, segunda directiva de servicios de pago de la <b>UE</b> (Unión Europea), Directiva (UE) 2015/2366): obliga a los bancos a dar acceso a las cuentas a terceros autorizados, con consentimiento del cliente y <b>autenticación reforzada</b> (<b>SCA</b>, <i>Strong Customer Authentication</i>, dos factores distintos). Se aplica desde enero de 2018, y sus reglas técnicas de autenticación desde septiembre de 2019. En 2023 la Comisión Europea propuso reemplazarla con una <b>PSD3</b> (tercera directiva de servicios de pago) y un <b>PSR</b> (<i>Payment Services Regulation</i>, reglamento de servicios de pago). A fines de 2026, el Parlamento Europeo había aprobado la PSD3 en segunda lectura (15 de diciembre), pendiente del Consejo, y el PSR estaba firmado (16 de diciembre), pendiente de publicación en el Diario Oficial de la UE: revisa su estado antes de citarlos.</li><li><b>Open Finance Brasil</b>: el ecosistema que regula el Banco Central de Brasil. Empezó en 2021 como Open Banking y después se amplió a otros productos financieros. Publica sus APIs y su especificación para que cualquiera las lea.</li></ul><p>Cada país decide si es obligatorio, voluntario o una mezcla, y quién puede participar.</p></div><figure class="fig fig-arquitectura" id="08-diagrama-1"><div class="lienzo"><svg viewBox="0 0 640 330" role="img" aria-label="Actores de la banca abierta: Patricia autoriza, la app Bolsillo Claro pide datos a la pasarela de APIs de Banco Ejemplo, que consulta al core, tarjetas y pagos. El regulador y el directorio de participantes dicen quién puede participar.">
+<defs><marker id="bk08-1-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk08-1-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk08-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk08-1-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk08-1-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk08-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="230" y="8" width="180" height="44" rx="8" class="d-sis"/>
+<text x="320" y="27" class="t t-b" text-anchor="middle">Regulador</text>
+<text x="320" y="43" class="t t-s" text-anchor="middle">y directorio</text>
+<rect x="10" y="110" width="120" height="56" rx="8" class="d-casa"/>
+<text x="70" y="135" class="t t-b" text-anchor="middle">Patricia</text>
+<text x="70" y="151" class="t t-s" text-anchor="middle">dueña del dato</text>
+<rect x="190" y="110" width="130" height="56" rx="8" class="c-apl"/>
+<text x="255" y="135" class="t t-b" text-anchor="middle">Bolsillo Claro</text>
+<text x="255" y="151" class="t t-s" text-anchor="middle">tercero (lee)</text>
+<rect x="382" y="100" width="76" height="76" rx="8" class="c-red"/>
+<text x="420" y="135" class="t t-b" text-anchor="middle">Pasarela</text>
+<text x="420" y="151" class="t t-s" text-anchor="middle">de APIs</text>
+<rect x="510" y="70" width="120" height="34" rx="8" class="c-enl"/>
+<text x="570" y="92" class="t t-b" text-anchor="middle">Core</text>
+<rect x="510" y="121" width="120" height="34" rx="8" class="c-tra"/>
+<text x="570" y="143" class="t t-b" text-anchor="middle">Tarjetas</text>
+<rect x="510" y="172" width="120" height="34" rx="8" class="c-fis"/>
+<text x="570" y="194" class="t t-b" text-anchor="middle">Pagos</text>
+<line x1="130" y1="130" x2="187" y2="130" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#bk08-1-apl)"/>
+<text x="159" y="122" class="t t-s" text-anchor="middle">autoriza</text>
+<line x1="320" y1="138" x2="379" y2="138" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk08-1-red)"/>
+<text x="350" y="130" class="t t-s" text-anchor="middle">pide</text>
+<line x1="458" y1="120" x2="507" y2="88" class="ln" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#bk08-1-enl)"/>
+<line x1="458" y1="138" x2="507" y2="138" class="ln" style="stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#bk08-1-tra)"/>
+<line x1="458" y1="156" x2="507" y2="188" class="ln" style="stroke:var(--c-fis);stroke-width:1.8" marker-end="url(#bk08-1-fis)"/>
+<line x1="255" y1="108" x2="310" y2="55" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk08-1-mu)"/>
+<line x1="420" y1="98" x2="370" y2="55" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk08-1-mu)"/>
+<rect x="10" y="240" width="620" height="60" rx="8" class="caja"/>
+<text x="320" y="264" class="t t-b" text-anchor="middle">La clave del banco nunca sale de la app del banco:</text>
+<text x="320" y="284" class="t t-s" text-anchor="middle">Patricia se identifica allí y la app externa solo recibe un pase limitado</text>
+<path d="M70 168 V210 H420 V178" class="ln ln-d" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#bk08-1-apl)"/>
+<text x="245" y="204" class="t t-s" text-anchor="middle">se identifica y confirma en su banco</text>
+</svg></div><figcaption><b>Quién es quién.</b> El cliente (Patricia) autoriza. El tercero (Bolsillo Claro) pide. Entre ambos y el banco está la pasarela de APIs, la única puerta. Detrás, los sistemas que ya conoces: core, tarjetas y pagos. Arriba, el regulador y el directorio dicen quién puede participar.</figcaption></figure></section>
+<section><h2>Leer cuentas e iniciar pagos: los dos servicios clásicos</h2><div class="prose"><p>PSD2 ordenó dos oficios que hoy se usan en muchos países:</p><ul><li><b>Proveedor de información de cuentas</b> (<b>AISP</b>, <i>Account Information Service Provider</i>): <b>lee</b>. Junta saldos y movimientos de varios bancos en una pantalla, arma presupuestos o, con permiso, evalúa la capacidad de pago para un crédito.</li><li><b>Proveedor de iniciación de pagos</b> (<b>PISP</b>, <i>Payment Initiation Service Provider</i>): <b>ordena un pago</b> desde la cuenta del cliente. No toca el dinero: le pide al banco que lo mueva. Es el que usa un comercio que ofrece «paga desde tu banco» sin tarjeta.</li></ul><p>El banco que guarda las cuentas se llama en PSD2 <b>proveedor de servicios de pago gestor de cuentas</b> (<b>ASPSP</b>, <i>Account Servicing Payment Service Provider</i>); en Brasil, institución <b>transmisora</b> de datos (quien pide es la <b>receptora</b>).</p><p>Para el banco, las mismas APIs abren un negocio: la <b>banca como plataforma</b> (<i>banking as a platform</i>). En lugar de ofrecer todo en su app, deja que <b>fintech</b> (empresas de tecnología financiera) y aliados armen productos encima: una tienda que ofrece cuotas, una app de nómina que adelanta sueldo, un <b>ERP</b> (<i>Enterprise Resource Planning</i>, el sistema de gestión de la empresa) que concilia solo. Banco Ejemplo cobra, gana clientes o cumple la ley, según el caso.</p></div></section>
+<section><h2>La pasarela de APIs (<i>API gateway</i>)</h2><div class="prose"><p>Un banco no le abre el core a internet. Pone delante una <b>pasarela de APIs</b> (<i>API gateway</i>), el único punto donde llegan las llamadas de afuera. Hace, para cada una:</p><ol class="steps"><li><span><b>Autenticar</b> al tercero con su certificado (la sección de abajo).</span></li><li><span><b>Comprobar el permiso</b>: que el <b>token</b> (el pase de acceso) esté vigente, que corresponda a ese cliente y que incluya lo que pide.</span></li><li><span><b>Limitar el uso</b> (<i>rate limiting</i>): no más de tantas llamadas por minuto, para que un tercero con un error no tumbe el servicio.</span></li><li><span><b>Manejar versiones</b> (<i>versioning</i>): la versión 2 de «cuentas» convive con la 3 mientras los terceros se actualizan.</span></li><li><span><b>Registrar cada llamada</b>: quién, qué, cuándo, con qué consentimiento. Es la prueba ante un reclamo.</span></li><li><span><b>Pasar la petición</b> a los sistemas internos por la capa de integración (<a href="07-integracion.html">capítulo anterior</a>) y devolver la respuesta, filtrada a lo permitido.</span></li></ol><p>Las pasarelas del mercado (Apigee, Kong, la de Amazon Web Services, Azure API Management, entre otras) traen estas funciones; la diferencia está en las reglas que cada banco configura.</p></div><figure class="fig fig-flujo" id="08-diagrama-2"><div class="lienzo"><svg viewBox="0 0 640 210" role="img" aria-label="La pasarela de APIs revisa cinco cosas en fila: certificado del tercero, token vigente, permiso que incluye lo pedido, límite de llamadas y registro; después entrega al core. Los rechazos devuelven 401, 403 o 429.">
+<defs><marker id="bk08-2-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk08-2-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk08-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<rect x="8" y="50" width="96" height="60" rx="8" class="c-red"/>
+<text x="56" y="77" class="t t-b" text-anchor="middle">1. Certificado</text>
+<text x="56" y="93" class="t t-s" text-anchor="middle">(mTLS)</text>
+<line x1="56" y1="110" x2="56" y2="150" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk08-2-mu)"/>
+<text x="56" y="168" class="t t-s t-b k-warm" text-anchor="middle">falla: conexión</text>
+<line x1="104" y1="80" x2="114" y2="80" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk08-2-red)"/>
+<rect x="116" y="50" width="96" height="60" rx="8" class="c-red"/>
+<text x="164" y="77" class="t t-b" text-anchor="middle">2. Token</text>
+<text x="164" y="93" class="t t-s" text-anchor="middle">vigente</text>
+<line x1="164" y1="110" x2="164" y2="150" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk08-2-mu)"/>
+<text x="164" y="168" class="t t-s t-b k-warm" text-anchor="middle">401</text>
+<line x1="212" y1="80" x2="222" y2="80" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk08-2-red)"/>
+<rect x="224" y="50" width="96" height="60" rx="8" class="c-red"/>
+<text x="272" y="77" class="t t-b" text-anchor="middle">3. Permiso</text>
+<text x="272" y="93" class="t t-s" text-anchor="middle">incluye</text>
+<line x1="272" y1="110" x2="272" y2="150" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk08-2-mu)"/>
+<text x="272" y="168" class="t t-s t-b k-warm" text-anchor="middle">403</text>
+<line x1="320" y1="80" x2="330" y2="80" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk08-2-red)"/>
+<rect x="332" y="50" width="96" height="60" rx="8" class="c-red"/>
+<text x="380" y="77" class="t t-b" text-anchor="middle">4. Límite</text>
+<text x="380" y="93" class="t t-s" text-anchor="middle">de llamadas</text>
+<line x1="380" y1="110" x2="380" y2="150" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk08-2-mu)"/>
+<text x="380" y="168" class="t t-s t-b k-warm" text-anchor="middle">429</text>
+<line x1="428" y1="80" x2="438" y2="80" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk08-2-red)"/>
+<rect x="440" y="50" width="96" height="60" rx="8" class="c-red"/>
+<text x="488" y="77" class="t t-b" text-anchor="middle">5. Registro</text>
+<text x="488" y="93" class="t t-s" text-anchor="middle">de la llamada</text>
+<line x1="488" y1="110" x2="488" y2="150" class="ln ln-d" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk08-2-mu)"/>
+<text x="488" y="168" class="t t-s t-m" text-anchor="middle">siempre</text>
+<rect x="546" y="50" width="86" height="60" rx="8" class="c-enl"/>
+<text x="589" y="77" class="t t-b" text-anchor="middle">Core</text>
+<text x="589" y="93" class="t t-s" text-anchor="middle">responde</text>
+<line x1="536" y1="80" x2="544" y2="80" class="ln" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#bk08-2-enl)"/>
+<text x="8" y="28" class="t t-b" text-anchor="start">Cada llamada de Bolsillo Claro</text>
+<text x="320" y="200" class="t t-s t-m" text-anchor="middle">Un solo control que falle y la petición no entra</text>
+</svg></div><figcaption><b>Lo que revisa la pasarela.</b> La llamada de Bolsillo Claro pasa por cinco controles en fila antes de llegar al core. Si uno falla, la pasarela responde con un código de error de <b>HTTP</b> (<i>HyperText Transfer Protocol</i>, el protocolo de la web) y la petición no entra: certificado no válido (rechazo en la conexión), token vencido o revocado (401), permiso que no incluye lo pedido (403) o demasiadas llamadas (429).</figcaption></figure></section>
+<section><h2>El consentimiento: qué, a quién, por cuánto tiempo y cómo se revoca</h2><div class="prose"><p>El <b>consentimiento</b> (<i>consent</i>) es el corazón del sistema. No es un «acepto» al final de un texto largo: es un registro con datos que la máquina puede leer:</p><ul><li><b>A quién</b>: el tercero, identificado.</li><li><b>Qué</b>: una lista de <b>permisos</b> concretos, por ejemplo «ver cuentas» y «ver saldos», pero no «iniciar pagos».</li><li><b>De qué</b>: cuáles cuentas.</li><li><b>Hasta cuándo</b>: una fecha de vencimiento, o la indicación de que no tiene una.</li><li><b>En qué estado está</b>.</li></ul><p>En la especificación de Open Finance Brasil el consentimiento nace en <code>AWAITING_AUTHORISATION</code> (esperando autorización), pasa a <code>AUTHORISED</code> solo después de que el cliente se autentica y confirma en su banco, y pasa a <code>REJECTED</code> si se rechaza, se revoca, vence o el cliente no confirma a tiempo (la especificación vigente da 60 minutos). Los permisos tienen nombres como <code>ACCOUNTS_READ</code>, <code>ACCOUNTS_BALANCES_READ</code> o <code>CREDIT_CARDS_ACCOUNTS_READ</code>, y el vencimiento es una fecha y hora en <b>UTC</b> (<i>Coordinated Universal Time</i>, tiempo universal coordinado), en el campo <code>expirationDateTime</code>; si el plazo es indefinido, el campo no se envía.</p><p>El cliente debe poder ver sus consentimientos vigentes y revocarlos tanto en la app del tercero como en la de su banco. Al revocarlo, <b>los tokens dejan de servir</b>: la siguiente llamada se rechaza, aunque el tercero haya guardado una copia de los datos anteriores (para eso están las reglas de protección de datos y los contratos).</p></div><figure class="fig fig-esquema" id="08-diagrama-3"><div class="lienzo"><svg viewBox="0 0 640 296" role="img" aria-label="Estados de un consentimiento: esperando autorización pasa a autorizado cuando el cliente confirma. Termina en REJECTED con un motivo: lo revoca el cliente, vence el plazo, el banco lo corta por seguridad o, sin llegar a autorizarse, el cliente no confirma a tiempo.">
+<defs><marker id="bk08-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk08-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk08-3-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="10" y="100" width="150" height="56" rx="8" class="c-tra"/>
+<text x="85" y="125" class="t t-b" text-anchor="middle">Esperando</text>
+<text x="85" y="141" class="t t-s" text-anchor="middle">autorización</text>
+<rect x="220" y="100" width="140" height="56" rx="8" class="c-enl"/>
+<text x="290" y="125" class="t t-b" text-anchor="middle">Autorizado</text>
+<text x="290" y="141" class="t t-s" text-anchor="middle">la app puede leer</text>
+<rect x="418" y="6" width="216" height="284" rx="8" class="caja"/>
+<text x="526" y="28" class="t t-b" text-anchor="middle">REJECTED (rechazado)</text>
+<rect x="428" y="40" width="196" height="50" rx="8" class="d-sis"/>
+<text x="526" y="61" class="t t-s" text-anchor="middle">motivo: lo revoca Patricia</text>
+<text x="526" y="79" class="t t-mono" text-anchor="middle" style="font-size:11px">CUSTOMER_MANUALLY_REVOKED</text>
+<rect x="428" y="102" width="196" height="50" rx="8" class="d-sis"/>
+<text x="526" y="123" class="t t-s" text-anchor="middle">motivo: vence el plazo</text>
+<text x="526" y="141" class="t t-mono" text-anchor="middle" style="font-size:11px">CONSENT_MAX_DATE_REACHED</text>
+<rect x="428" y="164" width="196" height="50" rx="8" class="d-sis"/>
+<text x="526" y="185" class="t t-s" text-anchor="middle">motivo: el banco lo corta</text>
+<text x="526" y="203" class="t t-mono" text-anchor="middle" style="font-size:11px">INTERNAL_SECURITY_REASON</text>
+<rect x="428" y="230" width="196" height="50" rx="8" class="d-sis"/>
+<text x="526" y="251" class="t t-s" text-anchor="middle">motivo: no confirma a tiempo</text>
+<text x="526" y="269" class="t t-mono" text-anchor="middle" style="font-size:11px">CONSENT_EXPIRED</text>
+<line x1="160" y1="128" x2="217" y2="128" class="ln" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#bk08-3-enl)"/>
+<text x="189" y="118" class="t t-s" text-anchor="middle">confirma</text>
+<line x1="360" y1="110" x2="425" y2="66" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#bk08-3-apl)"/>
+<line x1="360" y1="128" x2="425" y2="127" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#bk08-3-apl)"/>
+<line x1="360" y1="146" x2="425" y2="188" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#bk08-3-apl)"/>
+<path d="M85 156 V255 H425" class="ln" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk08-3-mu)"/>
+<text x="290" y="76" class="t t-s t-m" text-anchor="middle">consentimiento</text>
+</svg></div><figcaption><b>La vida de un consentimiento.</b> Nace pendiente de autorización. Si Patricia confirma en su banco, queda autorizado. De ahí pasa a <code>REJECTED</code>, y el motivo dice por qué: ella lo revoca, vence la fecha (<code>CONSENT_MAX_DATE_REACHED</code>) o el banco lo corta por seguridad (<code>INTERNAL_SECURITY_REASON</code>). Si no confirma a tiempo, también termina en <code>REJECTED</code>.</figcaption></figure></section>
+<section><h2>OAuth 2.0 y OpenID Connect: el permiso sin entregar la clave</h2><div class="prose"><p><b>OAuth 2.0</b> (<b>RFC</b> 6749, <i>Request for Comments</i>, así se llaman las normas de Internet) es el estándar para <b>delegar acceso</b>: una app recibe un pase limitado sin conocer la clave. <b>OpenID Connect</b> (<b>OIDC</b>) es una capa encima que además dice <b>quién</b> se autenticó, con un <b>token de identidad</b> (<i>ID token</i>).</p><p>El flujo recomendado, con <b>código de autorización</b> (<i>authorization code</i>) y <b>PKCE</b> (<i>Proof Key for Code Exchange</i>, prueba de clave para el canje del código, <a href="https://www.rfc-editor.org/rfc/rfc7636" target="_blank" rel="noopener">RFC 7636</a>), es este baile:</p><ol class="steps"><li><span>Bolsillo Claro crea un secreto de un solo uso y calcula su huella (<i>code challenge</i>).</span></li><li><span>Manda el navegador de Patricia al banco con la huella y los permisos pedidos.</span></li><li><span><b>Patricia se autentica en el banco</b>, no en la app, y elige qué compartir.</span></li><li><span>El banco la devuelve a la app con un <b>código</b> de corta vida.</span></li><li><span>La app canjea el código por los tokens, presentando el secreto original: quien robe el código no puede canjearlo sin ese secreto.</span></li><li><span>Recibe un <b>token de acceso</b> (<i>access token</i>, de corta duración) y, si el consentimiento lo permite, un <b>token de renovación</b> (<i>refresh token</i>).</span></li><li><span>Con el token de acceso llama a las APIs.</span></li></ol><p>La app nunca ve la clave de Patricia. El banco sí ve quién pide, qué pide y cuándo.</p></div><figure class="fig fig-flujo" id="08-diagrama-4"><div class="lienzo"><svg viewBox="0 0 640 450" role="img" aria-label="Flujo de OAuth 2.0 con código de autorización y PKCE entre Patricia, Bolsillo Claro y Banco Ejemplo, en siete pasos: la app crea un secreto, redirige al banco, Patricia se autentica en el banco, el banco devuelve un código, la app lo canjea con el secreto, recibe los tokens y llama a la API.">
+<defs><marker id="bk08-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk08-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk08-4-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker></defs>
+<rect x="25" y="8" width="130" height="36" rx="8" class="d-casa"/>
+<text x="90" y="31" class="t t-b" text-anchor="middle">Patricia</text>
+<line x1="90" y1="44" x2="90" y2="440" class="vida"/>
+<rect x="255" y="8" width="130" height="36" rx="8" class="c-apl"/>
+<text x="320" y="31" class="t t-b" text-anchor="middle">Bolsillo Claro</text>
+<line x1="320" y1="44" x2="320" y2="440" class="vida"/>
+<rect x="485" y="8" width="130" height="36" rx="8" class="c-enl"/>
+<text x="550" y="31" class="t t-b" text-anchor="middle">Banco Ejemplo</text>
+<line x1="550" y1="44" x2="550" y2="440" class="vida"/>
+<rect x="225" y="58" width="190" height="30" rx="8" class="caja"/>
+<text x="320" y="78" class="t t-s" text-anchor="middle">① secreto + huella</text>
+<line x1="320" y1="120" x2="93" y2="120" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#bk08-4-apl)"/>
+<text x="205" y="114" class="t t-s" text-anchor="middle">② «ve a tu banco» (huella y permisos)</text>
+<line x1="90" y1="165" x2="547" y2="165" class="ln" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#bk08-4-enl)"/>
+<text x="320" y="159" class="t t-s t-b" text-anchor="middle">③ Patricia se autentica y elige qué compartir</text>
+<line x1="550" y1="212" x2="93" y2="212" class="ln ln-d" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#bk08-4-enl)"/>
+<text x="320" y="206" class="t t-s" text-anchor="middle">④ vuelve con un código</text>
+<line x1="90" y1="230" x2="317" y2="230" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#bk08-4-apl)"/>
+<text x="200" y="224" class="t t-s" text-anchor="middle">el código llega a la app</text>
+<line x1="320" y1="280" x2="547" y2="280" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#bk08-4-apl)"/>
+<text x="435" y="274" class="t t-s" text-anchor="middle">⑤ código + secreto original</text>
+<line x1="550" y1="325" x2="323" y2="325" class="ln ln-d" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#bk08-4-enl)"/>
+<text x="435" y="319" class="t t-s" text-anchor="middle">⑥ token de acceso (y de renovación)</text>
+<line x1="320" y1="375" x2="547" y2="375" class="ln" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk08-4-red)"/>
+<text x="435" y="369" class="t t-s" text-anchor="middle">⑦ GET /cuentas con el token</text>
+<line x1="550" y1="420" x2="323" y2="420" class="ln ln-d" style="stroke:var(--c-red);stroke-width:1.8" marker-end="url(#bk08-4-red)"/>
+<text x="435" y="414" class="t t-s" text-anchor="middle">saldos y movimientos permitidos</text>
+</svg></div><figcaption><b>El baile de OAuth con PKCE.</b> Los tres participantes son Patricia, Bolsillo Claro y Banco Ejemplo (servidor de autorización y APIs). Las flechas numeradas siguen los siete pasos de la lista: la clave solo viaja entre Patricia y su banco.</figcaption></figure><div class="prose"><p>En el mundo financiero se usa un perfil más estricto de OAuth llamado <b>FAPI</b> (<i>Financial-grade API</i>, hoy FAPI 2.0, de la OpenID Foundation), que exige entre otras cosas tokens atados al que los pidió y peticiones de autorización enviadas por canal seguro. El <b><a href="https://www.rfc-editor.org/rfc/rfc9700" target="_blank" rel="noopener">RFC 9700</a></b> recoge las buenas prácticas actuales de seguridad de OAuth.</p><p>Recorre el flujo tú mismo, incluida la revocación.</p></div><div class="lab" id="08-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Flujo de consentimiento</h3></div><p class="hint">Conecta la cuenta de Patricia con Bolsillo Claro: elige qué permisos compartir y por cuánto tiempo, avanza paso a paso por el baile de OAuth, pide datos y después revoca. Antes de cada petición, apuesta si el banco la va a aceptar.</p><style>
+[id="08-lab-1"] .bk08a-pasos{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+[id="08-lab-1"] .bk08a-pasos li{font:600 .78rem var(--f-display);border:1px solid var(--line);border-radius:6px;padding:5px 8px;color:var(--muted);background:var(--card)}
+[id="08-lab-1"] .bk08a-pasos li.on{background:var(--accent);border-color:var(--accent);color:var(--card)}
+[id="08-lab-1"] .bk08a-pasos li.ok{color:var(--good);border-color:var(--good)}
+[id="08-lab-1"] fieldset{border:1px solid var(--line);border-radius:8px;display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;padding:8px 12px;font:500 .9rem var(--f-display)}
+[id="08-lab-1"] .bk08a-estado{font:700 1.1rem var(--f-mono)}
+</style>
+<fieldset id="bk08a-perm"><legend>Qué permisos pide Bolsillo Claro</legend>
+  <label><input type="checkbox" value="ACCOUNTS_READ" checked> Ver cuentas</label>
+  <label><input type="checkbox" value="ACCOUNTS_BALANCES_READ" checked> Ver saldos</label>
+  <label><input type="checkbox" value="ACCOUNTS_TRANSACTIONS_READ"> Ver movimientos</label>
+  <label><input type="checkbox" value="CREDIT_CARDS_ACCOUNTS_READ"> Ver la tarjeta de crédito</label>
+</fieldset>
+<div class="opciones"><label>Vence<select id="bk08a-plazo"><option value="30">en 30 días</option><option value="90" selected>en 90 días</option><option value="365">en 12 meses</option><option value="0">sin fecha (indefinido)</option></select></label></div>
+<ul class="bk08a-pasos" id="bk08a-pasos"></ul>
+<div class="btns">
+  <button type="button" class="primary" id="bk08a-sig">Siguiente paso</button>
+  <button type="button" id="bk08a-rei">Reiniciar</button>
+</div>
+<div class="readout texto" id="bk08a-out" aria-live="polite"></div>
+<div class="btns" id="bk08a-api" aria-label="Peticiones de la app">
+  <button type="button" data-p="ACCOUNTS_BALANCES_READ">Pedir saldos</button>
+  <button type="button" data-p="ACCOUNTS_TRANSACTIONS_READ">Pedir movimientos</button>
+  <button type="button" data-p="CREDIT_CARDS_ACCOUNTS_READ">Pedir la tarjeta</button>
+  <button type="button" data-p="PAGO">Iniciar un pago</button>
+  <button type="button" id="bk08a-pasan">Pasan 100 días</button>
+  <button type="button" id="bk08a-rev">Patricia revoca</button>
+</div>
+<div class="readout texto" id="bk08a-res" aria-live="polite"></div></div></section>
+<section><h2>Certificados de los terceros, directorio de participantes y TLS mutuo</h2><div class="prose"><p>El cliente prueba quién es con su clave y su celular. ¿Y la app? Con <b>certificados digitales</b> (<i>digital certificates</i>): archivos firmados por una autoridad de confianza que dicen «esta clave pública pertenece a esta empresa» (qué es una firma está en <a href="https://aaramirez.github.io/criptografia/09-firmas-digitales.html" target="_blank" rel="noopener">Firmas digitales</a>).</p><p>La conexión con la pasarela usa <b>TLS mutuo</b> (<b>mTLS</b>, <i>mutual Transport Layer Security</i>): en una web normal solo el servidor muestra certificado; aquí <b>los dos</b> lo muestran y se verifican antes de enviar un solo dato. Además, los tokens pueden quedar atados al certificado del tercero (<a href="https://www.rfc-editor.org/rfc/rfc8705" target="_blank" rel="noopener">RFC 8705</a>), así un token robado no sirve sin la clave privada correspondiente. El funcionamiento de TLS está en <a href="https://aaramirez.github.io/criptografia/10-tls-13.html" target="_blank" rel="noopener">TLS 1.3</a>.</p><p>El <b>directorio de participantes</b> (<i>participant directory</i>) es la lista oficial de quién está autorizado, con qué papeles y con qué certificados. En Brasil existe uno central; en Europa los terceros usan certificados cualificados bajo el reglamento <b>eIDAS</b> (<i>electronic IDentification, Authentication and trust Services</i>, identificación electrónica, autenticación y servicios de confianza) y los bancos consultan los registros de las autoridades nacionales. Si una empresa pierde su autorización, sale del directorio y sus llamadas empiezan a rechazarse.</p></div><figure class="fig fig-flujo" id="08-diagrama-5"><div class="lienzo"><svg viewBox="0 0 640 230" role="img" aria-label="La entrega de un dato necesita dos pruebas y un consentimiento: el certificado del tercero verificado contra el directorio por TLS mutuo, la identificación del cliente en su banco, y el consentimiento vigente.">
+<defs><marker id="bk08-5-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk08-5-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk08-5-mu" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker><marker id="bk08-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="10" y="20" width="170" height="50" rx="8" class="c-apl"/>
+<text x="95" y="42" class="t t-b" text-anchor="middle">Certificado</text>
+<text x="95" y="58" class="t t-s" text-anchor="middle">del tercero (mTLS)</text>
+<rect x="10" y="90" width="170" height="50" rx="8" class="d-casa"/>
+<text x="95" y="112" class="t t-b" text-anchor="middle">Factores del</text>
+<text x="95" y="128" class="t t-s" text-anchor="middle">cliente</text>
+<rect x="10" y="160" width="170" height="50" rx="8" class="c-tra"/>
+<text x="95" y="182" class="t t-b" text-anchor="middle">Consentimiento</text>
+<text x="95" y="198" class="t t-s" text-anchor="middle">vigente</text>
+<rect x="250" y="20" width="130" height="50" rx="8" class="d-sis"/>
+<text x="315" y="42" class="t t-b" text-anchor="middle">Directorio</text>
+<text x="315" y="58" class="t t-s" text-anchor="middle">¿autorizado?</text>
+<rect x="430" y="88" width="110" height="54" rx="8" class="c-red"/>
+<text x="485" y="120" class="t t-b" text-anchor="middle">Pasarela</text>
+<rect x="565" y="88" width="66" height="54" rx="8" class="c-enl"/>
+<text x="598" y="120" class="t t-b" text-anchor="middle">Dato</text>
+<line x1="180" y1="45" x2="247" y2="45" class="ln" style="stroke:var(--c-apl);stroke-width:1.8" marker-end="url(#bk08-5-apl)"/>
+<line x1="380" y1="45" x2="455" y2="85" class="ln" style="stroke:var(--muted);stroke-width:1.8" marker-end="url(#bk08-5-mu)"/>
+<line x1="180" y1="115" x2="427" y2="115" class="ln" style="stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#bk08-5-tra)"/>
+<path d="M180 185 H485 V145" class="ln" style="stroke:var(--c-tra);stroke-width:1.8" marker-end="url(#bk08-5-tra)"/>
+<line x1="540" y1="115" x2="562" y2="115" class="ln" style="stroke:var(--c-enl);stroke-width:1.8" marker-end="url(#bk08-5-enl)"/>
+<text x="300" y="108" class="t t-s" text-anchor="middle">identidad probada en el banco</text>
+<text x="330" y="179" class="t t-s" text-anchor="middle">permisos y plazo</text>
+</svg></div><figcaption><b>Dos identidades, dos pruebas.</b> El tercero demuestra quién es con su certificado (mTLS, verificado contra el directorio); el cliente demuestra quién es en el banco con sus factores. Solo cuando las dos pruebas y el consentimiento coinciden se entrega el dato.</figcaption></figure><div class="lab" id="08-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Mapa de participantes</h3></div><p class="hint">Arrastra (o toca) a un participante sobre Banco Ejemplo, elige qué dato quiere pedir y si tiene un certificado válido, y mira si la pasarela lo deja pasar, con qué certificado y por qué.</p><style>
+[id="08-lab-2"] .bk08b-lienzo{overflow-x:auto}
+[id="08-lab-2"] svg{width:100%;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display);touch-action:none}
+[id="08-lab-2"] .bk08b-n{cursor:grab}
+[id="08-lab-2"] .bk08b-n rect{fill:var(--paper);stroke:var(--line);stroke-width:1.4}
+[id="08-lab-2"] .bk08b-n text{fill:var(--ink);font-size:12px;font-weight:600;pointer-events:none}
+[id="08-lab-2"] .bk08b-n.on rect{stroke:var(--accent);stroke-width:3}
+[id="08-lab-2"] .bk08b-b rect{fill:var(--accent-soft);stroke:var(--accent);stroke-width:2}
+[id="08-lab-2"] .bk08b-b text{fill:var(--ink);font-size:13px;font-weight:700}
+[id="08-lab-2"] .bk08b-f{stroke-width:2.6;fill:none}
+</style>
+<div class="bk08b-lienzo"><svg id="bk08b-s" viewBox="0 0 420 300" role="img" aria-label="Participantes alrededor de Banco Ejemplo: se arrastra o se toca uno para que pida datos"></svg></div>
+<div class="opciones">
+  <label>Participante<select id="bk08b-quien"></select></label>
+  <label>Pide<select id="bk08b-que"><option value="saldo">Leer saldos y movimientos de Patricia</option><option value="pago">Iniciar un pago desde su cuenta</option><option value="otro">Leer la cuenta de otro cliente cambiando el número</option></select></label>
+  <label>Certificado<select id="bk08b-cert"><option value="ok">Vigente y en el directorio</option><option value="no">No tiene certificado</option><option value="rev">Retirado del directorio</option></select></label>
+</div>
+<div class="btns"><button type="button" class="primary" id="bk08b-pedir">Pedir</button></div>
+<div class="readout texto" id="bk08b-out" aria-live="polite"></div></div></section>
+<section><h2>Riesgos: APIs expuestas, fraude por terceros y quién responde</h2><div class="prose"><p>Abrir puertas trae riesgos nuevos, y todos tienen un control conocido:</p><div class="tbl"><table><thead><tr><th>Riesgo</th><th>Cómo se presenta</th><th>Control habitual</th></tr></thead><tbody><tr><td>Permiso de más (<i>broken object level authorization</i>)</td><td>Un token pide la cuenta de otro cliente cambiando un número</td><td>Verificar en cada llamada que el recurso es de quien consintió</td></tr><tr><td>Token robado</td><td>Se filtra en un registro o en el celular</td><td>Vida corta, atado al certificado, revocable</td></tr><tr><td>Tercero falso</td><td>Una app que imita a una conocida</td><td>Directorio, mTLS, revisión de marcas y alertas</td></tr><tr><td>Engaño al cliente</td><td>Le piden autorizar algo que no entiende</td><td>Pantalla clara en el banco, con nombre y permisos</td></tr><tr><td>Saturación</td><td>Un tercero pide miles de veces</td><td>Límites de uso y cortes</td></tr></tbody></table></div><p>La organización <b>OWASP</b> (<i>Open Worldwide Application Security Project</i>, proyecto abierto mundial de seguridad de aplicaciones) publica una lista de los diez riesgos principales de las APIs, con la autorización a nivel de objeto en primer lugar.</p><p>¿<b>Quién responde</b> si algo sale mal? Depende de la ley de cada país. En la lógica de PSD2, ante una operación no autorizada el banco que guarda la cuenta devuelve primero el dinero al cliente y después reclama al tercero si la falla fue de este. La regla práctica para el diseño: cada llamada deja rastro suficiente (quién, con qué consentimiento, a qué hora) para saber de quién fue el error.</p></div><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Lee el consentimiento de Open Finance Brasil</h3></div><p>Vas a abrir la especificación pública de la API de consentimientos en el visor de OpenAPI, sin registro. Entra a <a href="https://editor.swagger.io/" target="_blank" rel="noopener">editor.swagger.io</a> (cierra el anuncio y el aviso de cookies si aparecen), abre el menú <i>File</i>, elige <i>Import URL</i> y pega esta dirección (es la versión 3.3.1; si hay una más nueva, está en el repositorio público <code>OpenBanking-Brasil/openapi</code>).</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">https://raw.githubusercontent.com/OpenBanking-Brasil/openapi/main/swagger-apis/consents/3.3.1.yml</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><ol class="steps"><li><span>En el panel de la derecha, busca las operaciones de <code>/consents</code>. ¿Cuál crea, cuál consulta y cuál borra?</span></li><li><span>Abre <code>POST /consents</code> y mira la lista de <code>permissions</code>. Ubica los de cuentas y los de tarjetas de crédito.</span></li><li><span>Busca <code>expirationDateTime</code> y lee su descripción.</span></li></ol><p><b>Qué observar:</b> la creación pide una lista de permisos y, si hay plazo, una fecha y hora en UTC (formato <code>AAAA-MM-DDThh:mm:ssZ</code>); sin plazo, el campo no se envía. El texto de la especificación (en portugués) explica que un consentimiento nuevo queda <code>AWAITING_AUTHORISATION</code> y que solo pasa a <code>AUTHORISED</code> cuando el cliente confirma en su banco.</p></div><div class="prose"><p>Este capítulo cuenta la idea y sus piezas. El diseño de las APIs, los portales para desarrolladores y la experiencia de los canales abiertos están en <a href="https://aaramirez.github.io/banca-digital/temario.html" target="_blank" rel="noopener">Banca digital y omnicanal</a>.</p></div><div class="ml"><b>En la práctica</b><p>Cuando un área quiera compartir un dato con una empresa aliada, no preguntes solo «¿se puede conectar?». Pregunta: ¿qué permiso dio el cliente, por cuánto tiempo, dónde lo revoca y cómo se prueba después quién pidió qué? Si la respuesta es «nos comparten un usuario y una clave», no es banca abierta.</p></div><div class="prose"><p><b>Lo que te llevas:</b> el dato se comparte solo por una API controlada y con consentimiento explícito, revocable y registrado.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Qué diferencia hay entre la lectura de pantalla y una API con consentimiento?</summary><p>En la lectura de pantalla la app usa la clave del cliente y puede hacer todo lo que él; con la API recibe un permiso limitado, sin la clave, revocable y registrado.</p></details><details><summary>¿Qué hace un AISP y qué hace un PISP?</summary><p>El AISP lee datos de cuentas; el PISP inicia un pago desde la cuenta del cliente sin tener el dinero en ningún momento.</p></details><details><summary>¿Qué datos describen un consentimiento?</summary><p>A quién se autoriza, qué permisos, sobre qué cuentas, hasta cuándo y en qué estado está.</p></details><details><summary>¿Para qué sirve PKCE?</summary><p>Para que un código de autorización robado no sirva: hay que presentar el secreto original al canjearlo.</p></details><details><summary>¿Qué agrega el TLS mutuo al TLS normal?</summary><p>Que el tercero también presenta un certificado, no solo el servidor.</p></details><details><summary>Patricia revoca el permiso. ¿Qué pasa con la siguiente llamada de la app?</summary><p>Se rechaza: el token deja de servir. Los datos que la app ya copió siguen sujetos a las reglas de protección de datos.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>Cuando la pasarela responde 429 (demasiadas llamadas), ¿cómo sabe el tercero cuándo puede volver a intentar?<small>Pista: busca los encabezados HTTP que acompañan al código 429.</small></li><li>¿Tiene tu país una norma de banca o finanzas abiertas, y es obligatoria o voluntaria?<small>Pista: busca en el sitio del regulador bancario «finanzas abiertas».</small></li><li>¿Qué exige el reglamento eIDAS para que un certificado sea «cualificado»?<small>Pista: busca «qualified certificate eIDAS PSD2».</small></li><li>¿Qué es el riesgo de «confused deputy» y cómo se relaciona con los permisos delegados?<small>Pista: busca «confused deputy problem OAuth».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.rfc-editor.org/rfc/rfc6749" target="_blank" rel="noopener">RFC 6749: el marco de autorización OAuth 2.0 (inglés) <small>norma</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc7636" target="_blank" rel="noopener">RFC 7636: PKCE (inglés) <small>norma</small></a><a class="vid" href="https://www.rfc-editor.org/rfc/rfc9700" target="_blank" rel="noopener">RFC 9700: buenas prácticas de seguridad para OAuth 2.0 (inglés) <small>norma</small></a><a class="vid" href="https://openid.net/specs/openid-connect-core-1_0.html" target="_blank" rel="noopener">OpenID Connect Core 1.0 (inglés) <small>norma</small></a><a class="vid" href="https://openid.net/specs/fapi-security-profile-2_0-final.html" target="_blank" rel="noopener">FAPI 2.0 Security Profile (inglés) <small>norma</small></a><a class="vid" href="https://owasp.org/API-Security/editions/2023/en/0x11-t10/" target="_blank" rel="noopener">OWASP API Security Top 10, edición 2023 (inglés) <small>referencia</small></a><a class="vid" href="https://github.com/OpenBanking-Brasil/openapi" target="_blank" rel="noopener">Open Finance Brasil: repositorio de APIs (portugués) <small>referencia</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const PASOS=['Secreto','Ir al banco','Autenticar','Código','Canje','Tokens','Usar API'];
+  const TXT=[
+    'Elige permisos y plazo, y pulsa «Siguiente paso».',
+    '① Bolsillo Claro crea un secreto de un solo uso y calcula su huella (<i>code challenge</i>).',
+    '② La app manda a Patricia a Banco Ejemplo con la huella y la lista de permisos.',
+    '③ Patricia se identifica <b>en su banco</b> (la app no ve nada), lee los permisos y el plazo, y confirma.',
+    '④ El banco la devuelve a la app con un código de corta vida.',
+    '⑤ La app canjea el código junto con el secreto original.',
+    '⑥ El banco entrega el token de acceso, atado a este consentimiento.'
+  ];
+  let paso,dia,revocado,perms,plazo;
+  const ini=()=>{paso=0;dia=0;revocado=false;perms=[];plazo=90;draw();$('#bk08a-res').innerHTML='';};
+  const marcados=()=>[...document.querySelectorAll('#bk08a-perm input:checked')].map(i=>i.value);
+  const vencido=()=>plazo>0&&dia>plazo;
+  const estado=()=>revocado?'REJECTED':paso>=3?(vencido()?'REJECTED':'AUTHORISED'):paso>=2?'AWAITING_AUTHORISATION':'sin crear';
+  function draw(){
+    $('#bk08a-pasos').innerHTML=PASOS.map((p,i)=>'<li class="'+(i+1===paso?'on':i+1<paso?'ok':'')+'">'+(i+1)+'. '+p+'</li>').join('');
+    let t=paso<7?TXT[paso]:'⑦ La app ya puede llamar. Prueba los botones de abajo.';
+    t+='<span class="bk08a-estado">Consentimiento: '+estado()+'</span>';
+    if(estado()==='REJECTED')t+='<span>Motivo del rechazo: '+(revocado?'Patricia lo revocó (CUSTOMER_MANUALLY_REVOKED).':'venció el plazo (CONSENT_MAX_DATE_REACHED).')+'</span>';
+    if(paso>=3&&!revocado)t+='<span>Permisos: '+(perms.length?perms.join(', '):'ninguno')+'. '+(plazo?'Vence a los '+plazo+' días; hoy es el día '+dia+'.':'Sin fecha de vencimiento; hoy es el día '+dia+'.')+'</span>';
+    $('#bk08a-out').innerHTML=t;
+    $('#bk08a-sig').disabled=paso>=7;
+    document.querySelectorAll('#bk08a-perm input,#bk08a-plazo').forEach(i=>i.disabled=paso>=2);
+    $('#bk08a-api').querySelectorAll('button').forEach(b=>b.disabled=paso<7);
+    $('#bk08a-rev').disabled=paso<7||revocado;
+  }
+  $('#bk08a-sig').addEventListener('click',()=>{
+    if(paso===1){perms=marcados();plazo=Number($('#bk08a-plazo').value);
+      if(!perms.length){$('#bk08a-res').innerHTML='<span class="warn">Sin permisos no hay nada que autorizar: marca al menos uno.</span>';return;}
+      $('#bk08a-res').innerHTML='';}
+    paso++;draw();});
+  $('#bk08a-rei').addEventListener('click',ini);
+  $('#bk08a-pasan').addEventListener('click',()=>{dia+=100;draw();});
+  $('#bk08a-rev').addEventListener('click',()=>{revocado=true;draw();$('#bk08a-res').innerHTML='Patricia revocó en la app de Banco Ejemplo. Los tokens dejan de servir: prueba otra petición.';});
+  $('#bk08a-api').addEventListener('click',e=>{
+    const p=e.target.dataset&&e.target.dataset.p;if(!p)return;
+    let r;
+    if(revocado)r='<span class="warn">401 Unauthorized</span> El consentimiento fue revocado: el token ya no vale.';
+    else if(vencido())r='<span class="warn">401 Unauthorized</span> El consentimiento venció el día '+plazo+'; Patricia tendría que autorizar de nuevo.';
+    else if(p==='PAGO')r='<span class="warn">403 Forbidden</span> Este consentimiento es solo de lectura; iniciar pagos necesita otro permiso y otra confirmación.';
+    else if(!perms.includes(p))r='<span class="warn">403 Forbidden</span> El token no incluye '+p+'. La pasarela no llega a consultar el core.';
+    else r='<span class="ok">200 OK</span> '+({ACCOUNTS_BALANCES_READ:'Cuenta de ahorro 21-0045871-3: saldo disponible (dato simulado) 1 250,00.',ACCOUNTS_TRANSACTIONS_READ:'Movimientos: compra en Supermercados La Plaza 86,40, arriendo 650,00, sueldo 1 450,00.',CREDIT_CARDS_ACCOUNTS_READ:'Tarjeta de crédito terminada en 4417, límite 3 000.'}[p]);
+    $('#bk08a-res').innerHTML='<span>GET '+(p==='PAGO'?'/pagos':'/datos')+'</span> '+r;
+  });
+  ini();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const P=[
+    {n:'Bolsillo Claro',k:'app de finanzas (AISP)',x:8,y:8,rol:['saldo']},
+    {n:'Agregador',k:'junta datos para otras apps (AISP)',x:286,y:8,rol:['saldo']},
+    {n:'Iniciador de pagos',k:'fintech (PISP)',x:8,y:246,rol:['pago']},
+    {n:'Banco Austral',k:'otro banco participante',x:286,y:246,rol:['saldo','pago']},
+    {n:'Hogar Ejemplo',k:'tienda, no está autorizada',x:286,y:127,rol:[],fuera:true},
+    {n:'Regulador',k:'autoriza y supervisa',x:8,y:127,rol:[],reg:true}
+  ];
+  const W=126,H=44,B={x:150,y:125,w:120,h:50};
+  let sel=0,res=null,drag=null,pos=P.map(p=>({x:p.x,y:p.y}));
+  const s=$('#bk08b-s');
+  $('#bk08b-quien').innerHTML=P.map((p,i)=>'<option value="'+i+'">'+p.n+' ('+p.k+')</option>').join('');
+  function draw(){
+    let h='';
+    if(res){const p=pos[sel];const x=p.x+W/2,y=p.y+H/2;h+='<line class="bk08b-f" x1="'+x+'" y1="'+y+'" x2="210" y2="150" style="stroke:var('+(res.ok?'--good':'--warm')+')"'+(res.ok?'':' stroke-dasharray="6 5"')+'/>';}
+    h+='<g class="bk08b-b"><rect x="'+B.x+'" y="'+B.y+'" width="'+B.w+'" height="'+B.h+'" rx="8"/><text x="210" y="146" text-anchor="middle">Banco Ejemplo</text><text x="210" y="163" text-anchor="middle" style="font-weight:400;font-size:11px">pasarela de APIs</text></g>';
+    P.forEach((p,i)=>{h+='<g class="bk08b-n'+(i===sel?' on':'')+'" data-i="'+i+'"><rect x="'+pos[i].x+'" y="'+pos[i].y+'" width="'+W+'" height="'+H+'" rx="8"/><text x="'+(pos[i].x+W/2)+'" y="'+(pos[i].y+27)+'" text-anchor="middle">'+p.n+'</text></g>';});
+    s.innerHTML=h;$('#bk08b-quien').value=sel;
+  }
+  function pedir(){
+    const p=P[sel],q=$('#bk08b-que').value,c=$('#bk08b-cert').value;
+    let ok=false,t;
+    if(p.reg)t='El regulador no consulta las cuentas de los clientes por esta API: autoriza a los participantes, lleva el directorio y supervisa con reportes e inspecciones.';
+    else if(p.fuera)t='Rechazado: Hogar Ejemplo no es un participante autorizado. Para cobrar así tendría que pasar por un iniciador de pagos.';
+    else if(c==='no')t='Rechazado en la conexión: sin certificado, el TLS mutuo no se establece y la pasarela ni siquiera lee la petición.';
+    else if(c==='rev')t='Rechazado: el directorio dice que ese participante ya no está autorizado, así que su certificado no sirve.';
+    else if(q==='otro')t='403: el token es del consentimiento de Patricia y no cubre cuentas de otro cliente. Si la API no verificara esto en cada llamada, sería el fallo de autorización a nivel de objeto.';
+    else if(!p.rol.includes(q))t='403: '+p.n+' está autorizado para otro papel. '+(q==='pago'?'Iniciar pagos es del PISP.':'Leer cuentas es del AISP.');
+    else{ok=true;t='200: la pasarela acepta. Exige dos cosas: el certificado de '+p.n+' (quién es el tercero) y el consentimiento vigente de Patricia para este dato'+(q==='pago'?', con su confirmación reforzada en el banco para ese pago':'')+'.';}
+    res={ok};
+    $('#bk08b-out').innerHTML='<span class="'+(ok?'ok':'warn')+'">'+(ok?'Permitido':'No permitido')+'</span><span>'+t+'</span>';
+    draw();
+  }
+  const pt=e=>{const r=s.getBoundingClientRect();return {x:(e.clientX-r.left)*420/r.width,y:(e.clientY-r.top)*300/r.height};};
+  s.addEventListener('pointerdown',e=>{const g=e.target.closest&&e.target.closest('.bk08b-n');if(!g)return;const i=Number(g.dataset.i),m=pt(e);sel=i;res=null;drag={i,dx:m.x-pos[i].x,dy:m.y-pos[i].y,mov:false};s.setPointerCapture&&e.pointerId!=null&&s.setPointerCapture(e.pointerId);$('#bk08b-out').innerHTML='';draw();});
+  s.addEventListener('pointermove',e=>{if(!drag)return;const m=pt(e);drag.mov=true;pos[drag.i]={x:Math.max(0,Math.min(420-W,m.x-drag.dx)),y:Math.max(0,Math.min(300-H,m.y-drag.dy))};draw();});
+  s.addEventListener('pointerup',()=>{if(!drag)return;const i=drag.i,cx=pos[i].x+W/2,cy=pos[i].y+H/2;const sobre=drag.mov&&Math.abs(cx-210)<80&&Math.abs(cy-150)<50;pos[i]={x:P[i].x,y:P[i].y};drag=null;if(sobre)pedir();else draw();});
+  $('#bk08b-quien').addEventListener('change',e=>{sel=Number(e.target.value);res=null;$('#bk08b-out').innerHTML='';draw();});
+  ['#bk08b-que','#bk08b-cert'].forEach(id=>$(id).addEventListener('change',()=>{res=null;$('#bk08b-out').innerHTML='';draw();}));
+  $('#bk08b-pedir').addEventListener('click',pedir);
+  draw();
+})();
+</script>
+</body>
+</html>

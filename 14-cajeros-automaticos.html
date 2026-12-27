@@ -1,0 +1,460 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Cajeros automáticos · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="cajeros-automaticos">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 14 DE 24</span><h1>Redes de cajeros automáticos</h1><p class="lede">Patricia retira 100 dólares en un cajero que no es de su banco y el aparato le entrega billetes que él mismo no decidió darle. Este capítulo abre el cajero, sigue la solicitud hasta su banco y de vuelta, y mira cómo se le mantiene con efectivo y a salvo.</p><p class="descargas"><a href="14-cajeros-automaticos.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Viernes 30 de abril de 2027, 19:00. Acaban de abonarle el sueldo a Patricia Rojas y necesita efectivo. Está frente a un cajero de <b>Banco Austral</b>, que no es su banco. Inserta su tarjeta de débito, marca el <b>PIN</b> (<i>Personal Identification Number</i>, número de identificación personal: su clave secreta), elige «retiro» y pide <b>100</b> dólares. La pantalla avisa que el dueño del cajero cobrará <b>2,50</b> por el servicio. Ella acepta. Salen los billetes, sale la tarjeta y sale un comprobante.</p><p>El cajero no sabe quién es Patricia, ni cuánto tiene, ni si la tarjeta es robada. Tampoco decidió entregar el dinero: <b>lo decidió Banco Ejemplo</b>, a kilómetros de ahí, en menos de dos segundos. Lo que hizo la máquina fue mostrar pantallas, recoger datos, mandarlos y obedecer la respuesta.</p></div></section>
+<section><h2>El cajero por dentro: computador, dispensador, casetes, lector de tarjeta, teclado cifrado (EPP), impresora y bóveda</h2><div class="prose"><p>Un <b>cajero automático</b> (<b>ATM</b>, <i>Automated Teller Machine</i>, máquina cajera automática) es un computador corriente, muchas veces con Windows, al que se le conectan periféricos muy especializados, casi todos dentro de una caja de acero.</p></div><div class="analogia"><b>Imagínalo así</b><p>Piensa en una máquina expendedora con un guardia dentro. La pantalla y los botones son la ventanilla; el guardia no toma decisiones propias: llama a la central, repite lo que le digan y entrega solo lo que le autoricen.</p></div><figure class="fig fig-arquitectura" id="14-diagrama-1"><div class="lienzo"><svg viewBox="0 0 640 470" role="img" aria-label="Un cajero automático en corte. Arriba, lo que toca el cliente: pantalla, lector de tarjeta, teclado cifrado EPP, impresora y boca de billetes. En el medio, el computador que coordina todo. Abajo, la bóveda de acero con el dispensador, tres casetes de billetes y el depósito de rechazo. La parte de arriba tiene una llave sencilla y la bóveda una de seguridad.">
+<defs><marker id="bk14-1-fis" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-fis)"/></marker><marker id="bk14-1-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="20" y="10" width="600" height="450" rx="14" class="caja" />
+<text x="320" y="32" class="t t-s t-m" text-anchor="middle">gabinete superior: se abre con una llave sencilla</text>
+<rect x="34" y="44" width="108" height="60" rx="8" class="c-apl" />
+<text x="88.0" y="70.5" class="t t-b" text-anchor="middle">pantalla</text>
+<text x="88.0" y="86.5" class="t t-s" text-anchor="middle">mensajes</text>
+<rect x="150" y="44" width="108" height="60" rx="8" class="c-apl" />
+<text x="204.0" y="70.5" class="t t-b" text-anchor="middle">lector</text>
+<text x="204.0" y="86.5" class="t t-s" text-anchor="middle">chip y banda</text>
+<rect x="266" y="44" width="108" height="60" rx="8" class="c-apl" />
+<text x="320.0" y="70.5" class="t t-b" text-anchor="middle">EPP</text>
+<text x="320.0" y="86.5" class="t t-s" text-anchor="middle">cifra el PIN</text>
+<rect x="382" y="44" width="108" height="60" rx="8" class="c-apl" />
+<text x="436.0" y="70.5" class="t t-b" text-anchor="middle">impresora</text>
+<text x="436.0" y="86.5" class="t t-s" text-anchor="middle">comprobante</text>
+<rect x="498" y="44" width="108" height="60" rx="8" class="c-apl" />
+<text x="552.0" y="70.5" class="t t-b" text-anchor="middle">boca</text>
+<text x="552.0" y="86.5" class="t t-s" text-anchor="middle">billetes</text>
+<rect x="150" y="140" width="340" height="56" rx="8" class="c-tra" />
+<text x="320.0" y="164.5" class="t t-b" text-anchor="middle">computador del cajero</text>
+<text x="320.0" y="180.5" class="t t-s" text-anchor="middle">sistema, aplicación y red</text>
+<line x1="88" y1="104" x2="200" y2="140" style="stroke:var(--muted);stroke-width:2"/>
+<line x1="204" y1="104" x2="260" y2="140" style="stroke:var(--muted);stroke-width:2"/>
+<line x1="320" y1="104" x2="320" y2="140" style="stroke:var(--muted);stroke-width:2"/>
+<line x1="436" y1="104" x2="380" y2="140" style="stroke:var(--muted);stroke-width:2"/>
+<line x1="552" y1="104" x2="440" y2="140" style="stroke:var(--muted);stroke-width:2"/>
+<rect x="510" y="148" width="100" height="40" rx="8" class="c-red" />
+<text x="560.0" y="172.5" class="t t-b" text-anchor="middle">módem / red</text>
+<line x1="490" y1="168" x2="510" y2="168" style="stroke:var(--c-red);stroke-width:2"/>
+<rect x="40" y="232" width="560" height="214" rx="12" class="d-sis" />
+<text x="54" y="250" class="t t-b" text-anchor="start">bóveda de acero: llave de seguridad</text>
+<text x="54" y="266" class="t t-s" text-anchor="start">y sensores</text>
+<rect x="160" y="266" width="320" height="44" rx="8" class="c-fis" />
+<text x="320.0" y="284.5" class="t t-b" text-anchor="middle">dispensador</text>
+<text x="320.0" y="300.5" class="t t-s" text-anchor="middle">cuenta y entrega los billetes</text>
+<rect x="64" y="340" width="118" height="80" rx="8" class="caja" />
+<text x="123.0" y="376.5" class="t t-b" text-anchor="middle">casete 1</text>
+<text x="123.0" y="392.5" class="t t-s" text-anchor="middle">de 20</text>
+<line x1="123" y1="340" x2="200" y2="312" style="stroke:var(--c-fis);stroke-width:2" marker-end="url(#bk14-1-fis)"/>
+<rect x="194" y="340" width="118" height="80" rx="8" class="caja" />
+<text x="253.0" y="376.5" class="t t-b" text-anchor="middle">casete 2</text>
+<text x="253.0" y="392.5" class="t t-s" text-anchor="middle">de 20</text>
+<line x1="253" y1="340" x2="280" y2="312" style="stroke:var(--c-fis);stroke-width:2" marker-end="url(#bk14-1-fis)"/>
+<rect x="324" y="340" width="118" height="80" rx="8" class="caja" />
+<text x="383.0" y="376.5" class="t t-b" text-anchor="middle">casete 3</text>
+<text x="383.0" y="392.5" class="t t-s" text-anchor="middle">de 50</text>
+<line x1="383" y1="340" x2="360" y2="312" style="stroke:var(--c-fis);stroke-width:2" marker-end="url(#bk14-1-fis)"/>
+<rect x="454" y="340" width="118" height="80" rx="8" class="caja" />
+<text x="513.0" y="376.5" class="t t-b" text-anchor="middle">rechazo</text>
+<text x="513.0" y="392.5" class="t t-s" text-anchor="middle">dudosos</text>
+<line x1="513" y1="340" x2="440" y2="312" style="stroke:var(--c-fis);stroke-width:2" marker-end="url(#bk14-1-fis)"/>
+<line x1="320" y1="196" x2="320" y2="266" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-1-tra)"/>
+<text x="330" y="220" class="t t-s" text-anchor="start">órdenes de entrega</text>
+</svg></div><figcaption><b>El cajero por dentro.</b> Arriba, lo que toca el cliente: la pantalla, el teclado, el lector de tarjeta, la impresora de comprobantes y la boca por donde salen los billetes. En el medio, el computador que coordina todo. Abajo, detrás de acero, la bóveda con el dispensador y los casetes de billetes. La parte de arriba se abre con una llave sencilla; la bóveda exige la de seguridad.</figcaption></figure><div class="prose"><ul><li><b>Computador</b>: corre el sistema operativo y la aplicación del cajero. Es una computadora, con su disco, su red y sus puertos, y hay que protegerla como tal.</li><li><b>Lector de tarjeta</b>: lee la banda y el chip. Algunos la tragan entera (motorizado); otros piden meterla y sacarla (de inserción). Los más nuevos también leen por proximidad.</li><li><b>Teclado cifrado</b> o <b>EPP</b> (<i>Encrypting PIN Pad</i>, teclado cifrador del PIN): un módulo blindado que convierte el PIN en un bloque cifrado <b>dentro del propio teclado</b>. Si alguien intenta abrirlo, borra sus claves. El computador del cajero nunca ve el PIN en claro.</li><li><b>Dispensador y casetes</b>: los <b>casetes</b> son cajones, uno por denominación, que un mecanismo vacía billete a billete. Hay además un depósito de rechazo (<i>reject bin</i>) para los billetes dudosos o que no se entregaron. Muchos cajeros reciben depósitos y reciclan los billetes.</li><li><b>Impresora</b> y, a veces, lector de código <b>QR</b> (<i>Quick Response</i>, respuesta rápida: el cuadrado de puntos que lee una cámara) o cámara.</li><li><b>Bóveda</b> (<i>safe</i>): la caja fuerte donde viven el dispensador y el efectivo, con sensores de puerta, vibración y temperatura.</li></ul></div></section>
+<section><h2>CEN/XFS: la capa estándar que permite que el software hable con el <i>hardware</i> de cualquier fabricante</h2><div class="prose"><p>Si cada fabricante hablara con su impresora y su dispensador a su manera, el banco tendría que escribir una aplicación distinta por marca. Para evitarlo está <b>CEN/XFS</b> (<i>eXtensions for Financial Services</i>, extensiones para servicios financieros), una especificación del <b>CEN</b> (<i>Comité Européen de Normalisation</i>, Comité Europeo de Normalización), publicada como acuerdos de taller, los <b>CWA</b> (<i>CEN Workshop Agreement</i>); la generación 3.x es el CWA 16926.</p><p>La idea es la de los controladores de una impresora de oficina. La aplicación pide «dispensa dos billetes del casete 1» a un <b>gestor XFS</b> (<i>XFS Manager</i>) y este pasa la orden al <b>proveedor de servicios</b> (<i>service provider</i>), el programa del fabricante que sabe mover sus motores.</p></div><figure class="fig fig-capas" id="14-diagrama-2"><div class="lienzo"><svg viewBox="0 0 560 390" role="img" aria-label="Las capas de CEN/XFS de arriba abajo: la aplicación del banco, el gestor XFS, los proveedores de servicios de cada fabricante y los aparatos físicos: lector, teclado de PIN, dispensador e impresora.">
+<defs><marker id="bk14-2-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk14-2-red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-red)"/></marker><marker id="bk14-2-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="40" y="12" width="480" height="54" rx="8" class="c-apl" />
+<text x="280.0" y="35.5" class="t t-b" text-anchor="middle">aplicación del banco</text>
+<text x="280.0" y="51.5" class="t t-s" text-anchor="middle">pide «dispensa dos billetes»</text>
+<rect x="40" y="100" width="480" height="54" rx="8" class="c-tra" />
+<text x="280.0" y="123.5" class="t t-b" text-anchor="middle">gestor XFS</text>
+<text x="280.0" y="139.5" class="t t-s" text-anchor="middle">interfaz común: la misma para cualquier marca</text>
+<rect x="40" y="188" width="114" height="66" rx="8" class="c-red" />
+<text x="97.0" y="217.5" class="t t-b" text-anchor="middle">proveedor</text>
+<text x="97.0" y="233.5" class="t t-s" text-anchor="middle">de lector</text>
+<rect x="40" y="300" width="114" height="52" rx="8" class="c-fis" />
+<text x="97.0" y="330.5" class="t t-b" text-anchor="middle">lector</text>
+<line x1="97" y1="154" x2="97" y2="188" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-2-tra)"/>
+<line x1="97" y1="254" x2="97" y2="300" style="stroke:var(--c-red);stroke-width:2" marker-end="url(#bk14-2-red)"/>
+<rect x="162" y="188" width="114" height="66" rx="8" class="c-red" />
+<text x="219.0" y="217.5" class="t t-b" text-anchor="middle">proveedor</text>
+<text x="219.0" y="233.5" class="t t-s" text-anchor="middle">de EPP</text>
+<rect x="162" y="300" width="114" height="52" rx="8" class="c-fis" />
+<text x="219.0" y="330.5" class="t t-b" text-anchor="middle">EPP</text>
+<line x1="219" y1="154" x2="219" y2="188" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-2-tra)"/>
+<line x1="219" y1="254" x2="219" y2="300" style="stroke:var(--c-red);stroke-width:2" marker-end="url(#bk14-2-red)"/>
+<rect x="284" y="188" width="114" height="66" rx="8" class="c-red" />
+<text x="341.0" y="217.5" class="t t-b" text-anchor="middle">proveedor</text>
+<text x="341.0" y="233.5" class="t t-s" text-anchor="middle">de dispensador</text>
+<rect x="284" y="300" width="114" height="52" rx="8" class="c-fis" />
+<text x="341.0" y="330.5" class="t t-b" text-anchor="middle">dispensador</text>
+<line x1="341" y1="154" x2="341" y2="188" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-2-tra)"/>
+<line x1="341" y1="254" x2="341" y2="300" style="stroke:var(--c-red);stroke-width:2" marker-end="url(#bk14-2-red)"/>
+<rect x="406" y="188" width="114" height="66" rx="8" class="c-red" />
+<text x="463.0" y="217.5" class="t t-b" text-anchor="middle">proveedor</text>
+<text x="463.0" y="233.5" class="t t-s" text-anchor="middle">de impresora</text>
+<rect x="406" y="300" width="114" height="52" rx="8" class="c-fis" />
+<text x="463.0" y="330.5" class="t t-b" text-anchor="middle">impresora</text>
+<line x1="463" y1="154" x2="463" y2="188" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-2-tra)"/>
+<line x1="463" y1="254" x2="463" y2="300" style="stroke:var(--c-red);stroke-width:2" marker-end="url(#bk14-2-red)"/>
+<line x1="280" y1="66" x2="280" y2="100" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk14-2-apl)"/>
+<text x="280" y="378" class="t t-s t-m" text-anchor="middle">solo cambia la capa del fabricante</text>
+</svg></div><figcaption><b>Las capas de XFS.</b> De arriba abajo: la aplicación del banco, el gestor XFS, los proveedores de servicios de cada fabricante y los aparatos físicos. La aplicación habla el mismo lenguaje con cualquier marca; solo cambia la capa de abajo.</figcaption></figure><div class="prose"><p>La generación nueva, <b>XFS4IoT</b> (CWA 17852), cambia la forma de hablar: los aparatos se ofrecen como servicios a los que se llega con mensajes sobre <b>WebSocket</b> (un canal de comunicación permanente sobre la web), sin atarse a Windows.</p><p>XFS también explica un riesgo. Es la capa que ordena «entrega billetes», así que un programa malicioso que logre hablarle puede saltarse al banco por completo. Volvemos a eso más abajo.</p></div></section>
+<section><h2>Cajeros «tontos» manejados desde el centro: los protocolos NDC y DDC, estados, pantallas y mensajes de transacción</h2><div class="prose"><p>Muchísimos cajeros del mundo funcionan como terminales «tontas»: su aplicación no sabe cuánto es un retiro ni qué pregunta hacer. Un sistema central les descarga, por la red, las <b>pantallas</b> y las <b>tablas de estados</b> que definen la conversación. Así, para cambiar el menú o añadir una campaña, no hace falta visitar ninguna máquina.</p><p>Los dos protocolos clásicos son <b>NDC</b> (<i>NCR Direct Connect</i>, conexión directa de NCR) y <b>DDC</b> (<i>Diebold Direct Connect</i>, el equivalente de Diebold). Hoy otros fabricantes y bancos hablan uno de los dos por compatibilidad.</p><p>Un <b>estado</b> (<i>state</i>) es un paso con un tipo, identificado por una letra. En cada uno la máquina muestra una pantalla, espera una acción del cliente y salta al siguiente estado según lo que haga. Los tipos clásicos incluyen:</p><ul><li><b>A, lectura de tarjeta</b> (<i>card read</i>): lee las pistas y guarda los datos en una memoria temporal.</li><li><b>B, ingreso de PIN</b> (<i>PIN entry</i>): el PIN entra por el EPP y sale cifrado.</li><li><b>E, selección de opción</b> (<b>FDK</b>, <i>Function Display Keys</i>: las teclas de función junto a la pantalla): retiro, consulta, depósito.</li><li><b>F, ingreso de monto</b> (<i>amount entry</i>).</li><li><b>I, solicitud de transacción</b> (<i>transaction request</i>): manda el mensaje al centro y espera la respuesta.</li><li><b>J, cierre</b> (<i>close</i>): devuelve la tarjeta e imprime.</li></ul></div><figure class="fig fig-flujo" id="14-diagrama-3"><div class="lienzo"><svg viewBox="0 0 620 520" role="img" aria-label="Flujo de estados de un retiro: A lectura de tarjeta, B ingreso de PIN, E selección de retiro, F ingreso de monto, I solicitud al centro y J cierre. En I el cajero envía el mensaje y espera; la respuesta puede ser aprobada, con los billetes a entregar, o rechazada.">
+<defs><marker id="bk14-3-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk14-3-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk14-3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="120" y="16" width="220" height="46" rx="8" class="c-apl" />
+<text x="230.0" y="43.5" class="t t-b" text-anchor="middle">lectura de tarjeta</text>
+<rect x="76" y="16" width="40" height="46" rx="8" class="caja" />
+<text x="96" y="46" class="t t-b" text-anchor="middle" style="font-size:18px">A</text>
+<rect x="120" y="90" width="220" height="46" rx="8" class="c-apl" />
+<text x="230.0" y="117.5" class="t t-b" text-anchor="middle">ingreso de PIN</text>
+<rect x="76" y="90" width="40" height="46" rx="8" class="caja" />
+<text x="96" y="120" class="t t-b" text-anchor="middle" style="font-size:18px">B</text>
+<rect x="120" y="164" width="220" height="46" rx="8" class="c-apl" />
+<text x="230.0" y="191.5" class="t t-b" text-anchor="middle">elegir retiro</text>
+<rect x="76" y="164" width="40" height="46" rx="8" class="caja" />
+<text x="96" y="194" class="t t-b" text-anchor="middle" style="font-size:18px">E</text>
+<rect x="120" y="238" width="220" height="46" rx="8" class="c-apl" />
+<text x="230.0" y="265.5" class="t t-b" text-anchor="middle">ingresar monto</text>
+<rect x="76" y="238" width="40" height="46" rx="8" class="caja" />
+<text x="96" y="268" class="t t-b" text-anchor="middle" style="font-size:18px">F</text>
+<rect x="120" y="312" width="220" height="46" rx="8" class="c-tra" />
+<text x="230.0" y="339.5" class="t t-b" text-anchor="middle">solicitud de transacción</text>
+<rect x="76" y="312" width="40" height="46" rx="8" class="caja" />
+<text x="96" y="342" class="t t-b" text-anchor="middle" style="font-size:18px">I</text>
+<rect x="120" y="440" width="220" height="46" rx="8" class="c-apl" />
+<text x="230.0" y="467.5" class="t t-b" text-anchor="middle">cierre</text>
+<rect x="76" y="440" width="40" height="46" rx="8" class="caja" />
+<text x="96" y="470" class="t t-b" text-anchor="middle" style="font-size:18px">J</text>
+<line x1="230" y1="62" x2="230" y2="90" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk14-3-apl)"/>
+<line x1="230" y1="136" x2="230" y2="164" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk14-3-apl)"/>
+<line x1="230" y1="210" x2="230" y2="238" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk14-3-apl)"/>
+<line x1="230" y1="284" x2="230" y2="312" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk14-3-apl)"/>
+<rect x="440" y="312" width="160" height="46" rx="8" class="c-red" />
+<text x="520.0" y="339.5" class="t t-b" text-anchor="middle">centro (switch)</text>
+<line x1="340" y1="325" x2="440" y2="325" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-3-tra)"/>
+<text x="390" y="316" class="t t-s" text-anchor="middle">pide</text>
+<line x1="440" y1="348" x2="340" y2="348" style="stroke:var(--c-enl);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk14-3-enl)"/>
+<text x="390" y="368" class="t t-s" text-anchor="middle">orden</text>
+<line x1="230" y1="358" x2="230" y2="440" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk14-3-apl)"/>
+<text x="245" y="392" class="t t-s" text-anchor="start">aprobada: dispensa</text>
+<text x="245" y="410" class="t t-s" text-anchor="start">rechazada: muestra el motivo</text>
+<text x="245" y="428" class="t t-s" text-anchor="start">atasco: avisa y se reversa</text>
+<text x="310" y="510" class="t t-s t-m" text-anchor="middle">la tarjeta se devuelve y se imprime</text>
+</svg></div><figcaption><b>Los estados de un retiro.</b> Una columna de estados con su letra, de la lectura de la tarjeta al cierre. En el estado I el cajero envía la solicitud al centro y queda esperando. La respuesta trae qué hacer: aprobado, con las instrucciones de cuántos billetes de cada casete, o rechazado, con la pantalla que mostrar.</figcaption></figure><div class="prose"><p>La respuesta del centro, la <b>orden de respuesta</b> (<i>transaction reply command</i>), no es solo un «sí»: dice qué pantalla mostrar, cuántos billetes sacar de cada casete, qué imprimir y si devolver o retener la tarjeta. Si el cajero no logra dispensar (un billete atascado), informa al centro, que reversa la operación. También envía <b>mensajes no solicitados</b> (<i>unsolicited status</i>): «casete 2 casi vacío», «impresora sin papel», «puerta de la bóveda abierta».</p><p>Entre el centro y el banco, el retiro suele convertirse en un mensaje ISO 8583 (ver <a href="13-iso-8583.html">ISO 8583</a>): el cajero habla NDC, y el <b>switch</b> que lo atiende traduce.</p><p>Pruébalo. El laboratorio imita un cajero manejado desde el centro, con sus estados, sus pantallas y los mensajes que salen (simplificados a fines didácticos).</p></div><div class="lab" id="14-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Cajero simulado</h3></div><p class="hint">Es un cajero del propio Banco Ejemplo (un retiro on-us). Inserta la tarjeta, teclea un PIN de cuatro dígitos, elige retiro y monto. A la derecha verás el estado en que está el cajero, el mensaje que sale hacia el centro y la orden que vuelve. Prueba con un PIN equivocado, con un monto mayor que el saldo y con un atasco de billetes.</p><style>
+[id="14-lab-1"] .bk14a-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}
+[id="14-lab-1"] .bk14a-pant{background:var(--ink);color:var(--card);border-radius:10px;padding:18px;min-height:150px;display:grid;gap:10px;align-content:center;text-align:center;font:600 1.05rem var(--f-mono)}
+[id="14-lab-1"] .bk14a-pant small{font-size:.8rem;opacity:.8}
+[id="14-lab-1"] .bk14a-est{display:flex;flex-wrap:wrap;gap:5px}
+[id="14-lab-1"] .bk14a-est span{font:700 .85rem var(--f-mono);border:1px solid var(--line);border-radius:6px;padding:4px 9px;color:var(--muted)}
+[id="14-lab-1"] .bk14a-est span.on{background:var(--accent);border-color:var(--accent);color:var(--card)}
+[id="14-lab-1"] .bk14a-log{max-height:260px;overflow:auto;font:500 .8rem var(--f-mono);background:var(--paper);border-radius:8px;padding:10px;display:grid;gap:6px;align-content:start}
+[id="14-lab-1"] .bk14a-log .up{color:var(--c-apl)}
+[id="14-lab-1"] .bk14a-log .dn{color:var(--c-enl)}
+</style>
+<div class="ctl"><label for="bk14a-saldo">Saldo disponible de la cuenta (supuesto)</label><output id="bk14a-saldov"></output><input type="range" id="bk14a-saldo" min="0" max="1450" step="10" value="300"></div>
+<div class="ctl"><label for="bk14a-atasco">Falla en el dispensador</label><select id="bk14a-atasco"><option value="no">Ninguna</option><option value="si">Atasco de billetes al entregar</option></select></div>
+<div class="bk14a-est" id="bk14a-est"></div>
+<div class="bk14a-g">
+<div><div class="readout texto"><div class="bk14a-pant" id="bk14a-pant" aria-live="polite"></div></div><div class="btns" id="bk14a-btns"></div></div>
+<div><div class="readout texto"><div class="bk14a-log" id="bk14a-log" aria-live="polite"></div></div></div>
+</div>
+<div class="btns"><button type="button" id="bk14a-rei">Volver al inicio</button></div></div></section>
+<section><h2>El <i>switch</i> de cajeros: recibe la solicitud, decide si es on-us o de otro banco y la enruta</h2><div class="prose"><p>El <b>switch de cajeros</b> (<i>ATM switch</i>) es el programa que recibe las solicitudes de todos los cajeros de un banco. Mira los primeros dígitos de la tarjeta, el <b>BIN</b> (<i>Bank Identification Number</i>, número de identificación del banco), en una tabla y decide:</p><ul><li><b>on-us</b> (de la casa): la tarjeta es de ese mismo banco. La solicitud no sale a la red interbancaria: va a quien procesa sus tarjetas (en Banco Ejemplo, <b>Procesadora Ejemplo</b>), pasa por el control de fraude y llega al <i>core</i>, el sistema central donde están las cuentas.</li><li><b>not-on-us</b> (de otro): la tarjeta es de otro banco. La manda a la red interbancaria, que la entrega al emisor.</li></ul></div><div class="lab" id="14-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Retiro en otro banco</h3></div><p class="hint">Elige en qué cajero retira Patricia 100 y cuánto le paga su banco al dueño del cajero por atenderla (la tarifa de intercambio, un valor supuesto). Antes de pulsar «Seguir el camino», decide: ¿por cuántos sistemas pasa la solicitud en cada caso? Al final verás quién cobra la comisión y cuánto sale de su cuenta.</p><style>
+[id="14-lab-2"] svg{width:100%;max-width:460px;margin:0 auto;height:auto;display:block;background:var(--card);border-radius:8px;font-family:var(--f-display)}
+[id="14-lab-2"] .bk14b-n rect{fill:var(--paper);stroke:var(--line);stroke-width:1.5}
+[id="14-lab-2"] .bk14b-n.on rect{fill:var(--accent);stroke:var(--accent)}
+[id="14-lab-2"] .bk14b-n text{fill:var(--muted);font-size:14px;font-weight:600}
+[id="14-lab-2"] .bk14b-n.on text{fill:var(--card)}
+</style>
+<div class="ctl"><label for="bk14b-atm">¿En qué cajero retira Patricia 100?</label><select id="bk14b-atm"><option value="propio">Uno de Banco Ejemplo (su banco)</option><option value="austral" selected>Uno de Banco Austral</option></select></div>
+<div class="ctl"><label for="bk14b-int">Intercambio que paga el emisor al dueño del cajero (supuesto)</label><output id="bk14b-intv"></output><input type="range" id="bk14b-int" min="0" max="1.5" step="0.1" value="0.6"></div>
+<div class="btns"><button type="button" id="bk14b-go" class="primary">Seguir el camino ▶</button></div>
+<svg id="bk14b-svg" viewBox="0 0 440 348" role="img" aria-label="Sistemas por los que pasa la solicitud de retiro"></svg>
+<div class="readout texto" id="bk14b-out" aria-live="polite"></div></div><div class="prose"><p>El cajero de Banco Austral atiende a Patricia así: su switch ve el BIN <code>455501</code>, sabe que no es suyo y lo manda a <b>Red Enlace</b>, que sabe que ese BIN es de Banco Ejemplo y entrega la solicitud a <b>Procesadora Ejemplo</b>, la empresa que procesa sus tarjetas. Allí se comprueban el PIN y los límites diarios; después la operación pasa por el control de fraude y llega al <i>core</i> de Banco Ejemplo, que comprueba el saldo. La respuesta vuelve por el mismo camino.</p><p>Si la tarjeta fuera de Banco Austral, el viaje terminaría en el primer paso. El switch tiene además que hacer lo que cualquier switch: cronometrar la respuesta, mandar el reverso si no llega y llevar el registro. Cómo se enruta en general está en <a href="17-redes-bancarias-y-switches.html">Redes bancarias y switches</a>.</p></div></section>
+<section><h2>Redes interbancarias de cajeros: retirar en el cajero de otro banco y la comisión de interconexión</h2><div class="prose"><p>Una <b>red interbancaria de cajeros</b> (<i>interbank ATM network</i>) permite que la tarjeta de un banco funcione en el cajero de otro. Sin ella, cada banco tendría que ponerle cajeros a sus clientes en cada esquina. En el curso esa red es Red Enlace. En el mundo real hay redes locales y redes internacionales, como Plus (de Visa) o Cirrus (de Mastercard), que cumplen la misma función entre países.</p><p>Hay dos cobros que no hay que confundir:</p><ul><li>La <b>comisión de interconexión</b> o <b>tarifa de intercambio</b> (<i>interchange fee</i>): el banco emisor le paga al dueño del cajero por usar su máquina y su efectivo. El cliente no la ve.</li><li>El <b>recargo</b> del dueño (<i>surcharge</i>): lo que el dueño del cajero le cobra al cliente. En el caso, <b>2,50</b>, que Patricia aceptó en la pantalla. La cuenta queda con 102,50 menos: 100 en efectivo y 2,50 de comisión.</li></ul><p>Además, su propio banco podría cobrarle una comisión por retirar fuera de su red, o no. Eso lo fija cada banco, y en muchos países está regulado y debe mostrarse antes de aceptar.</p></div><figure class="fig fig-flujo" id="14-diagrama-4"><div class="lienzo"><svg viewBox="0 0 740 360" role="img" aria-label="Retiro en otro banco. Arriba el mensaje viaja del cajero de Banco Austral a su switch, a Red Enlace, a Procesadora Ejemplo y a Banco Ejemplo (fraude y core), y vuelve. Abajo el dinero: Patricia paga 2,50 de recargo al dueño del cajero, el emisor paga una tarifa de intercambio a Banco Austral y después Banco Ejemplo le paga a Banco Austral los 102,50.">
+<defs><marker id="bk14-4-apl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-apl)"/></marker><marker id="bk14-4-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk14-4-good" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--good)"/></marker><marker id="bk14-4-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker><marker id="bk14-4-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="10" y="40" width="124" height="56" rx="8" class="c-fis" />
+<text x="72" y="64.5" class="t t-b" text-anchor="middle">Cajero</text>
+<text x="72" y="80.5" class="t t-s" text-anchor="middle">Banco Austral</text>
+<line x1="134" y1="56" x2="159" y2="56" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk14-4-apl)"/>
+<line x1="159" y1="82" x2="134" y2="82" style="stroke:var(--c-enl);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk14-4-enl)"/>
+<rect x="159" y="40" width="124" height="56" rx="8" class="c-tra" />
+<text x="221" y="64.5" class="t t-b" text-anchor="middle">Switch</text>
+<text x="221" y="80.5" class="t t-s" text-anchor="middle">de Austral</text>
+<line x1="283" y1="56" x2="308" y2="56" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk14-4-apl)"/>
+<line x1="308" y1="82" x2="283" y2="82" style="stroke:var(--c-enl);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk14-4-enl)"/>
+<rect x="308" y="40" width="124" height="56" rx="8" class="c-red" />
+<text x="370" y="64.5" class="t t-b" text-anchor="middle">Red Enlace</text>
+<text x="370" y="80.5" class="t t-s" text-anchor="middle">interbancaria</text>
+<line x1="432" y1="56" x2="457" y2="56" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk14-4-apl)"/>
+<line x1="457" y1="82" x2="432" y2="82" style="stroke:var(--c-enl);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk14-4-enl)"/>
+<rect x="457" y="40" width="124" height="56" rx="8" class="c-tra" />
+<text x="519" y="64.5" class="t t-b" text-anchor="middle">Procesadora</text>
+<text x="519" y="80.5" class="t t-s" text-anchor="middle">Ejemplo</text>
+<line x1="581" y1="56" x2="606" y2="56" style="stroke:var(--c-apl);stroke-width:2" marker-end="url(#bk14-4-apl)"/>
+<line x1="606" y1="82" x2="581" y2="82" style="stroke:var(--c-enl);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk14-4-enl)"/>
+<rect x="606" y="40" width="124" height="56" rx="8" class="c-enl" />
+<text x="668" y="64.5" class="t t-b" text-anchor="middle">Banco Ejemplo</text>
+<text x="668" y="80.5" class="t t-s" text-anchor="middle">fraude y core</text>
+<text x="370" y="26" class="t t-b" text-anchor="middle">solicitud  →        ←  respuesta</text>
+<rect x="20" y="130" width="700" height="210" rx="8" class="caja" />
+<text x="370" y="152" class="t t-b" text-anchor="middle">el dinero</text>
+<rect x="40" y="175" width="150" height="56" rx="8" class="d-casa" />
+<text x="115.0" y="199.5" class="t t-b" text-anchor="middle">Patricia</text>
+<text x="115.0" y="215.5" class="t t-s" text-anchor="middle">recibe 100</text>
+<rect x="300" y="175" width="160" height="56" rx="8" class="c-fis" />
+<text x="380.0" y="199.5" class="t t-b" text-anchor="middle">Banco Austral</text>
+<text x="380.0" y="215.5" class="t t-s" text-anchor="middle">dueño del cajero</text>
+<rect x="560" y="175" width="150" height="56" rx="8" class="c-enl" />
+<text x="635.0" y="199.5" class="t t-b" text-anchor="middle">Banco Ejemplo</text>
+<text x="635.0" y="215.5" class="t t-s" text-anchor="middle">su cuenta</text>
+<line x1="190" y1="190" x2="300" y2="190" style="stroke:var(--warm);stroke-width:2" marker-end="url(#bk14-4-warm)"/>
+<text x="245" y="182" class="t t-s" text-anchor="middle">recargo 2,50</text>
+<line x1="560" y1="190" x2="460" y2="190" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-4-tra)"/>
+<text x="510" y="182" class="t t-s" text-anchor="middle">intercambio</text>
+<line x1="460" y1="218" x2="560" y2="218" style="stroke:var(--good);stroke-width:2;stroke-dasharray:6 4" marker-end="url(#bk14-4-good)"/>
+<text x="510" y="238" class="t t-s" text-anchor="middle">liquidan 102,50</text>
+<line x1="560" y1="270" x2="190" y2="270" style="stroke:var(--muted);stroke-width:2;stroke-dasharray:6 4"/>
+<text x="370" y="294" class="t t-b" text-anchor="middle">de su cuenta sale 102,50 = 100 + 2,50</text>
+<text x="370" y="318" class="t t-s t-m" text-anchor="middle">el intercambio lo pagan entre bancos: Patricia no lo ve</text>
+</svg></div><figcaption><b>Retirar en el cajero de otro banco.</b> El camino va del cajero de Banco Austral a su switch, a Red Enlace, a Procesadora Ejemplo y a Banco Ejemplo (control de fraude y <i>core</i>), y la respuesta vuelve. Debajo, el dinero: Patricia paga 2,50 al dueño del cajero y el emisor paga una tarifa de intercambio a Banco Austral. El efectivo sale de los casetes de Austral; Banco Ejemplo debita 102,50 a Patricia y después le paga 102,50 a Banco Austral, más el intercambio.</figcaption></figure></section>
+<section><h2>Gestión del efectivo: pronóstico de demanda, carga de casetes, transporte de valores y cuadre</h2><div class="prose"><p>El cajero es, además de un computador, un almacén de billetes. Y el efectivo parado cuesta: cada dólar en un casete es un dólar que el banco no presta ni invierte. El dilema es tan viejo como los inventarios:</p><ul><li><b>Poco efectivo</b>: el cajero se queda sin billetes (<i>cash-out</i>), los clientes se van y se gasta una visita urgente.</li><li><b>Mucho efectivo</b>: dinero inmovilizado, más riesgo en caso de robo y costo de financiarlo.</li></ul><p>Los bancos hacen un <b>pronóstico de demanda</b> (<i>cash forecasting</i>): cuánto se retirará mañana y la próxima semana en cada máquina, según el día de la semana, las quincenas, los feriados, los eventos de la zona y el historial. Con él programan las cargas, que hace una empresa de <b>transporte de valores</b> (<i>cash-in-transit</i>, CIT): llega, abre la bóveda, cambia casetes completos y se lleva los retirados.</p><p>Después viene el <b>cuadre</b> (<i>balancing</i> o <i>reconciliation</i>): lo cargado, menos lo dispensado según el registro, debe ser lo que queda en los casetes, incluyendo el de rechazo. Si no cuadra, hay un faltante o sobrante que investigar: un error de carga, un billete doble, un fraude.</p></div><figure class="fig fig-flujo" id="14-diagrama-5"><div class="lienzo"><svg viewBox="0 0 600 400" role="img" aria-label="El ciclo del efectivo de un cajero en seis pasos en círculo: pronóstico de demanda, pedido de efectivo, carga por transporte de valores, retiros durante varios días, recogida de casetes y cuadre, que alimenta el siguiente pronóstico.">
+<defs><marker id="bk14-5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="210" y="14" width="180" height="54" rx="8" class="c-enl" />
+<text x="300.0" y="37.5" class="t t-b" text-anchor="middle">1 · pronóstico</text>
+<text x="300.0" y="53.5" class="t t-s" text-anchor="middle">cuánto saldrá</text>
+<rect x="410" y="100" width="180" height="54" rx="8" class="caja" />
+<text x="500.0" y="123.5" class="t t-b" text-anchor="middle">2 · pedido</text>
+<text x="500.0" y="139.5" class="t t-s" text-anchor="middle">a la bóveda</text>
+<rect x="410" y="250" width="180" height="54" rx="8" class="caja" />
+<text x="500.0" y="273.5" class="t t-b" text-anchor="middle">3 · carga</text>
+<text x="500.0" y="289.5" class="t t-s" text-anchor="middle">transporte de valores</text>
+<rect x="210" y="330" width="180" height="54" rx="8" class="caja" />
+<text x="300.0" y="353.5" class="t t-b" text-anchor="middle">4 · retiros</text>
+<text x="300.0" y="369.5" class="t t-s" text-anchor="middle">varios días</text>
+<rect x="10" y="250" width="180" height="54" rx="8" class="caja" />
+<text x="100.0" y="273.5" class="t t-b" text-anchor="middle">5 · recogida</text>
+<text x="100.0" y="289.5" class="t t-s" text-anchor="middle">casetes usados</text>
+<rect x="10" y="100" width="180" height="54" rx="8" class="caja" />
+<text x="100.0" y="123.5" class="t t-b" text-anchor="middle">6 · cuadre</text>
+<text x="100.0" y="139.5" class="t t-s" text-anchor="middle">cargado − dispensado</text>
+<line x1="390" y1="40" x2="490" y2="100" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-5-tra)"/>
+<line x1="490" y1="154" x2="490" y2="250" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-5-tra)"/>
+<line x1="490" y1="304" x2="390" y2="357" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-5-tra)"/>
+<line x1="210" y1="357" x2="110" y2="304" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-5-tra)"/>
+<line x1="100" y1="250" x2="100" y2="154" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-5-tra)"/>
+<line x1="110" y1="100" x2="210" y2="40" style="stroke:var(--c-tra);stroke-width:2" marker-end="url(#bk14-5-tra)"/>
+<text x="300" y="190" class="t t-s t-m" text-anchor="middle">sobrante y</text>
+<text x="300" y="208" class="t t-s t-m" text-anchor="middle">faltante se investigan</text>
+</svg></div><figcaption><b>El ciclo del efectivo.</b> Pronóstico, pedido al banco central o a la bóveda, carga por el transporte de valores, retiros durante varios días, retiro de casetes, conteo y cuadre. Lo que sobra vuelve a la bóveda y alimenta el siguiente pronóstico.</figcaption></figure><div class="lab" id="14-lab-3"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Carga del cajero</h3></div><p class="hint">Ajusta el pronóstico de retiros diarios, cada cuántos días se carga y cuánto margen se deja. Mira 90 días: cuántos se queda sin efectivo, cuánto dinero queda inmovilizado en promedio y cuánto cuestan las visitas. Antes de moverlo, apuesta: ¿qué baja más los días sin efectivo, cargar más seguido o dejar más margen?</p><style>
+[id="14-lab-3"] canvas{width:100%;display:block;background:var(--card);border-radius:8px}
+</style>
+<div class="ctl"><label for="bk14c-pro">Pronóstico de retiros por día</label><output id="bk14c-prov"></output><input type="range" id="bk14c-pro" min="4000" max="15000" step="500" value="9000"></div>
+<div class="ctl"><label for="bk14c-cad">Se carga cada</label><output id="bk14c-cadv"></output><input type="range" id="bk14c-cad" min="1" max="10" step="1" value="5"></div>
+<div class="ctl"><label for="bk14c-mar">Margen sobre el pronóstico</label><output id="bk14c-marv"></output><input type="range" id="bk14c-mar" min="0" max="60" step="5" value="0"></div>
+<canvas id="bk14c-c" aria-label="Efectivo que queda en el cajero durante 90 días"></canvas>
+<div class="readout texto" id="bk14c-out" aria-live="polite"></div>
+<div class="legend"><span><i style="background:var(--accent)"></i>efectivo al final del día</span><span><i style="background:var(--warm)"></i>día sin efectivo suficiente</span></div></div><div class="practica"><div class="practica-title"><span class="tag">En la terminal</span><h3>Pronostica los retiros de un cajero</h3></div><p>Con Python (sin instalar nada más) vas a comparar dos pronósticos sobre ocho semanas de retiros simulados: el promedio general y el promedio de cada día de la semana. Guarda esto como <code>pronostico.py</code>:</p><div class="code-copia code-lineas"><pre tabindex="0"><code><span class="ln">import random</span>
+<span class="ln">random.seed(7)</span>
+<span class="ln">dias = ["lun", "mar", "mié", "jue", "vie", "sáb", "dom"]</span>
+<span class="ln">peso = [0.9, 0.8, 0.85, 0.95, 1.5, 1.3, 0.7]</span>
+<span class="ln">demanda = [9000 * peso[d % 7] * random.uniform(0.9, 1.1) for d in range(56)]</span>
+<span class="ln">pasado, prueba = demanda[:49], demanda[49:]</span>
+<span class="ln">general = sum(pasado) / len(pasado)</span>
+<span class="ln">print("día    real  promedio  por día")</span>
+<span class="ln">err1 = err2 = 0</span>
+<span class="ln">for d, real in enumerate(prueba):</span>
+<span class="ln">    por_dia = sum(pasado[d::7]) / 7</span>
+<span class="ln">    err1 += abs(real - general)</span>
+<span class="ln">    err2 += abs(real - por_dia)</span>
+<span class="ln">    print(f"{dias[d]:4} {real:7.0f} {general:9.0f} {por_dia:8.0f}")</span>
+<span class="ln">print(f"error medio: general {err1/7:.0f}, por día {err2/7:.0f}")</span></code></pre><button type="button" class="copiar copiar-todo">Copiar</button></div><p>Ejecútalo:</p><div class="cmds"><div class="cmd-tabs" role="tablist" aria-label="Sistema operativo"><button type="button" role="tab" data-so="win">Windows</button><button type="button" role="tab" data-so="mac linux">macOS y Linux</button></div><div class="cmd-panel" role="tabpanel" data-so="win"><p class="cmd-nota">Windows (PowerShell)</p><div class="cmd-l"><code>py pronostico.py</code><button type="button" class="copiar">Copiar</button></div></div><div class="cmd-panel" role="tabpanel" data-so="mac linux"><div class="cmd-l"><code>python3 pronostico.py</code><button type="button" class="copiar">Copiar</button></div></div></div><ol class="steps"><li><span>Mira cuánto se equivoca cada pronóstico en viernes y sábado.</span></li><li><span>Cambia el peso del viernes a <code>2.0</code> y vuelve a correrlo.</span></li></ol><p><b>Qué observar:</b> el pronóstico que distingue el día de la semana se equivoca bastante menos, sobre todo en los días de más retiro, y esa diferencia crece cuando los días se parecen menos entre sí. En un cajero real se agregan quincenas, feriados y el historial de cada máquina; la idea de fondo es la misma.</p></div></section>
+<section><h2>Ataques físicos y lógicos: <i>skimming</i>, <i>shimming</i>, atrapadores de efectivo, <i>black box</i> y <i>jackpotting</i>, y las defensas</h2><div class="prose"><p>Un cajero tiene dinero dentro y datos de tarjetas delante, así que lo atacan por los dos lados. Las defensas se entienden mejor si se sabe qué persigue cada ataque.</p><div class="tbl"><table><thead><tr><th>Ataque</th><th>Qué hace el ladrón</th><th>Qué busca</th><th>Defensas</th></tr></thead><tbody><tr><td><b><i>Skimming</b></i> (copiado de banda)</td><td>Coloca sobre el lector un aparato que copia la banda, y una cámara o teclado falso para el PIN</td><td>Datos para fabricar una tarjeta de banda</td><td>Detectores de cuerpos extraños, chip <b>EMV</b> (el estándar de tarjetas con chip, de <i>Europay, Mastercard y Visa</i>), cubrir el teclado</td></tr><tr><td><b><i>Shimming</b></i> (lectura del chip con una lámina)</td><td>Mete una lámina finísima en la ranura que escucha al chip</td><td>Datos que puedan usarse donde no se verifique bien</td><td>Criptograma distinto por compra, verificación de valores específicos del chip</td></tr><tr><td><b><i>Cash trapping</b></i> (atrapador de efectivo)</td><td>Tapa la boca de los billetes para que se queden atascados</td><td>El dinero de la víctima, que se va creyendo que falló</td><td>Sensores en la boca, cámaras, avisar al banco sin irse</td></tr><tr><td><b><i>Black box</b></i> (caja negra)</td><td>Desconecta el dispensador y lo conecta a su propio aparato que le ordena pagar</td><td>El efectivo</td><td>Comunicación cifrada y autenticada entre el computador y el dispensador, bóveda y tapa sólidas</td></tr><tr><td><b><i>Jackpotting</b></i> (hacer que escupa billetes)</td><td>Mete un programa en el computador del cajero que manda órdenes por XFS, sin tarjeta ni banco</td><td>El efectivo</td><td>Disco cifrado, lista de programas permitidos, puertos USB bloqueados, llaves únicas, alertas</td></tr></tbody></table></div><p>El <i>jackpotting</i> no es teoría. El FBI publicó en febrero de 2026 una alerta según la cual, de unos 1 900 incidentes reportados en Estados Unidos desde 2020, más de 700 ocurrieron solo en 2025, con pérdidas de más de 20 millones de dólares. El programa que más se menciona, Ploutus, aprovecha justamente XFS para dar órdenes sin pasar por la autorización del banco, y los atacantes suelen entrar abriendo la parte frontal del cajero con llaves genéricas fáciles de conseguir.</p></div><figure class="fig fig-mapa" id="14-diagrama-6"><div class="lienzo"><svg viewBox="0 0 720 430" role="img" aria-label="Mapa de ataques sobre un cajero: en la ranura de la tarjeta, skimming y shimming, con defensa de chip y detectores; en la boca de billetes, atrapadores de efectivo, con sensores; en el computador, jackpotting con malware, con lista de programas permitidos y disco cifrado; en el cable al dispensador, la caja negra, con comunicación cifrada y tapa sólida.">
+<defs><marker id="bk14-6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="270" y="20" width="180" height="390" rx="14" class="caja" />
+<text x="360" y="44" class="t t-b" text-anchor="middle">cajero</text>
+<rect x="285" y="70" width="150" height="54" rx="8" class="c-apl" />
+<text x="360.0" y="101.5" class="t t-b" text-anchor="middle">ranura de tarjeta</text>
+<rect x="285" y="160" width="150" height="54" rx="8" class="c-fis" />
+<text x="360.0" y="191.5" class="t t-b" text-anchor="middle">boca de billetes</text>
+<rect x="285" y="250" width="150" height="54" rx="8" class="c-tra" />
+<text x="360.0" y="281.5" class="t t-b" text-anchor="middle">computador</text>
+<rect x="285" y="340" width="150" height="54" rx="8" class="c-red" />
+<text x="360.0" y="371.5" class="t t-b" text-anchor="middle">cable y dispensador</text>
+<rect x="10" y="70" width="200" height="54" rx="8" class="caja" />
+<text x="110.0" y="93.5" class="t t-b" text-anchor="middle">skimming y shimming</text>
+<text x="110.0" y="109.5" class="t t-s" text-anchor="middle">copian banda o chip</text>
+<line x1="210" y1="97" x2="285" y2="97" style="stroke:var(--warm);stroke-width:2" marker-end="url(#bk14-6-warm)"/>
+<rect x="10" y="250" width="200" height="54" rx="8" class="caja" />
+<text x="110.0" y="273.5" class="t t-b" text-anchor="middle">jackpotting</text>
+<text x="110.0" y="289.5" class="t t-s" text-anchor="middle">malware que ordena pagar</text>
+<line x1="210" y1="277" x2="285" y2="277" style="stroke:var(--warm);stroke-width:2" marker-end="url(#bk14-6-warm)"/>
+<rect x="510" y="160" width="200" height="54" rx="8" class="caja" />
+<text x="610.0" y="183.5" class="t t-b" text-anchor="middle">atrapador</text>
+<text x="610.0" y="199.5" class="t t-s" text-anchor="middle">retiene los billetes</text>
+<line x1="510" y1="187" x2="435" y2="187" style="stroke:var(--warm);stroke-width:2" marker-end="url(#bk14-6-warm)"/>
+<rect x="510" y="340" width="200" height="54" rx="8" class="caja" />
+<text x="610.0" y="363.5" class="t t-b" text-anchor="middle">caja negra</text>
+<text x="610.0" y="379.5" class="t t-s" text-anchor="middle">aparato que da órdenes</text>
+<line x1="510" y1="367" x2="435" y2="367" style="stroke:var(--warm);stroke-width:2" marker-end="url(#bk14-6-warm)"/>
+<text x="110" y="142" class="t t-s k-enl" text-anchor="middle">defensa: chip y detectores</text>
+<text x="110" y="322" class="t t-s k-enl" text-anchor="middle">defensa: programas permitidos</text>
+<text x="110" y="338" class="t t-s k-enl" text-anchor="middle">y disco cifrado</text>
+<text x="610" y="232" class="t t-s k-enl" text-anchor="middle">defensa: sensores y cámaras</text>
+<text x="610" y="412" class="t t-s k-enl" text-anchor="middle">defensa: cifrado y tapa firme</text>
+</svg></div><figcaption><b>Dónde golpea cada ataque.</b> Un cajero dividido en sus zonas. En la ranura, <i>skimming</i> y <i>shimming</i>; en la boca de los billetes, el atrapador; en el computador, el <i>jackpotting</i>; en el cable entre el computador y el dispensador, la caja negra. Junto a cada uno, la defensa principal.</figcaption></figure><div class="prose"><p>El chip hace casi inútil fabricar una tarjeta a partir de lo copiado, siempre que el emisor verifique bien (se ve en <a href="15-puntos-de-venta.html">Puntos de venta</a>). Para el ladrón quedan los datos para comprar en línea y la banda, que sigue presente en muchas tarjetas. Las redes preparan su retiro: Mastercard anunció en 2021 un plan gradual para que en 2033 ninguna de sus tarjetas la lleve.</p></div></section>
+<section><h2>Monitoreo del parque: disponibilidad, fallas, alertas y la visita del técnico</h2><div class="prose"><p>Banco Ejemplo tiene <b>220 cajeros propios</b>. Nadie puede pasar revisándolos: un sistema de <b>monitoreo</b> (<i>monitoring</i>) los observa todo el tiempo a partir de los mensajes de estado. El tablero muestra, para cada uno, si está en línea, el nivel de cada casete, el papel de la impresora, los errores del lector y la hora de la última transacción.</p><p>La medida central es la <b>disponibilidad</b> (<i>availability</i>): la proporción del tiempo en que el cajero puede entregar dinero. Un cajero encendido pero sin billetes de 20 no está disponible. Cuando algo se rompe, el sistema abre un <b>incidente</b> con prioridad según el daño (un atasco a las 19:00 de un viernes de quincena no es igual que a las 03:00 de un martes) y, si no se resuelve a distancia, reinicio incluido, manda un <b>técnico</b> (<i>field service</i>) o al transporte de valores. Un buen monitoreo también ve patrones: muchas retenciones de tarjeta en el mismo cajero, o actividad de la puerta fuera de horario, huelen a ataque.</p><p>El cajero tiene mucho más: integración con la red, software, certificación, economía del parque. Sigue en <a href="https://aaramirez.github.io/cajeros-automaticos/temario.html" target="_blank" rel="noopener">Cajeros automáticos</a>: aquí te llevas quién decide y por qué; allá está cómo se diseña y opera una red entera.</p></div><div class="caso"><b>Un caso real</b><p>En 2025 los incidentes de <i>jackpotting</i> en Estados Unidos se dispararon, y la alerta del FBI describe cosas muy prosaicas: llaves genéricas, discos duros retirados y vueltos a poner, memorias USB. La lección para cualquier operador de cajeros: la seguridad de la máquina empieza por quién puede abrir la tapa y por saber enseguida que alguien la abrió, no solo por el cifrado.</p></div><div class="ml"><b>En la práctica</b><p>Si atiendes clientes, ante un «el cajero no me dio la plata pero me la descontaron», pide el lugar, la hora y el comprobante: con eso se busca en el registro del cajero y en el cuadre, y la mayoría de las veces el sistema ya lo sabe. Si trabajas en operaciones, la pregunta útil antes de comprar más efectivo es cuántos de tus <i>cash-outs</i> se habrían evitado pronosticando mejor cada día.</p></div><div class="prose"><p><b>Lo que te llevas:</b> el cajero no decide nada: pregunta al emisor y obedece; el trabajo del banco es responderle, tenerlo con efectivo y saber enseguida si alguien lo abre.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Quién decide si el cajero entrega el dinero?</summary><p>El banco emisor de la tarjeta, después de validar PIN, saldo, límites y riesgo; el cajero solo pide y obedece.</p></details><details><summary>¿Para qué sirve XFS?</summary><p>Para que la aplicación hable con el hardware de cualquier fabricante a través de una interfaz común: gestor y proveedores de servicios.</p></details><details><summary>¿Qué significa que un retiro sea on-us?</summary><p>Que la tarjeta es del mismo banco que opera el cajero, así que la solicitud no sale a la red interbancaria.</p></details><details><summary>¿Cuánto sale de la cuenta de Patricia y a quién va cada parte?</summary><p>102,50: 100 en efectivo de los casetes de Banco Austral y 2,50 de recargo que cobra el dueño del cajero.</p></details><details><summary>¿Qué diferencia hay entre <i>skimming</i> y <i>jackpotting</i>?</summary><p>El primero roba datos de tarjetas; el segundo ataca la máquina para que entregue billetes sin tarjeta ni autorización.</p></details><details><summary>¿Qué se compara en el cuadre de un cajero?</summary><p>Lo cargado menos lo dispensado según el registro contra lo que queda en los casetes, incluido el de rechazo.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué certificación exige PCI a los teclados de PIN de cajeros y terminales?<small>Pista: busca «PCI PTS POI» en pcisecuritystandards.org.</small></li><li>¿Cuántos cajeros por cada 100 000 adultos hay en tu país?<small>Pista: busca el indicador del Banco Mundial «ATMs per 100,000 adults».</small></li><li>¿Qué es un cajero reciclador y por qué reduce las visitas del transporte de valores?<small>Pista: busca «cash recycling ATM».</small></li><li>¿Cómo protege la caja fuerte contra explosiones y qué son las tintas que manchan billetes?<small>Pista: busca «intelligent banknote neutralisation system».</small></li><li>¿Cómo viaja el PIN cifrado desde el EPP hasta el banco?<small>Pista: lee el capítulo de criptografía bancaria de este curso.</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.ic3.gov/CSA/2026/260219.pdf" target="_blank" rel="noopener">Alerta del FBI sobre jackpotting, febrero de 2026 (PDF, inglés) <small>lectura</small></a><a class="vid" href="https://www.cencenelec.eu/areas-of-work/xfs_cwa16926_351_release" target="_blank" rel="noopener">CEN: la especificación XFS 3.x (inglés) <small>norma</small></a><a class="vid" href="https://www.cencenelec.eu/areas-of-work/xfs_cwa17852_release2021-1/" target="_blank" rel="noopener">CEN: XFS4IoT, la generación nueva (inglés) <small>norma</small></a><a class="vid" href="https://www.association-secure-transactions.eu/" target="_blank" rel="noopener">European Association for Secure Transactions, sobre delitos contra cajeros (inglés) <small>lectura</small></a><a class="vid" href="https://www.pcisecuritystandards.org/standards/pts-poi/" target="_blank" rel="noopener">PCI SSC: seguridad de dispositivos de ingreso de PIN (inglés) <small>norma</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const EST=['A tarjeta','B PIN','E opción','F monto','I solicitud','J cierre'];
+  let st=0,pin='',intentos=0,monto=0,log=[],msg='',sub='';
+  const saldo=()=>+$('#bk14a-saldo').value;
+  const add=(c,t)=>log.push('<span class="'+c+'">'+t+'</span>');
+  function reset(){st=0;pin='';intentos=0;monto=0;log=[];msg='Inserte su tarjeta';sub='estado A: lectura de tarjeta';draw();}
+  function fin(m,s){st=5;msg=m;sub=s;}
+  function accion(a){
+    if(st===0){add('','lector: pistas y chip leídos, tarjeta …2208');st=1;pin='';msg='Ingrese su PIN';sub='el PIN de prueba es 2468';}
+    else if(st===1){
+      if(a==='borrar')pin='';
+      else if(a==='ok'){if(pin.length<4){sub='son cuatro dígitos';draw();return;}
+        add('','EPP: cifra el PIN dentro del teclado (el computador no lo ve)');
+        st=2;msg='¿Qué desea hacer?';sub='';}
+      else if(pin.length<4)pin+=a;
+    }
+    else if(st===2){
+      if(a==='retiro'){st=3;msg='¿Cuánto desea retirar?';sub='';add('','operación elegida: retiro');}
+      else {st=4;add('up','→ centro: solicitud de transacción (consulta de saldo)');
+        if(pin!=='2468'){respPin();}
+        else{add('dn','← orden: mostrar saldo, imprimir');fin('Saldo disponible: '+saldo().toFixed(2).replace('.',','),'retire su tarjeta');}}
+    }
+    else if(st===3){monto=+a;st=4;msg='Procesando…';sub='estado I';
+      add('up','→ centro: solicitud de transacción · retiro '+monto+' · PIN cifrado · tarjeta …2208');
+      add('','switch: BIN 455501 → on-us, va a Procesadora Ejemplo, fraude y core');
+      if(pin!=='2468')respPin();
+      else if(monto>saldo()){add('dn','← orden: rechazar (51, fondos insuficientes), devolver tarjeta');fin('Fondos insuficientes','retire su tarjeta');}
+      else if(monto>400){add('dn','← orden: rechazar (61, supera el límite diario de ejemplo de 400), devolver tarjeta');fin('Supera su límite diario','retire su tarjeta');}
+      else{const de50=Math.floor(monto/50)*(monto>=100?1:0),resto=monto-de50*50;const de20=Math.round(resto/20);
+        const bill=(de50?de50+' de 50':'')+(de50&&de20?' + ':'')+(de20?de20+' de 20':'');
+        add('dn','← orden: aprobada, dispensar '+bill+', imprimir, devolver tarjeta');
+        if($('#bk14a-atasco').value==='si'){add('','dispensador: atasco, los billetes van al depósito de rechazo');add('up','→ centro: no se entregó el dinero');add('','centro: manda el reverso (0400) y libera los '+monto+'');fin('No se pudo entregar el efectivo','su cuenta no fue debitada');}
+        else{add('','dispensador: '+bill+' entregados');add('up','→ centro: entrega confirmada');fin('Retire su tarjeta y su dinero','saldo disponible: '+(saldo()-monto).toFixed(2).replace('.',','));}
+      }
+    }
+    draw();
+  }
+  function respPin(){intentos++;add('dn','← orden: PIN incorrecto (55)'+(intentos>=3?', retener tarjeta':', devolver al ingreso de PIN'));
+    if(intentos>=3){fin('Tarjeta retenida','contacte a su banco');}else{st=1;pin='';msg='PIN incorrecto. Ingréselo otra vez';sub='intento '+(intentos+1)+' de 3';}}
+  function draw(){
+    $('#bk14a-saldov').textContent=saldo().toFixed(2).replace('.',',');
+    $('#bk14a-est').innerHTML=EST.map((e,i)=>'<span class="'+(i===st?'on':'')+'">'+e+'</span>').join('');
+    $('#bk14a-pant').innerHTML='<div>'+msg+'</div>'+(st===1?'<div>'+'• '.repeat(pin.length)+'</div>':'')+'<small>'+sub+'</small>';
+    let b=[];
+    if(st===0)b=[['ins','Insertar tarjeta']];
+    if(st===1)b=['1','2','3','4','5','6','7','8','9','0'].map(x=>[x,x]).concat([['borrar','Borrar'],['ok','Aceptar']]);
+    if(st===2)b=[['retiro','Retiro'],['consulta','Consulta de saldo']];
+    if(st===3)b=['20','40','100','200','500'].map(x=>[x,x]);
+    $('#bk14a-btns').innerHTML=b.map(x=>'<button type="button" data-a="'+x[0]+'">'+x[1]+'</button>').join('');
+    const l=$('#bk14a-log');l.innerHTML=log.join('')||'<span>Aquí aparecen los mensajes entre el cajero y el centro.</span>';l.scrollTop=l.scrollHeight;
+  }
+  $('#bk14a-btns').addEventListener('click',e=>{const b=e.target.closest('button');if(b)accion(b.dataset.a);});
+  $('#bk14a-saldo').addEventListener('input',draw);
+  $('#bk14a-rei').addEventListener('click',reset);
+  reset();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  let n=-1;
+  const NOD={propio:['Cajero de Banco Ejemplo','Switch de Banco Ejemplo','Procesadora Ejemplo','Control de fraude','Core de Banco Ejemplo'],austral:['Cajero de Banco Austral','Switch de Banco Austral','Red Enlace','Procesadora Ejemplo','Control de fraude','Core de Banco Ejemplo']};
+  const TXT={propio:['El cajero recoge tarjeta, PIN cifrado y monto.','El switch ve el BIN 455501: es de la casa (on-us), no sale a la red interbancaria.','Procesadora Ejemplo, que procesa las tarjetas del banco, verifica PIN y límites.','El control de fraude puntúa la operación.','El core comprueba el saldo. Vuelve «aprobado» y el cajero entrega 100.'],
+    austral:['El cajero recoge tarjeta, PIN cifrado y monto, y avisa que cobrará 2,50.','El switch de Austral ve que el BIN no es suyo (not-on-us).','Red Enlace busca quién es el dueño del BIN 455501.','Procesadora Ejemplo, que procesa las tarjetas de Banco Ejemplo, verifica PIN y límites.','El control de fraude puntúa la operación.','El core comprueba el saldo. Vuelve «aprobado» por el mismo camino y el cajero entrega 100.']};
+  function draw(){
+    const a=$('#bk14b-atm').value,N=NOD[a],it=+$('#bk14b-int').value;
+    $('#bk14b-intv').textContent=it.toFixed(2).replace('.',',');
+    let h=n<0?'<text x="220" y="175" text-anchor="middle" style="fill:var(--muted);font-size:14px">El camino aparece paso a paso</text>':'';N.forEach((t,i)=>{if(i>n)return;const y=14+i*56;h+='<g class="bk14b-n on"><rect x="70" y="'+y+'" width="300" height="38" rx="8"/><text x="220" y="'+(y+24)+'" text-anchor="middle">'+t+'</text></g>';
+      if(i<n)h+='<path d="M220 '+(y+38)+' v18" style="stroke:var(--muted);stroke-width:2"/>';});
+    $('#bk14b-svg').innerHTML=h;
+    let o='';
+    if(n<0)o='<span>Pulsa «Seguir el camino». Primero decide cuántos sistemas crees que tocará.</span>';
+    else{o='<span class="big">Paso '+(n+1)+'</span><span>'+TXT[a][n]+'</span>';
+      if(n===N.length-1){const rec=a==='austral'?2.5:0;
+        o+='<span><b>Sistemas que toca la solicitud:</b> '+N.length+'</span>';
+        o+='<span><b>Sale de la cuenta de Patricia:</b> '+(100+rec).toFixed(2).replace('.',',')+(rec?' (100 + 2,50 de recargo del dueño del cajero)':' (sin recargo)')+'</span>';
+        o+=a==='austral'?'<span><b>Entre bancos:</b> Banco Ejemplo debe 102,50 a Banco Austral (100 y 2,50 de recargo), más '+it.toFixed(2).replace('.',',')+' de intercambio. Banco Austral gana '+(2.5+it).toFixed(2).replace('.',',')+' por la operación.</span>':'<span><b>Entre bancos:</b> nada; el efectivo es de Banco Ejemplo y no hay intercambio.</span>';}}
+    $('#bk14b-out').innerHTML=o;
+    $('#bk14b-go').disabled=n>=N.length-1;
+    $('#bk14b-go').textContent=n>=N.length-1?'Camino completo':'Seguir el camino ▶';
+  }
+  $('#bk14b-go').addEventListener('click',()=>{n++;draw();});
+  $('#bk14b-atm').addEventListener('change',()=>{n=-1;draw();});
+  $('#bk14b-int').addEventListener('input',draw);
+  draw();
+})();
+</script>
+<script>
+(function(){
+  const {$,canvasWidget,frame,tok}=window.Lab;
+  // demanda simulada: la misma siempre (semilla fija), media cercana a 9 000
+  let s=12345;const rnd=()=>{s=(s*1103515245+12345)%2147483648;return s/2147483648;};
+  const PESO=[0.85,0.8,0.85,0.95,1.45,1.3,0.8];
+  const DEM=[];for(let d=0;d<90;d++){const q=(d%15===14||d%15===0)?1.35:1;DEM.push(Math.round(8700*PESO[d%7]*q*(0.85+0.3*rnd())/100)*100);}
+  function sim(){
+    const f=+$('#bk14c-pro').value,k=+$('#bk14c-cad').value,m=+$('#bk14c-mar').value;
+    const carga=f*k*(1+m/100);let saldo=0,vis=0,falta=0,sum=0;const pts=[];
+    for(let d=0;d<90;d++){if(d%k===0){saldo=carga;vis++;}
+      const ini=saldo;const corto=DEM[d]>saldo;if(corto)falta++;saldo=Math.max(0,saldo-DEM[d]);sum+=(ini+saldo)/2;pts.push([saldo,corto]);}
+    return {f,k,m,carga,vis,falta,prom:sum/90,pts};
+  }
+  const miles=v=>Math.round(v).toLocaleString('es-ES');
+  let draw,tocado=false;
+  function info(r){
+    $('#bk14c-prov').textContent=miles(r.f)+' USD';$('#bk14c-cadv').textContent=r.k+(r.k===1?' día':' días');$('#bk14c-marv').textContent=r.m+' %';
+    const costo=r.prom*0.06*90/365,viajes=r.vis*60;
+    $('#bk14c-out').innerHTML='<span class="big">Días sin efectivo suficiente: '+r.falta+' de 90</span><span>Cada carga: '+miles(r.carga)+' USD · visitas: '+r.vis+'</span><span>Dinero inmovilizado en promedio: '+miles(r.prom)+' USD</span><span>Costo en 90 días (supuestos: 6 % anual y 60 USD por visita): '+miles(costo)+' del dinero + '+miles(viajes)+' de visitas = '+miles(costo+viajes)+' USD</span>'+(tocado?'<span>Cada carga es pronóstico × días × margen: cargar más seguido hace cargas más chicas, con menos colchón para un viernes o una quincena. Al cargar cada muchos días, lo que sobra en los días flojos cubre los fuertes, pero queda más dinero inmovilizado.</span>':'');
+  }
+  draw=canvasWidget($('#bk14c-c'),w=>w<500?0.7:0.42,(ctx,w,h)=>{
+    const r=sim();info(r);
+    const top=Math.max(20000,Math.ceil(r.carga/10000)*10000);
+    const F=frame(ctx,w,h,{x0:0,x1:90,y0:0,y1:top,sx:15,etiqueta:v=>v>=1000?Math.round(v/1000)+'k':Math.round(v)});
+    const bw=F.pw/90;
+    r.pts.forEach((p,i)=>{ctx.fillStyle=tok(p[1]?'--warm':'--accent');const y=p[1]?F.Y(top*0.04):F.Y(p[0]);ctx.fillRect(F.X(i)+0.5,y,Math.max(1,bw-1),F.Y(0)-y);});
+  });
+  ['#bk14c-pro','#bk14c-cad','#bk14c-mar'].forEach(q=>$(q).addEventListener('input',()=>{tocado=true;draw();}));
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,401 @@
+<!doctype html>
+<html lang="es">
+<head>
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-KX76XF8R');</script>
+<!-- End Google Tag Manager -->
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Estándares de seguridad · Cómo funciona un banco · Cómo funciona un banco</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Un banco por dentro, con foco en la tecnología y contado para cualquier área: el core bancario y la integración, los canales electrónicos (app, banca para empresas, voz, mensajería, agentes y USSD), las tarjetas y el mensaje ISO 8583, los cajeros, los puntos de venta y las pasarelas de pago, las transferencias locales e internacionales, las redes bancarias y de remesas, la criptografía y los estándares de seguridad, la detección de fraude y la prevención de lavado.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400;1,8..60,600&display=swap">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-KX76XF8R"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+<div class="wrap" data-page="estandares-de-seguridad">
+<header class="topbar"><a class="brand" href="index.html">Cómo funciona un <b>banco</b></a><span class="eyebrow">Curso visual e interactivo · Industrias y finanzas</span><a class="al-sitio" href="https://aaramirez.github.io/">← Todos los cursos</a></header>
+<div class="layout">
+<nav class="toc" id="toc" aria-label="Ruta de aprendizaje"></nav>
+<main>
+<header class="page-head"><span class="num">CAPÍTULO 22 DE 24</span><h1>Estándares de seguridad: PCI DSS, PCI PIN, PCI PTS, SWIFT CSP e ISO 27001</h1><p class="lede">La compra de Patricia en el supermercado y su pago a una universidad de Barcelona pasan por manos que no se conocen. Cada una promete cumplir unas reglas escritas. Este capítulo dice cuáles son, quién las exige, a quién le tocan y cómo se demuestra que se cumplen.</p><p class="descargas"><a href="22-estandares-de-seguridad.md" download>Descargar en Markdown (.md)</a><a href="curso-completo.md" download>El curso completo (.md)</a></p></header>
+<section><div class="prose"><p>Sábado 6 de marzo de 2027. Patricia Rojas paga <b>86,40</b> dólares en Supermercados La Plaza. Inserta su tarjeta de débito en el terminal, marca cuatro dígitos y en dos segundos sale el comprobante. En ese tiempo, los datos de su tarjeta cruzan el terminal del comercio, la red de <b>Adquirencia Ejemplo</b>, la red de tarjetas, <b>Procesadora Ejemplo</b> y Banco Ejemplo. Meses después, cuando pague <b>1 200 euros</b> a la Universidad del Mediterráneo, la orden saldrá por <b>SWIFT</b> (<i>Society for Worldwide Interbank Financial Telecommunication</i>, sociedad para las telecomunicaciones financieras interbancarias mundiales), la red con que los bancos se mandan mensajes entre países.</p><p>Patricia no conoce a casi ninguna de esas empresas y varias tampoco se conocen entre sí. ¿Por qué confiar en que ninguna guarda su número en un archivo de texto o deja el teclado del terminal abierto? Porque cada eslabón firmó que cumple un estándar, y alguien lo revisa.</p></div><figure class="fig fig-arquitectura" id="22-diagrama-1"><div class="lienzo"><svg viewBox="0 0 700 340" role="img" aria-label="Cadena de una compra: tarjeta, terminal, adquirente, red, procesador y banco, con SWIFT conectado al banco. PCI DSS cubre a todos los que tocan datos de tarjeta; PCI PIN al adquirente, el procesador y el banco que manejan el PIN; PCI PTS al terminal; SWIFT CSP a la conexión del banco con SWIFT; ISO 27001 envuelve a la organización del banco.">
+<defs><marker id="bk22-d1-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="8" y="14" width="100" height="52" rx="10" class="d-casa"/>
+<text x="58.0" y="36" class="t t-b" style="font-size:12px" text-anchor="middle">Tarjeta</text>
+<text x="58.0" y="53" class="t" style="font-size:12px" text-anchor="middle">de Patricia</text>
+<path d="M109 40 L124 40" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d1-m)"/>
+<rect x="125" y="14" width="100" height="52" rx="10" class="d-casa"/>
+<text x="175.0" y="36" class="t t-b" style="font-size:12px" text-anchor="middle">Terminal</text>
+<text x="175.0" y="53" class="t" style="font-size:12px" text-anchor="middle">La Plaza</text>
+<path d="M226 40 L241 40" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d1-m)"/>
+<rect x="242" y="14" width="100" height="52" rx="10" class="d-oper"/>
+<text x="292.0" y="36" class="t t-b" style="font-size:12px" text-anchor="middle">Adquirencia</text>
+<text x="292.0" y="53" class="t" style="font-size:12px" text-anchor="middle">Ejemplo</text>
+<path d="M343 40 L358 40" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d1-m)"/>
+<rect x="359" y="14" width="100" height="52" rx="10" class="d-inet"/>
+<text x="409.0" y="36" class="t t-b" style="font-size:12px" text-anchor="middle">Red de</text>
+<text x="409.0" y="53" class="t" style="font-size:12px" text-anchor="middle">tarjetas</text>
+<path d="M460 40 L475 40" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d1-m)"/>
+<rect x="476" y="14" width="100" height="52" rx="10" class="d-oper"/>
+<text x="526.0" y="36" class="t t-b" style="font-size:12px" text-anchor="middle">Procesadora</text>
+<text x="526.0" y="53" class="t" style="font-size:12px" text-anchor="middle">Ejemplo</text>
+<path d="M577 40 L592 40" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d1-m)"/>
+<rect x="593" y="14" width="100" height="52" rx="10" class="d-sis"/>
+<text x="643.0" y="36" class="t t-b" style="font-size:12px" text-anchor="middle">Banco</text>
+<text x="643.0" y="53" class="t" style="font-size:12px" text-anchor="middle">Ejemplo</text>
+<rect x="598" y="100" width="96" height="44" rx="10" class="d-inet"/>
+<text x="646.0" y="126" class="t t-b" style="font-size:12px" text-anchor="middle">Red SWIFT</text>
+<path d="M646 67 L646 98" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d1-m)" marker-start="url(#bk22-d1-m)"/>
+<rect x="125" y="160" width="569" height="30" rx="7" class="c-red"/>
+<text x="409.5" y="180" class="t t-b k-red" style="font-size:12px" text-anchor="middle">PCI DSS: quien guarda, procesa o transmite la tarjeta</text>
+<rect x="242" y="196" width="452" height="30" rx="7" class="c-tra"/>
+<text x="468.0" y="216" class="t t-b k-tra" style="font-size:12px" text-anchor="middle">PCI PIN: quien maneja el PIN y sus claves</text>
+<rect x="125" y="232" width="100" height="30" rx="7" class="c-enl"/>
+<text x="175.0" y="252" class="t t-b k-enl" style="font-size:12px" text-anchor="middle">PCI PTS</text>
+<text x="234" y="252" class="t t-m" style="font-size:11px">el aparato donde se teclea (y los HSM)</text>
+<rect x="476" y="268" width="218" height="30" rx="7" class="c-fis"/>
+<text x="585.0" y="288" class="t t-b k-fis" style="font-size:12px" text-anchor="middle">SWIFT CSP</text>
+<text x="466" y="288" class="t t-m" style="font-size:11px" text-anchor="end">la conexión con SWIFT</text>
+<rect x="476" y="304" width="218" height="30" rx="7" class="c-apl"/>
+<text x="585.0" y="324" class="t t-b k-apl" style="font-size:12px" text-anchor="middle">ISO 27001</text>
+<text x="466" y="324" class="t t-m" style="font-size:11px" text-anchor="end">gestión de la seguridad de la organización</text>
+</svg></div><figcaption><b>Cinco estándares sobre la cadena del dinero.</b> Arriba, el camino de la compra de Patricia: tarjeta, terminal, adquirente, red, procesador y banco; abajo a la derecha, el banco conectado a SWIFT. Cada franja de color dice qué tramo cubre cada estándar. PCI DSS abarca a todo el que toca datos de tarjeta; PCI PIN, a quien maneja el PIN y sus claves; PCI PTS, a los aparatos que lo reciben; SWIFT CSP, a la conexión con SWIFT; ISO 27001 envuelve a la organización entera.</figcaption></figure></section>
+<section><h2>Por qué la industria se regula a sí misma: el PCI SSC, las redes de tarjetas y SWIFT</h2><div class="analogia"><b>Imagínalo así</b><p>En un edificio de apartamentos, la ley dice poco sobre cómo cuidar la puerta de entrada. Son los propietarios quienes acuerdan un reglamento: quién tiene llave, a qué hora se cierra, qué pasa si alguien la deja abierta. Nadie es policía, pero quien no cumple se queda sin llave.</p></div><div class="prose"><p>Las redes de tarjetas tienen un problema que ninguna ley nacional resuelve: un número robado en un comercio de un país se usa en otro el mismo día. Por eso cinco de ellas (American Express, Discover, JCB, Mastercard y Visa) crearon en 2006 el <b>PCI SSC</b> (<i>Payment Card Industry Security Standards Council</i>, consejo de estándares de seguridad de la industria de tarjetas de pago). UnionPay se sumó como miembro en 2020.</p><p>El reparto de papeles confunde a mucha gente:</p><ul><li>El <b>PCI SSC escribe</b> los estándares, publica los cuestionarios, certifica aparatos y acredita a los auditores.</li><li>Las <b>redes de tarjetas obligan</b>: ponen el cumplimiento en sus reglas, fijan niveles y plazos y pueden cobrar penalidades.</li><li>El <b>adquirente exige y recoge las pruebas</b> de sus comercios, porque responde por ellos ante la red.</li></ul><p>Es, en el fondo, un <b>contrato en cadena</b> (<i>contractual compliance</i>): la red se lo exige al banco, el banco al procesador y al comercio, y el comercio a sus proveedores. Algunos países además incorporan partes de estas normas en la regulación, y el supervisor bancario suele preguntarlas en sus inspecciones.</p><p>SWIFT hace algo parecido con sus usuarios. Es una cooperativa de bancos que opera la red de mensajes, y en 2016 lanzó un programa de seguridad para todos los que se conectan; desde 2017 les exige declarar que lo cumplen.</p></div></section>
+<section><h2>PCI DSS: los doce requisitos para quien guarda, procesa o transmite datos de tarjeta, y la versión 4.0</h2><div class="prose"><p>El <b>PCI DSS</b> (<i>PCI Data Security Standard</i>, estándar de seguridad de datos de la industria de tarjetas) aplica a toda entidad que <b>guarda, procesa o transmite</b> datos de tarjeta, y también a las que pueden afectar la seguridad de esos datos aunque no los toquen.</p><p>Hay dos clases de dato. Los <b>datos del titular</b> (<i>cardholder data</i>) son el número de la tarjeta, llamado <b>PAN</b> (<i>Primary Account Number</i>, número principal de cuenta), el nombre, la fecha de vencimiento y el código de servicio. Los <b>datos sensibles de autenticación</b> (<i>sensitive authentication data</i>) son la banda o su equivalente en el chip, el código de verificación impreso y el PIN. Estos últimos <b>no se guardan nunca después de autorizar</b>, ni cifrados (salvo casos muy acotados de emisores).</p><p>El estándar se organiza en doce requisitos, agrupados en seis objetivos:</p></div><figure class="fig fig-esquema" id="22-diagrama-2"><div class="lienzo"><svg viewBox="0 0 700 442" role="img" aria-label="Los doce requisitos de PCI DSS agrupados en seis objetivos: red segura (1 controles de red, 2 configuración segura), proteger datos (3 datos guardados, 4 cifrado en tránsito), gestionar vulnerabilidades (5 software malicioso, 6 sistemas seguros), controlar el acceso (7 necesidad de saber, 8 identificar usuarios, 9 acceso físico), vigilar y probar (10 registros, 11 pruebas) y política (12 reglas de la organización).">
+<defs></defs>
+<rect x="8" y="8" width="190" height="66" rx="10" class="c-red"/>
+<text x="103.0" y="46" class="t t-b" style="font-size:13px" text-anchor="middle">Red segura</text>
+<rect x="214" y="8" width="478" height="24" rx="6" class="caja"/>
+<text x="226" y="25" class="t" style="font-size:12px">1 · Controles de seguridad de red</text>
+<rect x="214" y="38" width="478" height="24" rx="6" class="caja"/>
+<text x="226" y="55" class="t" style="font-size:12px">2 · Configuración segura de todo</text>
+<rect x="8" y="80" width="190" height="66" rx="10" class="c-tra"/>
+<text x="103.0" y="118" class="t t-b" style="font-size:13px" text-anchor="middle">Proteger el dato</text>
+<rect x="214" y="80" width="478" height="24" rx="6" class="caja"/>
+<text x="226" y="97" class="t" style="font-size:12px">3 · Proteger los datos guardados</text>
+<rect x="214" y="110" width="478" height="24" rx="6" class="caja"/>
+<text x="226" y="127" class="t" style="font-size:12px">4 · Cifrar en redes públicas</text>
+<rect x="8" y="152" width="190" height="66" rx="10" class="c-enl"/>
+<text x="103.0" y="190" class="t t-b" style="font-size:13px" text-anchor="middle">Vulnerabilidades</text>
+<rect x="214" y="152" width="478" height="24" rx="6" class="caja"/>
+<text x="226" y="169" class="t" style="font-size:12px">5 · Contra el software malicioso</text>
+<rect x="214" y="182" width="478" height="24" rx="6" class="caja"/>
+<text x="226" y="199" class="t" style="font-size:12px">6 · Sistemas y software seguros</text>
+<rect x="8" y="224" width="190" height="96" rx="10" class="c-apl"/>
+<text x="103.0" y="277" class="t t-b" style="font-size:13px" text-anchor="middle">Controlar el acceso</text>
+<rect x="214" y="224" width="478" height="24" rx="6" class="caja"/>
+<text x="226" y="241" class="t" style="font-size:12px">7 · Solo quien lo necesita</text>
+<rect x="214" y="254" width="478" height="24" rx="6" class="caja"/>
+<text x="226" y="271" class="t" style="font-size:12px">8 · Identificar y autenticar</text>
+<rect x="214" y="284" width="478" height="24" rx="6" class="caja"/>
+<text x="226" y="301" class="t" style="font-size:12px">9 · Acceso físico restringido</text>
+<rect x="8" y="326" width="190" height="66" rx="10" class="c-fis"/>
+<text x="103.0" y="364" class="t t-b" style="font-size:13px" text-anchor="middle">Vigilar y probar</text>
+<rect x="214" y="326" width="478" height="24" rx="6" class="caja"/>
+<text x="226" y="343" class="t" style="font-size:12px">10 · Registrar y vigilar accesos</text>
+<rect x="214" y="356" width="478" height="24" rx="6" class="caja"/>
+<text x="226" y="373" class="t" style="font-size:12px">11 · Probar la seguridad</text>
+<rect x="8" y="398" width="190" height="36" rx="10" class="d-sis"/>
+<text x="103.0" y="421" class="t t-b" style="font-size:13px" text-anchor="middle">Reglas escritas</text>
+<rect x="214" y="398" width="478" height="24" rx="6" class="caja"/>
+<text x="226" y="415" class="t" style="font-size:12px">12 · Políticas y programas</text>
+</svg></div><figcaption><b>Los doce requisitos de PCI DSS.</b> Seis objetivos: cuatro tienen dos requisitos, el de acceso tiene tres y el de las reglas escritas, uno. Se leen de izquierda a derecha y de arriba abajo: primero la red y los equipos, luego el dato, después el software, el acceso, la vigilancia y, por último, las reglas escritas de la organización.</figcaption></figure><div class="prose"><p>Cada requisito se abre en muchos controles concretos. Para Patricia se traduce así: su PAN debe aparecer enmascarado en el comprobante y en las pantallas (como máximo, el inicio que identifica al banco y los cuatro últimos dígitos), cifrado al viajar por redes públicas, ilegible si se guarda, y quien lo vea en claro debe tener un motivo de trabajo, un usuario propio y un segundo factor.</p><p><b>La versión 4.0.</b> Se publicó en marzo de 2022 y reemplazó a la 3.2.1, retirada en marzo de 2024. La vigente es la <b>4.0.1</b>, de junio de 2024, que corrige y aclara sin agregar requisitos. Los que la 4.0 marcó como «recomendados hasta una fecha futura» <b>son obligatorios desde el 31 de marzo de 2025</b>. Los cambios que más se sienten:</p><div class="tbl"><table><thead><tr><th>Cambio de la versión 4</th><th>En la práctica</th></tr></thead><tbody><tr><td>Autenticación de varios factores para todo acceso al entorno de datos de tarjeta</td><td>No basta con la clave, ni siquiera dentro de la oficina</td></tr><tr><td>Contraseñas de al menos 12 caracteres (con excepciones)</td><td>Se acaban las de 7</td></tr><tr><td>Inventario y control de los <i>scripts</i> de la página de pago (6.4.3)</td><td>Contra el código malicioso que copia tarjetas en el navegador</td></tr><tr><td>Detección de cambios en la página de pago (11.6.1)</td><td>Avisar si alguien altera lo que el cliente ve</td></tr><tr><td>Análisis de riesgo dirigido (<i>targeted risk analysis</i>)</td><td>La empresa justifica con qué frecuencia hace ciertas tareas</td></tr><tr><td>Enfoque personalizado (<i>customized approach</i>)</td><td>Cumplir el objetivo de otra forma, si se demuestra con pruebas</td></tr></tbody></table></div></div><div class="caso"><b>Un caso real</b><p>Una tienda en línea puede tener su base de datos impecable y perder tarjetas de todos modos: basta un fragmento de JavaScript de un tercero en la página de pago que copie lo que el cliente escribe. A este ataque se le llama <i>web skimming</i>, y es la razón de los requisitos 6.4.3 y 11.6.1.</p></div></section>
+<section><h2>El alcance: reducirlo con tokenización, segmentación de red y pasarelas alojadas</h2><div class="analogia"><b>Imagínalo así</b><p>Es más fácil cuidar una joya en una caja fuerte que cuidarla si cada habitación de la casa tiene una copia. Antes de poner alarmas en toda la casa, pregunta cuántas habitaciones necesitan la joya.</p></div><div class="prose"><p>El <b>alcance</b> (<i>scope</i>) es el conjunto de personas, procesos y sistemas a los que se les aplica PCI DSS. El núcleo es el <b>entorno de datos de tarjeta</b> (<b>CDE</b>, <i>Cardholder Data Environment</i>), y se le suman los sistemas conectados a él y los que pueden afectar su seguridad.</p></div><div class="lab" id="22-lab-2"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Reduce el alcance: activa la tokenización, la segmentación y la página de pago alojada, y mira qué sistemas salen de PCI DSS</h3></div><p class="hint">Son tres cambios posibles: guardar un sustituto en lugar del número de la tarjeta, separar la red en zonas y dejar que una pasarela entregue el formulario de pago. Antes de tocar, apuesta: ¿qué palanca sacará más sistemas del alcance si se activa sola? La lectura cuenta los sistemas y explica por qué cada uno sigue dentro.</p><style>
+[id="22-lab-2"] .bk22b-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,140px),1fr));gap:6px}
+[id="22-lab-2"] .bk22b-s{border:1.5px solid var(--warm);background:var(--warm-soft);border-radius:8px;padding:6px 8px;font:600 .78rem var(--f-display);color:var(--ink);text-align:left;cursor:pointer}
+[id="22-lab-2"] .bk22b-s.fuera{border-color:var(--good);background:var(--good-soft)}
+[id="22-lab-2"] .bk22b-s small{display:block;font:400 .72rem var(--f-body);color:var(--muted)}
+[id="22-lab-2"] .bk22b-chk{display:flex;flex-wrap:wrap;gap:14px;font:600 .86rem var(--f-display)}
+[id="22-lab-2"] .bk22b-chk label{display:flex;gap:6px;align-items:center}
+</style>
+<p class="hint">Un comercio que vende en locales y en línea. Rojo: dentro del alcance. Verde: fuera. Toca un sistema para leer por qué.</p>
+<div class="bk22b-chk">
+  <label><input type="checkbox" id="bk22b-tok"> Tokenización</label>
+  <label><input type="checkbox" id="bk22b-seg"> Segmentación de red</label>
+  <label><input type="checkbox" id="bk22b-pag"> Página de pago alojada</label>
+</div>
+<div class="readout texto" id="bk22b-out" aria-live="polite"></div>
+<div class="bk22b-grid" id="bk22b-grid"></div>
+<div class="readout texto" id="bk22b-det" aria-live="polite">Toca un sistema para ver por qué está dentro o fuera.</div></div><div class="prose"><p>En una red plana, donde todo se ve con todo, el alcance es la empresa entera: la impresora de recepción incluida.</p><p>Tres palancas lo achican:</p><ol class="steps"><li><span><b>Tokenización</b> (<i>tokenization</i>): se reemplaza el PAN por un <b>token</b>, un número que no sirve fuera del sistema que lo creó. El área de reportes trabaja con tokens y deja de tocar tarjetas. Los sistemas que solo ven tokens pueden salir del alcance, pero el que los convierte de vuelta se queda dentro.</span></li><li><span><b>Segmentación de red</b> (<i>network segmentation</i>): cortafuegos y redes separadas que impiden que el resto de la empresa hable con el CDE. No es obligatoria, pero sin ella todo entra, y hay que probar que funciona.</span></li><li><span><b>Pagos alojados</b> (<i>hosted payment page</i>): el formulario de la tarjeta lo entrega una pasarela certificada, como Pasarela Ejemplo, y los datos nunca pasan por los servidores del comercio. Para las tiendas físicas, el equivalente es el <b>cifrado punto a punto</b> (<b>P2PE</b>, <i>point-to-point encryption</i>) certificado: el PAN sale cifrado del terminal y el comercio no puede leerlo.</span></li></ol></div><figure class="fig fig-comparacion" id="22-diagrama-3"><div class="lienzo"><svg viewBox="0 0 700 300" role="img" aria-label="Antes: en una red plana, tienda en línea, base de pedidos, reportes, soporte y red de oficina guardan o alcanzan el número de la tarjeta y todo queda dentro del alcance de PCI DSS. Después: la pasarela guarda la tarjeta, los demás sistemas usan tokens y quedan fuera, separados por un cortafuegos.">
+<defs><marker id="bk22-d3-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<text x="170" y="22" class="t t-b" style="font-size:14px" text-anchor="middle">Antes: red plana</text>
+<text x="530" y="22" class="t t-b" style="font-size:14px" text-anchor="middle">Después</text>
+<rect x="14" y="34" width="312" height="252" rx="12" class="ln ln-d s-warm" style="fill:none;stroke-width:2"/>
+<rect x="28" y="52" width="132" height="46" rx="10" class="c-fis"/>
+<text x="94.0" y="71" class="t t-b" style="font-size:12px" text-anchor="middle">Tienda en línea</text>
+<text x="94.0" y="88" class="t" style="font-size:12px" text-anchor="middle">con PAN</text>
+<rect x="178" y="52" width="132" height="46" rx="10" class="c-fis"/>
+<text x="244.0" y="71" class="t t-b" style="font-size:12px" text-anchor="middle">Base de pedidos</text>
+<text x="244.0" y="88" class="t" style="font-size:12px" text-anchor="middle">con PAN</text>
+<rect x="28" y="114" width="132" height="46" rx="10" class="c-fis"/>
+<text x="94.0" y="133" class="t t-b" style="font-size:12px" text-anchor="middle">Reportes</text>
+<text x="94.0" y="150" class="t" style="font-size:12px" text-anchor="middle">con PAN</text>
+<rect x="178" y="114" width="132" height="46" rx="10" class="c-fis"/>
+<text x="244.0" y="133" class="t t-b" style="font-size:12px" text-anchor="middle">Soporte</text>
+<text x="244.0" y="150" class="t" style="font-size:12px" text-anchor="middle">con PAN</text>
+<rect x="28" y="176" width="132" height="46" rx="10" class="c-fis"/>
+<text x="94.0" y="195" class="t t-b" style="font-size:12px" text-anchor="middle">Red de oficina</text>
+<text x="94.0" y="212" class="t" style="font-size:12px" text-anchor="middle">en la red</text>
+<rect x="178" y="176" width="132" height="46" rx="10" class="c-fis"/>
+<text x="244.0" y="195" class="t t-b" style="font-size:12px" text-anchor="middle">Impresora</text>
+<text x="244.0" y="212" class="t" style="font-size:12px" text-anchor="middle">en la red</text>
+<text x="170" y="270" class="t t-b k-fis" style="font-size:12px" text-anchor="middle">todo dentro del alcance</text>
+<rect x="374" y="34" width="132" height="106" rx="12" class="ln ln-d s-warm" style="fill:none;stroke-width:2"/>
+<rect x="384" y="52" width="112" height="46" rx="10" class="c-fis"/>
+<text x="440.0" y="71" class="t t-b" style="font-size:12px" text-anchor="middle">Pasarela</text>
+<text x="440.0" y="88" class="t" style="font-size:12px" text-anchor="middle">PAN real</text>
+<text x="440" y="126" class="t t-b k-fis" style="font-size:12px" text-anchor="middle">alcance</text>
+<rect x="374" y="154" width="152" height="28" rx="6" class="c-enl"/>
+<text x="450.0" y="172" class="t t-b" style="font-size:11px" text-anchor="middle">Tienda: no ve el PAN</text>
+<rect x="374" y="188" width="152" height="28" rx="6" class="c-enl"/>
+<text x="450.0" y="206" class="t t-b" style="font-size:11px" text-anchor="middle">Pedidos: solo token</text>
+<rect x="374" y="222" width="152" height="28" rx="6" class="c-enl"/>
+<text x="450.0" y="240" class="t t-b" style="font-size:11px" text-anchor="middle">Reportes: solo token</text>
+<rect x="374" y="256" width="152" height="28" rx="6" class="c-enl"/>
+<text x="450.0" y="274" class="t t-b" style="font-size:11px" text-anchor="middle">Soporte: solo token</text>
+<path d="M497 75 L542 75 L542 274" class="ln s-tra ln-d" style="stroke-width:1.8;fill:none"/>
+<path d="M542 206 L528 206" class="ln s-tra" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d3-tra)"/>
+<path d="M542 240 L528 240" class="ln s-tra" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d3-tra)"/>
+<path d="M542 274 L528 274" class="ln s-tra" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d3-tra)"/>
+<text x="527" y="67" class="t t-mono" style="font-size:12px" text-anchor="middle">token</text>
+<rect x="548" y="154" width="144" height="56" rx="10" class="caja"/>
+<text x="620.0" y="178" class="t t-b" style="font-size:12px" text-anchor="middle">Cortafuegos</text>
+<text x="620.0" y="195" class="t" style="font-size:12px" text-anchor="middle">separa la oficina</text>
+<rect x="548" y="222" width="144" height="40" rx="10" class="c-enl"/>
+<text x="620.0" y="246" class="t t-b" style="font-size:12px" text-anchor="middle">Red de oficina</text>
+</svg></div><figcaption><b>El mismo comercio, antes y después.</b> A la izquierda, red plana con el número de la tarjeta copiado en tienda, base de pedidos, reportes y soporte: todo queda dentro de la línea punteada del alcance. A la derecha, con página de pago alojada, tokens y segmentación, el PAN vive en la pasarela y dentro queda casi nada.</figcaption></figure><div class="prose"><p>Reducir el alcance no elimina la responsabilidad. El comercio con página alojada sigue teniendo que proteger el sitio que carga o redirige a esa página, y vigilar que su proveedor siga certificado.</p></div></section>
+<section><h2>Niveles de comercio y de proveedor: autoevaluación (SAQ) o auditor externo (QSA)</h2><div class="prose"><p>No a todos se les pide la misma prueba. Las redes clasifican por volumen anual de transacciones. En Visa, como ejemplo:</p><div class="tbl"><table><thead><tr><th>Nivel de comercio</th><th>Transacciones al año</th><th>Cómo demuestra que cumple</th></tr></thead><tbody><tr><td>1</td><td>más de 6 millones</td><td>Informe de un auditor acreditado (ROC)</td></tr><tr><td>2</td><td>de 1 a 6 millones</td><td>Cuestionario de autoevaluación y escaneos</td></tr><tr><td>3</td><td>de 20 000 a 1 millón en línea</td><td>Cuestionario y escaneos</td></tr><tr><td>4</td><td>menos de 20 000 en línea, o hasta 1 millón en otros canales</td><td>Lo que pida su adquirente</td></tr></tbody></table></div><p>En los proveedores de servicios, como pasarelas y procesadores, el corte de Visa es de 300 000 transacciones al año: por encima, auditoría externa. Cada red tiene su propia tabla, y el adquirente puede pedir más.</p><ul><li>El <b>QSA</b> (<i>Qualified Security Assessor</i>, evaluador de seguridad calificado) es un auditor acreditado por el PCI SSC.</li><li>El <b>ROC</b> (<i>Report on Compliance</i>, informe de cumplimiento) es su informe detallado, requisito por requisito.</li><li>El <b>SAQ</b> (<i>Self-Assessment Questionnaire</i>, cuestionario de autoevaluación) lo llena la propia entidad.</li><li>El <b>AOC</b> (<i>Attestation of Compliance</i>, constancia de cumplimiento) es la hoja firmada que se entrega.</li><li>El <b>ASV</b> (<i>Approved Scanning Vendor</i>, proveedor de escaneo aprobado) revisa desde internet, al menos cada trimestre, los equipos expuestos.</li></ul><p>Hay un SAQ para cada forma de cobrar, con muy distinta cantidad de preguntas. Elegirlo bien es la mitad del trabajo:</p><div class="tbl"><table><thead><tr><th>SAQ</th><th>Para quién (resumido)</th></tr></thead><tbody><tr><td>A</td><td>Tienda en línea o por teléfono que terceriza todo el manejo de la tarjeta</td></tr><tr><td>A-EP</td><td>Tienda en línea que no recibe la tarjeta, pero cuyo sitio afecta la seguridad del pago</td></tr><tr><td>B / B-IP</td><td>Terminales independientes, por línea telefónica (B) o por IP y aprobados PTS (B-IP)</td></tr><tr><td>C-VT / C</td><td>Terminal virtual en una computadora aislada, o sistema de cobro conectado a internet</td></tr><tr><td>P2PE / SPoC</td><td>Solución de cifrado punto a punto, o de teclado de PIN en un teléfono (<b>SPoC</b>, <i>Software-based PIN Entry on COTS</i>, ingreso del PIN por software en un equipo comercial), ambas certificadas</td></tr><tr><td>D</td><td>Todos los demás comercios, y los proveedores de servicios</td></tr></tbody></table></div></div><figure class="fig fig-flujo" id="22-diagrama-4"><div class="lienzo"><svg viewBox="0 0 700 340" role="img" aria-label="Árbol para elegir cuestionario: un proveedor de servicios va al SAQ D; un comercio que guarda la tarjeta, al SAQ D; si no la guarda, en línea elige A o A-EP según quién entrega la página de pago, y en tienda física P2PE, B, B-IP, C o C-VT según el aparato.">
+<defs><marker id="bk22-d4-m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--muted)"/></marker></defs>
+<rect x="220" y="6" width="260" height="34" rx="10" class="c-red"/>
+<text x="350.0" y="27" class="t t-b" style="font-size:12px" text-anchor="middle">¿Proveedor de servicios?</text>
+<rect x="556" y="6" width="136" height="34" rx="10" class="d-sis"/>
+<text x="624.0" y="27" class="t t-b" style="font-size:12px" text-anchor="middle">SAQ D</text>
+<path d="M481 23 L554 23" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d4-m)"/>
+<text x="510" y="17" class="t t-m" style="font-size:11px">sí</text>
+<rect x="220" y="66" width="260" height="34" rx="10" class="c-red"/>
+<text x="350.0" y="87" class="t t-b" style="font-size:12px" text-anchor="middle">¿Guarda el número (PAN)?</text>
+<path d="M350 41 L350 64" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d4-m)"/>
+<text x="358" y="57" class="t t-m" style="font-size:11px">no, es comercio</text>
+<rect x="556" y="66" width="136" height="34" rx="10" class="d-sis"/>
+<text x="624.0" y="87" class="t t-b" style="font-size:12px" text-anchor="middle">SAQ D</text>
+<path d="M481 83 L554 83" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d4-m)"/>
+<text x="510" y="77" class="t t-m" style="font-size:11px">sí</text>
+<rect x="220" y="126" width="260" height="34" rx="10" class="c-red"/>
+<text x="350.0" y="147" class="t t-b" style="font-size:12px" text-anchor="middle">¿En qué canal cobra?</text>
+<path d="M350 101 L350 124" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d4-m)"/>
+<text x="358" y="117" class="t t-m" style="font-size:11px">no</text>
+<rect x="40" y="190" width="230" height="34" rx="10" class="c-tra"/>
+<text x="155.0" y="211" class="t t-b" style="font-size:12px" text-anchor="middle">En línea o por teléfono</text>
+<rect x="430" y="190" width="230" height="34" rx="10" class="c-enl"/>
+<text x="545.0" y="211" class="t t-b" style="font-size:12px" text-anchor="middle">En el local, con aparato</text>
+<path d="M280 161 L155 188" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d4-m)"/>
+<path d="M420 161 L545 188" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d4-m)"/>
+<rect x="8" y="260" width="150" height="70" rx="10" class="caja"/>
+<text x="83.0" y="283" class="t t-b" style="font-size:11px" text-anchor="middle">SAQ A</text>
+<text x="83.0" y="299" class="t" style="font-size:11px" text-anchor="middle">la pasarela entrega</text>
+<text x="83.0" y="315" class="t" style="font-size:11px" text-anchor="middle">todo el pago</text>
+<rect x="168" y="260" width="150" height="70" rx="10" class="caja"/>
+<text x="243.0" y="283" class="t t-b" style="font-size:11px" text-anchor="middle">SAQ A-EP</text>
+<text x="243.0" y="299" class="t" style="font-size:11px" text-anchor="middle">mi sitio afecta</text>
+<text x="243.0" y="315" class="t" style="font-size:11px" text-anchor="middle">la página de pago</text>
+<path d="M120 225 L83 258" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d4-m)"/>
+<path d="M190 225 L243 258" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d4-m)"/>
+<rect x="344" y="260" width="112" height="70" rx="10" class="caja"/>
+<text x="400.0" y="283" class="t t-b" style="font-size:11px" text-anchor="middle">P2PE o SPoC</text>
+<text x="400.0" y="299" class="t" style="font-size:11px" text-anchor="middle">cifrado</text>
+<text x="400.0" y="315" class="t" style="font-size:11px" text-anchor="middle">certificado</text>
+<rect x="462" y="260" width="112" height="70" rx="10" class="caja"/>
+<text x="518.0" y="283" class="t t-b" style="font-size:11px" text-anchor="middle">B o B-IP</text>
+<text x="518.0" y="299" class="t" style="font-size:11px" text-anchor="middle">terminal</text>
+<text x="518.0" y="315" class="t" style="font-size:11px" text-anchor="middle">independiente</text>
+<rect x="580" y="260" width="112" height="70" rx="10" class="caja"/>
+<text x="636.0" y="283" class="t t-b" style="font-size:11px" text-anchor="middle">C o C-VT</text>
+<text x="636.0" y="299" class="t" style="font-size:11px" text-anchor="middle">sistema o</text>
+<text x="636.0" y="315" class="t" style="font-size:11px" text-anchor="middle">terminal virtual</text>
+<path d="M490 225 L400 258" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d4-m)"/>
+<path d="M545 225 L518 258" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d4-m)"/>
+<path d="M600 225 L636 258" class="ln" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d4-m)"/>
+</svg></div><figcaption><b>Qué cuestionario toca.</b> Se baja por preguntas. Un proveedor de servicios va al D. Un comercio que guarda el número de la tarjeta, también. Si no lo guarda, depende del canal: en línea, A o A-EP según quién entrega la página de pago; en tienda física, P2PE, B, B-IP o C según el aparato y la conexión. Las condiciones completas están en cada cuestionario.</figcaption></figure><div class="practica"><div class="practica-title"><span class="tag">En el navegador</span><h3>Elige el cuestionario de tres comercios</h3></div><p>En la biblioteca de documentos del PCI SSC están los SAQ de la versión 4.0.1. Vas a elegir uno para tres comercios ficticios: el supermercado con terminales independientes por IP, Hogar Ejemplo con la página de pago alojada en la pasarela, y una agencia de viajes que guarda los números de tarjeta de sus clientes en una planilla.</p><ol class="steps"><li><span>Entra a <a href="https://www.pcisecuritystandards.org/document_library/" target="_blank" rel="noopener">la biblioteca de documentos</a>, filtra por «SAQ» y descarga el documento «SAQ Instructions and Guidelines» y los cuestionarios A, B-IP y D (el sitio puede pedirte que aceptes su licencia).</span></li><li><span>Lee en las condiciones de elegibilidad de cada uno y asigna uno a cada comercio.</span></li><li><span>Cuenta, en cada cuestionario, cuántos requisitos trae la tabla de respuestas (una forma rápida: cuenta las filas numeradas de las secciones 1 a 12).</span></li></ol><p><b>Qué observar:</b> cuánto crece el cuestionario según cómo cobra cada uno, del A, que es corto, al D, que recorre el estándar completo. La agencia de viajes no puede usar un cuestionario corto porque guarda el número: borrar esa planilla y pedir tokens a la pasarela le ahorraría casi todo el trabajo.</p></div></section>
+<section><h2>PCI PIN y PCI PTS: cómo se protege el PIN y qué debe cumplir el aparato que lo recibe</h2><div class="prose"><p>El PIN es el secreto más corto y más valioso: cuatro a seis dígitos que abren un cajero. Lo cuidan dos estándares distintos.</p><p><b>PCI PIN</b> (<i>PCI PIN Security Requirements</i>) es para las organizaciones que <b>procesan el PIN</b>: adquirentes, procesadores, redes y bancos con cajeros. Dice cómo se generan, se cargan, se reparten y se destruyen las claves que lo cifran, qué equipos se usan para manejarlas, y que el PIN nunca aparezca en claro fuera de un <b>HSM</b> (<i>Hardware Security Module</i>, módulo de seguridad de <i>hardware</i>) o de un aparato aprobado. Lo verifican evaluadores de PIN acreditados. El cómo, con el bloque de PIN, las claves por transacción (<b>DUKPT</b>, <i>Derived Unique Key Per Transaction</i>, clave única derivada por transacción) y los bloques de clave <b>TR-31</b> (<i>Technical Report 31</i>, informe técnico 31, el formato en que una clave viaja con su uso escrito y sellado), está en el capítulo <a href="21-criptografia-bancaria.html">Criptografía aplicada a la banca</a>.</p><p><b>PCI PTS</b> (<i>PIN Transaction Security</i>, seguridad de las transacciones con PIN) es para los <b>aparatos</b>: el terminal del comercio, el teclado cifrado del cajero y los HSM. El fabricante manda su equipo a un laboratorio, que intenta abrirlo, espiarlo y modificarlo. Si resiste, entra en la lista pública de aprobados. La versión 7.0 de la parte de terminales (<b>POI</b>, <i>point of interaction</i>, punto de interacción) se publicó en mayo de 2025. Cada aprobación tiene fecha de vencimiento: un banco o un adquirente necesita saber cuándo caducan los terminales que tiene en la calle.</p></div><figure class="fig fig-flujo" id="22-diagrama-5"><div class="lienzo"><svg viewBox="0 0 700 250" role="img" aria-label="El PIN viaja cifrado desde el terminal aprobado PTS hasta Procesadora Ejemplo, que lo verifica; en cada salto un HSM lo descifra con la clave anterior y lo cifra con la siguiente, sin mostrarlo. PTS cubre los aparatos, PCI PIN la operación y las claves.">
+<defs><marker id="bk22-d5-tra" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-tra)"/></marker></defs>
+<rect x="8" y="40" width="158" height="56" rx="10" class="c-tra"/>
+<text x="87.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Terminal</text>
+<text x="87.0" y="81" class="t" style="font-size:12px" text-anchor="middle">aprobado PTS</text>
+<rect x="183" y="40" width="158" height="56" rx="10" class="c-tra"/>
+<text x="262.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Adquirente</text>
+<text x="262.0" y="81" class="t" style="font-size:12px" text-anchor="middle">HSM</text>
+<rect x="358" y="40" width="158" height="56" rx="10" class="c-tra"/>
+<text x="437.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Red de tarjetas</text>
+<text x="437.0" y="81" class="t" style="font-size:12px" text-anchor="middle">HSM</text>
+<rect x="533" y="40" width="158" height="56" rx="10" class="c-tra"/>
+<text x="612.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Procesadora Ejemplo</text>
+<text x="612.0" y="81" class="t" style="font-size:12px" text-anchor="middle">HSM: verifica</text>
+<path d="M167 68 L182 68" class="ln s-tra" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d5-tra)"/>
+<text x="175" y="118" class="t t-mono" style="font-size:11px" text-anchor="middle">clave A</text>
+<path d="M342 68 L357 68" class="ln s-tra" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d5-tra)"/>
+<text x="350" y="118" class="t t-mono" style="font-size:11px" text-anchor="middle">clave B</text>
+<path d="M517 68 L532 68" class="ln s-tra" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d5-tra)"/>
+<text x="525" y="118" class="t t-mono" style="font-size:11px" text-anchor="middle">clave C</text>
+<text x="350" y="22" class="t t-b" style="font-size:13px" text-anchor="middle">el PIN nunca aparece en claro fuera de un aparato seguro</text>
+<rect x="8" y="136" width="158" height="44" rx="10" class="c-enl"/>
+<text x="87.0" y="154" class="t t-b" style="font-size:12px" text-anchor="middle">PCI PTS</text>
+<text x="87.0" y="171" class="t" style="font-size:12px" text-anchor="middle">el aparato</text>
+<rect x="183" y="136" width="508" height="44" rx="10" class="c-red"/>
+<text x="437.0" y="154" class="t t-b" style="font-size:12px" text-anchor="middle">PCI PIN</text>
+<text x="437.0" y="171" class="t" style="font-size:12px" text-anchor="middle">claves, HSM, cargas y custodios de cada salto</text>
+<rect x="8" y="194" width="683" height="44" rx="10" class="d-sis"/>
+<text x="349.5" y="212" class="t t-b" style="font-size:12px" text-anchor="middle">PCI DSS</text>
+<text x="349.5" y="229" class="t" style="font-size:12px" text-anchor="middle">prohíbe guardar el bloque de PIN después de autorizar</text>
+</svg></div><figcaption><b>El PIN de Patricia en sus dos protecciones.</b> El terminal, aprobado PTS, cifra el PIN al momento de teclearlo y lo manda hacia el adquirente y, por la red de tarjetas, hasta Procesadora Ejemplo, que lo verifica. En cada salto, un HSM descifra con la clave que comparte con el anterior y vuelve a cifrar con la del siguiente, sin mostrarlo nunca. PCI PTS cubre los aparatos; PCI PIN cubre la forma de operarlos y las claves; PCI DSS, además, prohíbe guardar el bloque de PIN después de autorizar.</figcaption></figure></section>
+<section><h2>SWIFT CSP: los controles obligatorios para conectarse a SWIFT y por qué nacieron tras un robo famoso de 2016</h2><div class="prose"><p>En febrero de 2016, atacantes que habían entrado a los sistemas del banco central de Bangladés enviaron por SWIFT <b>35 órdenes de pago</b> por cerca de <b>951 millones de dólares</b> desde su cuenta en el Banco de la Reserva Federal de Nueva York. Cinco se ejecutaron, por 101 millones: 81 millones fueron a cuentas en Filipinas, de los que se recuperó solo una parte, y 20 millones a Sri Lanka, que se recuperaron. Lo llamativo es que <b>la red de SWIFT no fue vulnerada</b>: los mensajes llegaron desde la computadora legítima del cliente, con sus credenciales. El problema estaba en la casa del usuario.</p><p>La respuesta fue el <b>SWIFT CSP</b> (<i>Customer Security Programme</i>, programa de seguridad del cliente), con su marco de controles, el <b>CSCF</b> (<i>Customer Security Controls Framework</i>, marco de controles de seguridad del cliente). Son unos treinta controles (32 en la versión 2026), la mayoría obligatorios; cuáles lo son cambia de una versión a otra. Se ordenan en tres objetivos:</p><ul><li><b>Asegura tu entorno:</b> separar la zona de SWIFT del resto de la red, parchear, reforzar los equipos, proteger el flujo de datos con la oficina de fondo.</li><li><b>Conoce y limita el acceso:</b> claves fuertes, varios factores, mínimos privilegios, separar funciones.</li><li><b>Detecta y responde:</b> registrar lo que pasa, buscar anomalías en las órdenes, tener un plan de respuesta y compartir información de incidentes.</li></ul><p>Cada año, cada institución publica en una plataforma de SWIFT (<b>KYC-SA</b>, <i>Know Your Customer Security Attestation</i>) su <b>declaración de cumplimiento</b> (<i>attestation</i>), respaldada por una evaluación independiente. Sus contrapartes pueden pedir verla: si el banco corresponsal de Banco Ejemplo no le cree, puede limitar la relación.</p></div><figure class="fig fig-flujo" id="22-diagrama-6"><div class="lienzo"><svg viewBox="0 0 700 280" role="img" aria-label="Cómo se armó el robo de 2016: entrar a la red del banco, observar, tomar credenciales, enviar órdenes un fin de semana y ocultar rastros. Debajo, lo que hoy pide el SWIFT CSP: separar la zona de SWIFT, factores múltiples y mínimo privilegio, vigilar órdenes y registros.">
+<defs><marker id="bk22-d6-enl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--c-enl)"/></marker><marker id="bk22-d6-warm" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 10 5 0 10z" style="fill:var(--warm)"/></marker></defs>
+<rect x="8" y="40" width="124" height="56" rx="10" class="c-fis"/>
+<text x="70.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Entra a</text>
+<text x="70.0" y="81" class="t" style="font-size:12px" text-anchor="middle">la red</text>
+<path d="M133 68 L147 68" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d6-warm)"/>
+<rect x="148" y="40" width="124" height="56" rx="10" class="c-fis"/>
+<text x="210.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Observa</text>
+<text x="210.0" y="81" class="t" style="font-size:12px" text-anchor="middle">los pagos</text>
+<path d="M273 68 L287 68" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d6-warm)"/>
+<rect x="288" y="40" width="124" height="56" rx="10" class="c-fis"/>
+<text x="350.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Toma</text>
+<text x="350.0" y="81" class="t" style="font-size:12px" text-anchor="middle">credenciales</text>
+<path d="M413 68 L427 68" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d6-warm)"/>
+<rect x="428" y="40" width="124" height="56" rx="10" class="c-fis"/>
+<text x="490.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Envía órdenes</text>
+<text x="490.0" y="81" class="t" style="font-size:12px" text-anchor="middle">en fin de semana</text>
+<path d="M553 68 L567 68" class="ln s-warm" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d6-warm)"/>
+<rect x="568" y="40" width="124" height="56" rx="10" class="c-fis"/>
+<text x="630.0" y="64" class="t t-b" style="font-size:12px" text-anchor="middle">Oculta</text>
+<text x="630.0" y="81" class="t" style="font-size:12px" text-anchor="middle">los rastros</text>
+<text x="8" y="24" class="t t-b" style="font-size:13px">El ataque</text>
+<text x="350" y="246" class="t t-b" style="font-size:12px" text-anchor="middle">Arriba, el ataque; abajo, lo que hoy lo frena o lo detecta</text>
+<rect x="8" y="150" width="204" height="76" rx="10" class="c-enl"/>
+<text x="110.0" y="175" class="t t-b" style="font-size:12px" text-anchor="middle">Asegura tu entorno</text>
+<text x="110.0" y="192" class="t" style="font-size:12px" text-anchor="middle">zona de SWIFT aislada,</text>
+<text x="110.0" y="209" class="t" style="font-size:12px" text-anchor="middle">equipos reforzados</text>
+<rect x="248" y="150" width="204" height="76" rx="10" class="c-enl"/>
+<text x="350.0" y="175" class="t t-b" style="font-size:12px" text-anchor="middle">Conoce y limita</text>
+<text x="350.0" y="192" class="t" style="font-size:12px" text-anchor="middle">varios factores,</text>
+<text x="350.0" y="209" class="t" style="font-size:12px" text-anchor="middle">mínimo privilegio</text>
+<rect x="488" y="150" width="204" height="76" rx="10" class="c-enl"/>
+<text x="590.0" y="175" class="t t-b" style="font-size:12px" text-anchor="middle">Detecta y responde</text>
+<text x="590.0" y="192" class="t" style="font-size:12px" text-anchor="middle">buscar órdenes raras,</text>
+<text x="590.0" y="209" class="t" style="font-size:12px" text-anchor="middle">guardar registros</text>
+<path d="M70 97 L70 148" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d6-enl)"/>
+<path d="M210 97 L210 148" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d6-enl)"/>
+<path d="M350 97 L350 148" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d6-enl)"/>
+<path d="M490 97 L560 148" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d6-enl)"/>
+<path d="M630 97 L610 148" class="ln s-enl ln-d" style="stroke-width:1.8;fill:none" marker-end="url(#bk22-d6-enl)"/>
+<text x="350" y="268" class="t t-m" style="font-size:12px" text-anchor="middle">Cada año: declaración de cumplimiento en KYC-SA, con evaluación independiente</text>
+</svg></div><figcaption><b>Cómo se armó el robo y dónde actúan los controles.</b> De izquierda a derecha: los atacantes entran a la red del banco, observan durante semanas cómo se hacen los pagos, toman las credenciales y envían las órdenes en un fin de semana, escondiendo los rastros. Debajo de cada paso, el objetivo del CSP que hoy lo frenaría o lo detectaría: aislar la zona, pedir varios factores y vigilar lo que no cuadra.</figcaption></figure><div class="lab" id="22-lab-1"><div class="lab-title"><span class="tag">Laboratorio</span><h3>Repaso, ¿a quién le aplica?: arrastra cada actor a los estándares que le tocan y comprueba tu respuesta</h3></div><p class="hint">Toca un actor para elegirlo y luego toca los estándares que le corresponden (o arrástralo encima). ISO 27001 es voluntario y no se califica. Cuando termines, pulsa «Comprobar» para ver el nivel de cada actor y el porqué.</p><style>
+[id="22-lab-1"] .bk22a-actores{display:flex;flex-wrap:wrap;gap:6px}
+[id="22-lab-1"] .bk22a-actor{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:8px;padding:6px 10px;font:600 .82rem var(--f-display);cursor:grab;text-align:left}
+[id="22-lab-1"] .bk22a-actor[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft)}
+[id="22-lab-1"] .bk22a-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:10px}
+[id="22-lab-1"] .bk22a-std{border:1.5px dashed var(--line);border-radius:10px;padding:10px;background:var(--card);color:var(--ink);text-align:left;font:600 .88rem var(--f-display);cursor:pointer;display:grid;gap:6px;align-content:start;min-height:90px}
+[id="22-lab-1"] .bk22a-std.over{border-color:var(--accent)}
+[id="22-lab-1"] .bk22a-std small{font:400 .76rem var(--f-body);color:var(--muted)}
+[id="22-lab-1"] .bk22a-chips{display:flex;flex-wrap:wrap;gap:4px}
+[id="22-lab-1"] .bk22a-chip{font:600 .72rem var(--f-display);border:1px solid var(--line);border-radius:20px;padding:2px 8px}
+[id="22-lab-1"] .bk22a-chip.bien{border-color:var(--good);color:var(--good)}
+[id="22-lab-1"] .bk22a-chip.mal{border-color:var(--warm);color:var(--warm)}
+</style>
+<div class="bk22a-actores" id="bk22a-actores" role="group" aria-label="Actores"></div>
+<div class="bk22a-grid" id="bk22a-grid"></div>
+<div class="btns"><button type="button" class="primary" id="bk22a-ok">Comprobar</button><button type="button" id="bk22a-rei">Empezar de nuevo</button></div>
+<div class="readout texto" id="bk22a-out" aria-live="polite">Elige un actor y toca los estándares que le corresponden. Tocar otra vez lo quita.</div></div></section>
+<section><h2>ISO 27001 como sistema de gestión de la seguridad, y cómo convive con los demás</h2><div class="prose"><p><b>ISO/IEC 27001</b> es una norma internacional distinta a las anteriores. No habla de tarjetas ni de mensajes: pide un <b>SGSI</b> (<b>ISMS</b>, <i>Information Security Management System</i>, sistema de gestión de la seguridad de la información). Eso significa que la organización identifica sus riesgos, decide qué controles aplica, pone responsables, mide, audita y mejora, una y otra vez. La versión vigente es de 2022 y su anexo ofrece <b>93 controles</b> en cuatro grupos (organizativos, de personas, físicos y tecnológicos). Un organismo acreditado puede certificarlo, con auditorías de seguimiento cada año y recertificación cada tres.</p><div class="tbl"><table><thead><tr><th></th><th>PCI DSS</th><th>SWIFT CSP</th><th>ISO 27001</th></tr></thead><tbody><tr><td>Qué protege</td><td>Datos de tarjeta</td><td>La conexión a SWIFT</td><td>La información que la organización decida</td></tr><tr><td>Quién lo exige</td><td>Redes y adquirente</td><td>SWIFT</td><td>Nadie por sí solo: el regulador, un contrato o la propia empresa</td></tr><tr><td>Cómo es</td><td>Lista concreta de requisitos</td><td>Controles con objetivos</td><td>Sistema de gestión basado en riesgo</td></tr><tr><td>Prueba</td><td>SAQ o ROC</td><td>Declaración anual evaluada</td><td>Certificado</td></tr></tbody></table></div><p>Conviven bien. Muchos bancos usan el SGSI como paraguas y «cuelgan» de él PCI y SWIFT: un solo inventario de activos, un solo registro de riesgos y un solo plan de auditoría. Lo que un certificado ISO <b>no</b> hace es dar por cumplido PCI DSS: sus requisitos son más específicos.</p><p>Cómo se atacan y se defienden los sistemas en general (vulnerabilidades, modelo de amenazas, pruebas) es tema de <a href="https://aaramirez.github.io/seguridad-informatica/temario.html" target="_blank" rel="noopener">Seguridad informática</a>.</p></div><div class="ml"><b>En la práctica</b><p>El trabajo real se parece más a llevar un inventario que a comprar un producto: saber dónde hay números de tarjeta, quién los ve, qué sistemas están dentro del alcance y cuándo vence cada certificado y cada terminal. Las herramientas de descubrimiento de datos, la gestión de accesos y los registros centralizados (<b>SIEM</b>, <i>Security Information and Event Management</i>, gestión de la información y los eventos de seguridad) hacen ese inventario continuo. Cumplir un día al año y relajarse el resto es la forma clásica de fallar.</p></div><div class="prose"><p><b>Lo que te llevas:</b> cada estándar protege una parte de la cadena; la mejor forma de cumplir es tener menos datos sensibles que proteger.</p></div><div class="quiz"><h3>Pruébate</h3><details><summary>¿Quién escribe PCI DSS y quién obliga a cumplirlo?</summary><p>El PCI SSC lo escribe; las redes de tarjetas lo exigen en sus reglas y el adquirente recoge las pruebas de sus comercios.</p></details><details><summary>Banco Ejemplo quiere guardar el código de verificación impreso para que Patricia no lo teclee otra vez. ¿Puede?</summary><p>No. Es un dato sensible de autenticación: no se guarda después de autorizar.</p></details><details><summary>¿Qué tres palancas reducen el alcance de PCI DSS?</summary><p>La tokenización, la segmentación de red y la página de pago alojada (en la tienda física, el cifrado punto a punto certificado).</p></details><details><summary>¿Qué diferencia hay entre PCI PIN y PCI PTS?</summary><p>PCI PIN es para las organizaciones que procesan el PIN y sus claves; PCI PTS certifica los aparatos que lo reciben o lo protegen.</p></details><details><summary>¿Por qué el robo de 2016 llevó a controles para los usuarios y no solo para la red de SWIFT?</summary><p>Porque las órdenes salieron desde los equipos legítimos del banco víctima, con sus credenciales: el punto débil estaba del lado del usuario.</p></details><details><summary>¿Un certificado ISO 27001 da por cumplido PCI DSS?</summary><p>No. Son complementarios: ISO gestiona el riesgo en general y PCI DSS exige requisitos concretos sobre datos de tarjeta.</p></details></div><div class="investiga"><h3>Para investigar</h3><p class="hint">Estas preguntas no se responden en el capítulo: búscalas por tu cuenta.</p><ol><li>¿Qué es el intercambio de claves con un <i>Key Injection Facility</i> y por qué los terminales se cargan en un lugar controlado?<small>Pista: busca «key injection facility PCI PIN».</small></li><li>¿Qué es el «3DS Core Security Standard» y en qué se parece a PCI DSS?<small>Pista: busca en la biblioteca del PCI SSC.</small></li><li>¿Qué es un reporte SOC 2 de un proveedor de nube y en qué se diferencia de una constancia PCI (AOC)?<small>Pista: busca «SOC 2 vs PCI DSS AOC».</small></li><li>¿Qué norma de ciberseguridad exige el supervisor bancario de tu país y cómo se relaciona con ISO 27001?</li><li>¿Qué es un «control compensatorio» en PCI DSS y por qué no puede usarse como atajo?<small>Pista: busca «PCI DSS compensating controls».</small></li></ol></div><div class="vids"><span>Para saber más</span><a class="vid" href="https://www.pcisecuritystandards.org/standards/pci-dss/" target="_blank" rel="noopener">PCI SSC: el estándar PCI DSS (inglés) <small>norma</small></a><a class="vid" href="https://www.pcisecuritystandards.org/standards/pin-security/" target="_blank" rel="noopener">PCI SSC: PIN Security (inglés) <small>norma</small></a><a class="vid" href="https://blog.pcisecuritystandards.org/just-published-pts-poi-v7-0" target="_blank" rel="noopener">PCI SSC: nueva versión 7.0 de PTS POI (inglés) <small>lectura</small></a><a class="vid" href="https://blog.pcisecuritystandards.org/important-updates-announced-for-merchants-validating-to-self-assessment-questionnaire-a" target="_blank" rel="noopener">PCI SSC: cambios del cuestionario SAQ A (inglés) <small>lectura</small></a><a class="vid" href="https://en.wikipedia.org/wiki/Bangladesh_Bank_robbery" target="_blank" rel="noopener">El robo al banco central de Bangladés (Wikipedia, inglés) <small>caso</small></a><a class="vid" href="https://www.usd.de/en/swift-cscfv2026-assessment-changes/" target="_blank" rel="noopener">SWIFT CSCF 2026: qué cambia en la evaluación (inglés) <small>lectura</small></a><a class="vid" href="https://es.wikipedia.org/wiki/ISO/IEC_27001" target="_blank" rel="noopener">ISO/IEC 27001 (Wikipedia) <small>introducción</small></a></div></section>
+<label class="got"><input type="checkbox" id="got"> Lo tengo claro</label>
+<nav class="pager" id="pager" aria-label="Capítulo anterior y siguiente"></nav>
+</main>
+</div>
+<footer><span>Generado, editado y curado por <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">Alexander A. Ramírez M.</a></span><span>El contenido se comparte bajo la licencia <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.es" target="_blank" rel="noopener">CC BY-SA 4.0, Atribución/Reconocimiento-CompartirIgual 4.0 Internacional</a>.</span><span>© 2002–<span data-anio>2026</span> Alexander A. Ramírez M. · <a href="https://www.linkedin.com/in/alexander-ramirez-morales/" target="_blank" rel="noopener">LinkedIn</a> · <a href="https://github.com/aaramirez" target="_blank" rel="noopener">GitHub</a></span><script>document.querySelectorAll('[data-anio]').forEach(function (e) { e.textContent = new Date().getFullYear(); });</script></footer>
+</div>
+<script src="assets/lab.js"></script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  // tipo: pos (terminales), web (recibe la tarjeta en la web), guarda (usa el PAN almacenado), seg (seguridad que protege el CDE), red (sin relación con la tarjeta)
+  const S=[['Sitio web','web'],['App del comercio','web'],['Servidor de pagos','web'],['Base de pedidos','guarda'],['Atención al cliente','guarda'],['Reportes de ventas','guarda'],['Almacén de datos','guarda'],['Conciliación','guarda'],['Terminales de caja','pos'],['Servidor de tienda','pos'],['Cortafuegos','seg'],['Directorio de usuarios','seg'],['Registro central de eventos','seg'],['Antivirus central','seg'],['Correo','red'],['Recursos humanos','red'],['Nómina','red'],['Contabilidad','red'],['Inventario','red'],['Logística','red'],['Impresoras','red'],['Wifi de invitados','red'],['Cámaras','red'],['Sala de reuniones','red']];
+  let ult=null;
+  function estado(s){
+    const tok=$('#bk22b-tok').checked,seg=$('#bk22b-seg').checked,pag=$('#bk22b-pag').checked;
+    const t=s[1];
+    if(t==='pos')return [true,'Recibe la tarjeta: es el entorno de datos de tarjeta.'];
+    if(t==='seg')return [true,'Protege o controla el CDE: está dentro aunque no vea el número.'];
+    if(t==='web'){
+      if(!pag)return [true,'Recibe la tarjeta del cliente.'];
+      if(s[0]==='Sitio web')return [true,'No recibe la tarjeta, pero carga o redirige a la página de pago: puede afectar su seguridad (SAQ A).'];
+      return seg?[false,'El pago ocurre en la pasarela; este sistema no toca la tarjeta y está separado.']:[true,'Ya no recibe la tarjeta, pero la red plana lo conecta con los terminales.'];
+    }
+    if(t==='guarda'){
+      if(!tok)return [true,'Guarda o ve el número de la tarjeta.'];
+      return seg?[false,'Solo ve tokens y no puede hablar con el CDE.']:[true,'Ya solo tiene tokens, pero la red plana lo conecta con los terminales.'];
+    }
+    return seg?[false,'Sin datos de tarjeta y separado del CDE.']:[true,'No toca tarjetas, pero en una red plana puede llegar al CDE.'];
+  }
+  function pinta(){
+    const g=$('#bk22b-grid');let n=0;
+    g.innerHTML=S.map((s,i)=>{const [d]=estado(s);if(d)n++;return '<button type="button" class="bk22b-s'+(d?'':' fuera')+'" data-i="'+i+'">'+s[0]+'<small>'+(d?'dentro':'fuera')+'</small></button>';}).join('');
+    g.querySelectorAll('button').forEach(b=>b.onclick=()=>{ult=+b.dataset.i;det();});
+    const solo=$('#bk22b-tok').checked||$('#bk22b-seg').checked||$('#bk22b-pag').checked;
+    $('#bk22b-out').innerHTML='<span class="big">'+n+' de '+S.length+' sistemas dentro del alcance</span>'+(solo?'':'<span>Red plana, sin tokens y con el formulario en tu propio sitio: todo está dentro.</span>');
+    det();
+  }
+  function det(){if(ult===null)return;const [d,t]=estado(S[ult]);$('#bk22b-det').innerHTML='<span class="'+(d?'warn':'ok')+'">'+S[ult][0]+': '+(d?'dentro':'fuera')+'</span><span>'+t+'</span>';}
+  ['#bk22b-tok','#bk22b-seg','#bk22b-pag'].forEach(id=>$(id).addEventListener('change',pinta));
+  pinta();
+})();
+</script>
+<script>
+(function(){
+  const {$}=window.Lab;
+  const STD=[['dss','PCI DSS','guarda, procesa o transmite datos de tarjeta, o puede afectarlos'],['pin','PCI PIN','procesa el PIN y administra sus claves'],['pts','PCI PTS','fabrica el aparato donde se teclea el PIN o el HSM'],['swift','SWIFT CSP','se conecta a SWIFT'],['iso','ISO 27001','voluntario: sistema de gestión (no se califica)']];
+  const ACT=[
+   ['plaza','Supermercados La Plaza (cobra con terminales)',['dss'],'Comercio. Con unos 3 millones de transacciones al año sería nivel 2: cuestionario y escaneos. El PIN lo cifra el terminal aprobado y lo procesa su adquirente.'],
+   ['hogar','Hogar Ejemplo (tienda en línea, página alojada)',['dss'],'Comercio en línea. Con 150 000 transacciones al año sería nivel 3: probablemente SAQ A.'],
+   ['pasarela','Pasarela Ejemplo',['dss'],'Proveedor de servicios. Con más de 300 000 transacciones: nivel 1, informe de un QSA.'],
+   ['adq','Adquirencia Ejemplo',['dss','pin'],'Adquirente: recibe PIN cifrado de los terminales, lo traduce en su HSM y maneja claves.'],
+   ['proc','Procesadora Ejemplo',['dss','pin'],'Procesador: opera autorizaciones y el HSM por cuenta de bancos. Nivel de proveedor de servicios.'],
+   ['banco','Banco Ejemplo',['dss','pin','swift'],'Emisor, dueño de 220 cajeros y usuario de SWIFT: datos de tarjeta, PIN y claves, y la conexión a SWIFT.'],
+   ['nube','Proveedor de nube que aloja datos de tarjeta',['dss'],'Proveedor de servicios: responde por la parte que opera y entrega su constancia (AOC). Suele tener además ISO 27001.'],
+   ['fab','Fabricante de terminales y teclados de PIN',['pts'],'Su producto se certifica en un laboratorio y entra en la lista de aprobados PTS.']
+  ];
+  let sel=ACT[0][0],asig={},probado=false;
+  const ar=$('#bk22a-actores'),gr=$('#bk22a-grid');
+  function pon(a,s){const l=asig[a]||(asig[a]=[]);const i=l.indexOf(s);i<0?l.push(s):l.splice(i,1);probado=false;pinta();}
+  function pinta(){
+    ar.innerHTML=ACT.map(a=>'<button type="button" draggable="true" class="bk22a-actor" data-a="'+a[0]+'" aria-pressed="'+(a[0]===sel)+'">'+a[1]+'</button>').join('');
+    gr.innerHTML=STD.map(s=>{const chips=ACT.filter(a=>(asig[a[0]]||[]).includes(s[0])).map(a=>{let c='';if(probado&&s[0]!=='iso')c=a[2].includes(s[0])?' bien':' mal';return '<span class="bk22a-chip'+c+'">'+(c===' bien'?'✓ ':c===' mal'?'✗ ':'')+a[1].split(' (')[0]+'</span>';}).join('');
+      return '<div role="button" tabindex="0" class="bk22a-std" data-s="'+s[0]+'"><span>'+s[1]+'</span><small>'+s[2]+'</small><span class="bk22a-chips">'+chips+'</span></div>';}).join('');
+    ar.querySelectorAll('button').forEach(b=>{b.onclick=()=>{sel=b.dataset.a;pinta();ar.querySelector('[data-a="'+sel+'"]').focus();};
+      b.ondragstart=e=>{e.dataTransfer.setData('text/plain',b.dataset.a);};});
+    gr.querySelectorAll('.bk22a-std').forEach(d=>{const s=d.dataset.s;
+      d.onclick=()=>{pon(sel,s);gr.querySelector('[data-s="'+s+'"]').focus();};
+      d.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();d.onclick();}};
+      d.ondragover=e=>{e.preventDefault();d.classList.add('over');};d.ondragleave=()=>d.classList.remove('over');
+      d.ondrop=e=>{e.preventDefault();const a=e.dataTransfer.getData('text/plain');if(a&&!(asig[a]||[]).includes(s))pon(a,s);else d.classList.remove('over');};});
+  }
+  $('#bk22a-ok').onclick=()=>{probado=true;pinta();let bien=0,h='';
+    ACT.forEach(a=>{const m=(asig[a[0]]||[]).filter(x=>x!=='iso');const falta=a[2].filter(x=>!m.includes(x)),sobra=m.filter(x=>!a[2].includes(x));const ok=!falta.length&&!sobra.length;if(ok)bien++;
+      const nom=x=>STD.find(s=>s[0]===x)[1];
+      h+='<span class="'+(ok?'ok':'warn')+'">'+(ok?'✓ ':'✗ ')+a[1]+'</span><span>'+a[3]+(falta.length?' Faltó: '+falta.map(nom).join(', ')+'.':'')+(sobra.length?' Sobró: '+sobra.map(nom).join(', ')+'.':'')+'</span>';});
+    $('#bk22a-out').innerHTML='<span class="big">'+bien+' de '+ACT.length+' actores correctos</span>'+h;};
+  $('#bk22a-rei').onclick=()=>{asig={};probado=false;sel=ACT[0][0];pinta();$('#bk22a-out').textContent='Elige un actor y toca los estándares que le corresponden.';};
+  pinta();
+})();
+</script>
+</body>
+</html>
