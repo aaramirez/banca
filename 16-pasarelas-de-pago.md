@@ -112,7 +112,7 @@ Hay tres tokens distintos y se confunden con facilidad:
 | Token | Quién lo crea | Dónde sirve | Qué protege |
 |---|---|---|---|
 | **Del comercio** (*merchant* o *gateway token*) | La pasarela, en su bóveda | Solo para ese comercio en esa pasarela | La base de datos de la tienda |
-| **De red** (*network token*) | La red de tarjetas, como proveedor de tokens (*Token Service Provider*) | Para el comercio que lo pidió, con un criptograma nuevo en cada cobro | La tarjeta en todo el camino; sigue funcionando si se reemplaza la tarjeta física |
+| **De red** (*network token*) | La red de tarjetas, como proveedor de tokens (*Token Service Provider*) | Para el comercio que lo pidió: en cada compra que hace el cliente va con un criptograma nuevo; en los cobros que inicia el comercio, con el dato que fije cada red | La tarjeta en todo el camino; sigue funcionando si se reemplaza la tarjeta física |
 | **Del teléfono** (billetera) | La red, al agregar la tarjeta a la billetera del teléfono | Solo desde ese dispositivo | La tarjeta guardada en el teléfono |
 
 El token de red y el del teléfono siguen la especificación **EMV de tokenización de pagos** (*EMV Payment Tokenisation*): parecen un número de tarjeta (pasan el algoritmo de Luhn, la comprobación de dígito que usan las tarjetas), pero son otro número, con límites propios. En la billetera, se llama a veces **DPAN** (*Device PAN*).
